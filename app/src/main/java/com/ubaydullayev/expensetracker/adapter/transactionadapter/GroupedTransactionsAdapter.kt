@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.graphics.toColorInt
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.databinding.ItemDayHeaderBinding
@@ -17,7 +18,8 @@ import com.ubaydullayev.expensetracker.utils.formatAmount
 
 class GroupedTransactionsAdapter(
     private var items: List<TransactionListItem>,
-    private val onTransactionClick: (Long) -> Unit
+    /** (id, bosilgan qator) - qator Detail ekranga "kengayib" o'tishi uchun (container transform). */
+    private val onTransactionClick: (Long, View) -> Unit
 ) : RecyclerView.Adapter<RecyclerView.ViewHolder>() {
 
     companion object {
@@ -117,8 +119,10 @@ class GroupedTransactionsAdapter(
             }
         }
 
-        b.root.setOnClickListener {
-            onTransactionClick(transaction.id)
+        // Har bir qatorning noyob nomi: Detail ekran shu qatordan ochilib, orqaga shu joyga qaytadi
+        ViewCompat.setTransitionName(b.root, "transaction_row_${transaction.id}")
+        b.root.setOnClickListener { view ->
+            onTransactionClick(transaction.id, view)
         }
         // Divider: keyingi element ham TransactionRow bo'lsagina ko'rsatamiz
         // (agar keyingisi DateHeader yoki oxiri bo'lsa, divider yashiriladi)

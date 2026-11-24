@@ -6,19 +6,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.core.widget.doAfterTextChanged
-import androidx.credentials.CredentialManager
-import androidx.credentials.CustomCredential
-import androidx.credentials.GetCredentialRequest
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
-import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.auth.auth
 import com.google.firebase.auth.userProfileChangeRequest
 import com.ubaydullayev.expensetracker.R
+import com.ubaydullayev.expensetracker.core.auth.GoogleSignInHelper
 import com.ubaydullayev.expensetracker.core.auth.SessionManager
 import com.ubaydullayev.expensetracker.databinding.ScreenLoginSignUpBinding
 import com.ubaydullayev.expensetracker.presentation.common.BaseFragment
@@ -30,7 +25,7 @@ import kotlinx.coroutines.tasks.await
 class LoginSignUpScreen : BaseFragment<ScreenLoginSignUpBinding>() {
 
     private val auth: FirebaseAuth by lazy { Firebase.auth }
-    private val credentialManager by lazy { CredentialManager.create(requireContext()) }
+    private val googleHelper by lazy { GoogleSignInHelper(this, auth) }
 
     override val applySystemBarInsets: Boolean = false
 
@@ -81,47 +76,27 @@ class LoginSignUpScreen : BaseFragment<ScreenLoginSignUpBinding>() {
     }
 
     private fun setupSocialSignUp() = with(binding) {
-        appleBtn.setOnClickListener { /* TODO: start Apple sign-up */ }
+        // Apple bilan kirish Android'da sozlanmagan: ishlamaydigan tugmani ko'rsatmaymiz
+        appleBtn.visibility = View.GONE
         googleBtn.setOnClickListener { signInWithGoogle() }
     }
 
+    /** Login ekrani bilan bir xil: GoogleSignInHelper (bir bosishda ishlaydi). */
     private fun signInWithGoogle() {
-        val googleIDOption = GetGoogleIdOption.Builder()
-            .setFilterByAuthorizedAccounts(false)
-            .setServerClientId(getString(R.string.default_web_client_id))
-            .build()
-
-        val request = GetCredentialRequest.Builder()
-            .addCredentialOption(googleIDOption)
-            .build()
-
+        binding.googleBtn.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val result = credentialManager.getCredential(requireContext(), request)
-                val credential = result.credential
-
-                if (credential !is CustomCredential ||
-                    credential.type != GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
-                ) {
-                    Toast.makeText(
-                        requireContext(),
-                        getString(R.string.error_unexpected_credential),
-                        Toast.LENGTH_SHORT
-                    ).show()
-                    return@launch
-                }
-
-                val googleIdToken = GoogleIdTokenCredential
-                    .createFrom(credential.data).idToken
-
-                val firebaseCredential = GoogleAuthProvider.getCredential(googleIdToken, null)
-                val user = auth.signInWithCredential(firebaseCredential).await().user
-                    ?: error("Google sign-in returned no user")
+            val signedIn = try {
+                val user = googleHelper.signIn()
                 SessionManager.getInstance(requireContext()).onSignedIn(user, rememberMe = true)
-                findNavController().navigate(R.id.action_loginSignUpScreen_to_homeScreen)
+                true
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), e.message, Toast.LENGTH_SHORT).show()
+                binding.googleBtn.isEnabled = true
+                GoogleSignInHelper.errorMessage(this@LoginSignUpScreen, e)?.let {
+                    Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
+                }
+                false
             }
+            if (signedIn) findNavController().navigate(R.id.action_loginSignUpScreen_to_homeScreen)
         }
     }
 

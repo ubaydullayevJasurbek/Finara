@@ -1,5 +1,8 @@
 package com.ubaydullayev.expensetracker.presentation.addTransaction
 
+import android.widget.Toast
+import com.ubaydullayev.expensetracker.data.local.mapper.toEntity
+import com.ubaydullayev.expensetracker.data.local.mapper.toDomainModel
 import com.ubaydullayev.expensetracker.presentation.common.stretchButtons
 import android.app.AlertDialog
 import android.app.DatePickerDialog
@@ -47,6 +50,9 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
 
     private var enteredNote: String = ""
 
+    /** Tahrirlash rejimi: Detail'dagi Edit tugmasidan ochilganda mavjud tranzaksiya id'si. */
+    private val editingId: Long? get() = args.transactionId.takeIf { it > 0 }
+
     // The red header is a full-bleed hero that must draw behind the transparent status bar, so we
     // opt out of BaseFragment's default root inset padding (which would push the header down and
     // leave a white gap) and apply the insets to the right places ourselves in [applyEdgeToEdgeInsets].
@@ -77,6 +83,38 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         updateDateTimeDisplay()
         setupNoteInput()
         setupAddTransactionButton()
+
+        // Ekran qayta yaratilganda (masalan burilishda) maydonlar allaqachon to'ldirilgan bo'ladi
+        if (editingId != null && savedInstanceState == null) loadForEditing()
+    }
+
+    /** Mavjud tranzaksiya ma'lumotlarini forma maydonlariga qo'yadi. */
+    private fun loadForEditing() {
+        val id = editingId ?: return
+        val dao = AppDatabase.getInstance(requireContext()).transactionDao()
+        viewLifecycleOwner.lifecycleScope.launch {
+            val t = dao.getTransactionById(id)?.toDomainModel() ?: return@launch
+
+            applyTypeSelection(if (t.isIncome) "Income" else "Expense")
+            binding.tvScreenTitle.text = getString(R.string.edit_transaction_title)
+            binding.btnAddTransaction.text = getString(R.string.edit_transaction_save)
+
+            val amount = CurrencyFormatter.fromHome(t.amount)
+            val amountText = if (amount % 1.0 == 0.0) amount.toLong().toString()
+            else String.format(java.util.Locale.US, "%.2f", amount)
+            binding.etAmount.setText(amountText)
+
+            binding.tvMerchantValue.text = t.title
+            binding.tvMerchantValue.setTextColor(ContextCompat.getColor(requireContext(), R.color.fin_navy))
+            applyCategorySelection(t.category)
+
+            selectedTimestamp = t.timestamp
+            updateDateTimeDisplay()
+            enteredNote = t.note
+            updateNoteDisplay()
+            binding.switchRecurring.isChecked = t.isRecurring
+            binding.switchReceipt.isChecked = t.hasAttachment
+        }
     }
 
     private fun applyEdgeToEdgeInsets() {
@@ -134,7 +172,7 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         }
 
         val transaction = Transaction(
-            id = 0,
+            id = editingId ?: 0,
             title = merchantName,
             category = categoryName,
             timestamp = selectedTimestamp,
@@ -153,8 +191,15 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         )
 
         viewLifecycleOwner.lifecycleScope.launch {
-            repository.addTransaction(transaction)
-            findNavController().popBackStack(R.id.homeScreen, false)
+            if (editingId != null) {
+                // Tahrirlash: o'sha yozuv yangilanadi va Detail ekranga qaytiladi
+                AppDatabase.getInstance(requireContext()).transactionDao().update(transaction.toEntity())
+                Toast.makeText(requireContext(), R.string.edit_transaction_saved, Toast.LENGTH_SHORT).show()
+                findNavController().popBackStack()
+            } else {
+                repository.addTransaction(transaction)
+                findNavController().popBackStack(R.id.homeScreen, false)
+            }
         }
     }
 
@@ -331,7 +376,7 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         )
 
 
-        binding.tvScreenTitle.text = when (type) {
+        binding.tvScreenTitle.text = if (editingId != null) getString(R.string.edit_transaction_title) else when (type) {
             "Expense" -> getString(R.string.new_expense)
             "Income" -> getString(R.string.new_income)
             else -> getString(R.string.new_transfer)

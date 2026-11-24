@@ -1,5 +1,10 @@
 package com.ubaydullayev.expensetracker.presentation.transaction
 
+import com.ubaydullayev.expensetracker.presentation.common.playEnterAnimationOnce
+import com.ubaydullayev.expensetracker.presentation.common.FinaraMotion
+import com.google.android.material.transition.MaterialElevationScale
+import androidx.navigation.fragment.FragmentNavigatorExtras
+import androidx.core.view.doOnPreDraw
 import android.annotation.SuppressLint
 import android.graphics.Outline
 import android.os.Bundle
@@ -62,6 +67,10 @@ class TransactionScreen :
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Detail'dan qaytganda qator joyiga "yig'ilishi" uchun ro'yxat chizilishini kutamiz
+        postponeEnterTransition()
+        (view.parent as? ViewGroup)?.doOnPreDraw { startPostponedEnterTransition() }
+
         setupHero()
         setupRecyclerView()
         setupSearch()
@@ -87,12 +96,16 @@ class TransactionScreen :
     }
 
     private fun setupRecyclerView() {
-        transactionsAdapter = GroupedTransactionsAdapter(emptyList()) { transactionId ->
+        transactionsAdapter = GroupedTransactionsAdapter(emptyList()) { transactionId, row ->
             val action =
                 TransactionScreenDirections.actionTransactionScreenToTransactionDetailScreen(
                     transactionId
                 )
-            findNavController().navigate(action)
+            // Ro'yxat biroz kichrayib orqaga ketadi, bosilgan qator Detail ekranga kengayadi
+            exitTransition = MaterialElevationScale(false).apply { duration = FinaraMotion.CONTAINER_MS }
+            reenterTransition = MaterialElevationScale(true).apply { duration = FinaraMotion.CONTAINER_MS }
+            val extras = FragmentNavigatorExtras(row to getString(R.string.transition_transaction_detail))
+            findNavController().navigate(action, extras)
         }
         binding.rvAllTransactions.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -133,6 +146,7 @@ class TransactionScreen :
                 launch {
                     viewModel.groupedTransactions.collect { items ->
                         transactionsAdapter.updateData(items)
+                        binding.rvAllTransactions.playEnterAnimationOnce(items.isNotEmpty(), "transactions")
                         binding.tvEmptyState.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
                     }
                 }

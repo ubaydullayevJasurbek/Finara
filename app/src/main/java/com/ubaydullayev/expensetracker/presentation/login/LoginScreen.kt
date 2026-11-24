@@ -120,7 +120,8 @@ class LoginScreen : BaseFragment<ScreenLoginBinding>() {
     }
 
     private fun setupSocialSignIn() = with(binding) {
-        appleBtn.setOnClickListener { /* TODO: start Apple sign-in */ }
+        // Apple bilan kirish Android'da sozlanmagan: ishlamaydigan tugmani ko'rsatmaymiz
+        appleBtn.visibility = View.GONE
         googleBtn.setOnClickListener { signInWithGoogle() }
     }
 
@@ -134,7 +135,9 @@ class LoginScreen : BaseFragment<ScreenLoginBinding>() {
                 true
             } catch (e: Exception) {
                 binding.googleBtn.isEnabled = true
-                Toast.makeText(requireContext(), e.message, Toast.LENGTH_SHORT).show()
+                GoogleSignInHelper.errorMessage(this@LoginScreen, e)?.let {
+                    Toast.makeText(requireContext(), it, Toast.LENGTH_SHORT).show()
+                }
                 false
             }
 

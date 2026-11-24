@@ -23,11 +23,12 @@ import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import androidx.navigation.NavController
-import androidx.navigation.NavOptions
 import androidx.navigation.fragment.NavHostFragment
 import androidx.recyclerview.widget.RecyclerView
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.databinding.ActivityMainBinding
+import com.ubaydullayev.expensetracker.presentation.common.MotionCoordinator
+import com.ubaydullayev.expensetracker.presentation.common.navigateToTab
 
 class MainActivity : AppCompatActivity() {
 
@@ -67,8 +68,10 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        navController = (supportFragmentManager
-            .findFragmentById(R.id.nav_host_fragment) as NavHostFragment).navController
+        val navHost = supportFragmentManager.findFragmentById(R.id.nav_host_fragment) as NavHostFragment
+        navController = navHost.navController
+        // Ekranlar orasidagi animatsiyalar (Motion.kt)
+        MotionCoordinator(navHost, navController).attach()
 
         applyBottomBarInset()
         setupBottomBar()
@@ -134,15 +137,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun navigateToTab(destinationId: Int) {
-        if (navController.currentDestination?.id == destinationId) return
-        val options = NavOptions.Builder()
-            .setLaunchSingleTop(true)
-            .setRestoreState(true)
-            .setPopUpTo(R.id.homeScreen, /* inclusive = */ false, /* saveState = */ true)
-            .build()
-        navController.navigate(destinationId, null, options)
-    }
+    private fun navigateToTab(destinationId: Int) = navController.navigateToTab(destinationId)
 
     private fun openAddFlow() {
         navController.navigate(R.id.addFabScreen)

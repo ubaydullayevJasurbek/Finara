@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- RecyclerView'da kirish animatsiyasi allaqachon o'ynalganini belgilaydi (Motion.kt) -->
+    <item name="tag_list_animated" type="id" />
+</resources>

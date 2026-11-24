@@ -1,5 +1,10 @@
 package com.ubaydullayev.expensetracker.presentation.transactionDetail
 
+import androidx.core.os.bundleOf
+import java.util.concurrent.TimeUnit
+import com.ubaydullayev.expensetracker.presentation.common.FinaraMotion
+import com.google.android.material.transition.MaterialContainerTransform
+import android.graphics.Color
 import com.ubaydullayev.expensetracker.presentation.common.showFinara
 import com.ubaydullayev.expensetracker.presentation.common.tintPositiveDanger
 import com.ubaydullayev.expensetracker.presentation.common.setFinaraTitle
@@ -41,9 +46,22 @@ class TransactionDetailScreen : BaseFragment<ScreenTransactionDetailBinding>() {
         ScreenTransactionDetailBinding.inflate(inflater, container, false)
 
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // Transactions'dagi qator shu ekranga kengayadi (container transform)
+        sharedElementEnterTransition = MaterialContainerTransform().apply {
+            drawingViewId = R.id.nav_host_fragment
+            duration = FinaraMotion.CONTAINER_MS
+            scrimColor = Color.TRANSPARENT
+            setAllContainerColors(ContextCompat.getColor(requireContext(), R.color.fin_bg))
+        }
+    }
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        // Ma'lumot bazadan kelguncha animatsiya kutadi (ko'pi bilan 400 ms)
+        postponeEnterTransition(400, TimeUnit.MILLISECONDS)
         loadTransaction()
         setupActions()
     }
@@ -54,6 +72,7 @@ class TransactionDetailScreen : BaseFragment<ScreenTransactionDetailBinding>() {
         viewLifecycleOwner.lifecycleScope.launch {
             val entity = dao.getTransactionById(args.transactionId)
             if (entity == null) {
+                startPostponedEnterTransition()
                 findNavController().popBackStack()
                 return@launch
             }
@@ -62,6 +81,7 @@ class TransactionDetailScreen : BaseFragment<ScreenTransactionDetailBinding>() {
             val transaction = entity.toDomainModel()
             currentTransaction = transaction
             bindTransaction(transaction)
+            startPostponedEnterTransition()
         }
     }
 
@@ -118,8 +138,14 @@ class TransactionDetailScreen : BaseFragment<ScreenTransactionDetailBinding>() {
         }
 
         binding.btnEdit.setOnClickListener {
-            // TODO: Edit funksiyasi — AddTransactionScreen hozircha faqat "yangi qo'shish"
-            // rejimida ishlaydi, tahrirlash rejimi keyinroq qo'shiladi
+            val transaction = currentTransaction ?: return@setOnClickListener
+            findNavController().navigate(
+                R.id.action_transactionDetailScreen_to_addTransactionScreen,
+                bundleOf(
+                    "transactionId" to transaction.id,
+                    "transactionType" to if (transaction.isIncome) "Income" else "Expense"
+                )
+            )
         }
 
         binding.btnDuplicate.setOnClickListener { duplicateTransaction() }

@@ -65,7 +65,11 @@
                     android:id="@+id/btnAddSavingGoals"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:background="@drawable/bg_circle_green_solid">
+                    android:background="@drawable/bg_circle_green_solid"
+                    android:clickable="true"
+                    android:contentDescription="@string/goal_new_title"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackgroundBorderless">
 
                     <ImageView
                         android:layout_width="20dp"
@@ -230,6 +234,77 @@
                     app:layout_constraintTop_toBottomOf="@id/tvMilestoneLabel" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <!-- ==================== BO'SH HOLAT (maqsad yo'q) ==================== -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/emptyGoalsCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="20dp"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/fin_surface"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/fin_border"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <FrameLayout
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_fin_icon_tile_orange">
+
+                        <ImageView
+                            android:layout_width="28dp"
+                            android:layout_height="28dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_target"
+                            app:tint="@color/fin_orange_text" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/inter_extra_bold"
+                        android:text="@string/goal_empty_title"
+                        android:textColor="@color/fin_navy"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/inter_medium"
+                        android:gravity="center"
+                        android:lineSpacingExtra="2sp"
+                        android:text="@string/goal_empty_body"
+                        android:textColor="@color/fin_text_secondary"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCreateGoalEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="18dp"
+                        android:fontFamily="@font/inter_extra_bold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="@string/goal_create"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        app:backgroundTint="@color/fin_blue"
+                        app:cornerRadius="14dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- ==================== ACTIVE GOALS ==================== -->
             <TextView

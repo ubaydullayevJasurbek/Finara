@@ -1,5 +1,11 @@
 package com.ubaydullayev.expensetracker.presentation.home
 
+import com.ubaydullayev.expensetracker.presentation.common.MotionMemory
+import com.ubaydullayev.expensetracker.presentation.common.navigateToTab
+import androidx.core.animation.doOnEnd
+import android.view.animation.DecelerateInterpolator
+import android.animation.ValueAnimator
+import com.ubaydullayev.expensetracker.presentation.common.playEnterAnimationOnce
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.graphics.Outline
@@ -125,6 +131,7 @@ class HomeScreen :
                         binding.sectionRecentTransactions.visibility =
                             if (transactions.isEmpty()) View.GONE else View.VISIBLE
                         transactionsAdapter.updateData(transactions)
+                        binding.rvRecentTransactions.playEnterAnimationOnce(transactions.isNotEmpty(), "home_recent")
                     }
                 }
 
@@ -135,6 +142,7 @@ class HomeScreen :
                         binding.tvUpcomingEmpty.visibility = if (isEmpty) View.VISIBLE else View.GONE
                         binding.rvUpcomingBills.visibility = if (isEmpty) View.GONE else View.VISIBLE
                         recurringAdapter.updateData(payments.take(MAX_RECURRING_ON_HOME))
+                        binding.rvUpcomingBills.playEnterAnimationOnce(payments.isNotEmpty(), "home_recurring")
 
                         // O'ngda: barcha takrorlanuvchi to'lovlarning oylik jami
                         binding.btnSeeUpcomingBills.visibility = if (isEmpty) View.GONE else View.VISIBLE
@@ -194,8 +202,9 @@ class HomeScreen :
 
     @SuppressLint("DefaultLocale", "SetTextI18n")
     private fun bindBalanceCard(summary: BalanceSummary) {
+        val previousBalance = lastSummary?.totalBalance
         lastSummary = summary
-        binding.tvTotalBalance.text = maskedOr(formatAmount(summary.totalBalance))
+        showBalance(previousBalance, summary.totalBalance)
         binding.tvIncome.text = maskedOr(formatAmount(summary.monthlyIncome))
         binding.tvExpense.text = maskedOr(formatAmount(summary.monthlyExpense))
 
@@ -220,6 +229,41 @@ class HomeScreen :
     }
 
     private fun maskedOr(amount: String): String = if (isBalanceHidden) BALANCE_MASK else amount
+
+    /**
+     * Balans o'zgarganda raqam eski qiymatdan yangisiga "sanab" boradi (ekran birinchi ochilganda
+     * noldan). Summalar yashirilgan bo'lsa yoki qiymat o'zgarmagan bo'lsa - animatsiyasiz.
+     */
+    private fun showBalance(from: Double?, to: Double) {
+        balanceAnimator?.cancel()
+        // Noldan sanash faqat ilova ochilgandagi birinchi marta; tab almashganda darhol ko'rsatiladi
+        val start = from ?: if (MotionMemory.firstTime("home_balance")) 0.0 else to
+        if (isBalanceHidden || start == to) {
+            binding.tvTotalBalance.text = maskedOr(formatAmount(to))
+            return
+        }
+        balanceAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = BALANCE_COUNT_MS
+            interpolator = DecelerateInterpolator()
+            addUpdateListener { animator ->
+                val value = start + (to - start) * (animator.animatedValue as Float)
+                bindingOrNull()?.tvTotalBalance?.text = formatAmount(value)
+            }
+            doOnEnd { bindingOrNull()?.tvTotalBalance?.text = maskedOr(formatAmount(to)) }
+            start()
+        }
+    }
+
+    private var balanceAnimator: ValueAnimator? = null
+
+    /** Animatsiya davomida ekran yopilsa, binding'ga murojaat qilmaymiz. */
+    private fun bindingOrNull() = if (view != null) binding else null
+
+    override fun onDestroyView() {
+        balanceAnimator?.cancel()
+        balanceAnimator = null
+        super.onDestroyView()
+    }
 
     private fun toggleBalanceVisibility() {
         isBalanceHidden = !isBalanceHidden
@@ -259,7 +303,7 @@ class HomeScreen :
         binding.tvSafeStatus.backgroundTintList = ColorStateList.valueOf(
             ContextCompat.getColor(requireContext(), if (safe.isOverLimit) R.color.fin_error_tint else R.color.fin_success_tint)
         )
-        binding.progressMonthlyBudget.setProgressCompat(safe.progressPercent, false)
+        binding.progressMonthlyBudget.setProgressCompat(safe.progressPercent, true)
         binding.tvSafeToSpendMeta.text = getString(
             if (safe.basedOnBudget) R.string.home_safe_meta_budget else R.string.home_safe_meta_income,
             formatAmount(safe.spent),
@@ -314,7 +358,7 @@ class HomeScreen :
 
         val percent = ((goal.currentAmount / goal.targetAmount) * 100).toInt()
         cardBinding.tvPercent.text = "$percent%"
-        cardBinding.goalProgressRing.progress = percent
+        cardBinding.goalProgressRing.setProgressCompat(percent, true)
 
         cardBinding.tvSaved.text = formatAmount(goal.currentAmount)
         cardBinding.tvTargetAmount.text = "/ ${formatAmount(goal.targetAmount)}"
@@ -340,11 +384,11 @@ class HomeScreen :
 
         // Recent Transactions "See all"
         binding.root.findViewById<View>(R.id.tvSeeAllTransactions)?.setOnClickListener {
-            findNavController().navigate(R.id.action_homeScreen_to_transactionScreen)
+            findNavController().navigateToTab(R.id.transactionScreen)
         }
         // Budgets "See all"
         binding.btnSeeAllBudgets.setOnClickListener {
-            findNavController().navigate(R.id.action_homeScreen_to_budgetScreen)
+            findNavController().navigateToTab(R.id.budgetScreen)
         }
 
         // Balansni yashirish / ko'rsatish
@@ -352,11 +396,11 @@ class HomeScreen :
 
         // Profile avatar
         binding.ivProfile.setOnClickListener {
-            findNavController().navigate(R.id.action_homeScreen_to_profileScreen)
+            findNavController().navigateToTab(R.id.profileScreen)
         }
         // Valyuta Profile ekranida o'zgartiriladi
         binding.btnCurrency.setOnClickListener {
-            findNavController().navigate(R.id.action_homeScreen_to_profileScreen)
+            findNavController().navigateToTab(R.id.profileScreen)
         }
         // Quick Action — Add to goal (Add endi bottom bar'dagi "+" da)
         binding.btnAddToGoal.setOnClickListener {
@@ -365,7 +409,7 @@ class HomeScreen :
 
         // Insight -> tranzaksiyalar ro'yxati
         binding.btnInsightAction.setOnClickListener {
-            findNavController().navigate(R.id.action_homeScreen_to_transactionScreen)
+            findNavController().navigateToTab(R.id.transactionScreen)
         }
 
         // SavingGoals "See all"
@@ -382,5 +426,6 @@ class HomeScreen :
         const val KEY_BALANCE_HIDDEN = "home_balance_hidden"
         const val BALANCE_MASK = "••••••"
         const val MAX_RECURRING_ON_HOME = 4
+        const val BALANCE_COUNT_MS = 700L
     }
 }

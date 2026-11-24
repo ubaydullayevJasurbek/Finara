@@ -107,6 +107,25 @@
         android:textSize="13sp"
         android:visibility="gone" />
 
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCreateFirstGoal"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/inter_extra_bold"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="@string/goal_create"
+        android:textAllCaps="false"
+        android:textColor="@color/fin_blue"
+        android:visibility="gone"
+        app:backgroundTint="@color/fin_blue_tint"
+        app:cornerRadius="14dp"
+        app:icon="@drawable/ic_plus"
+        app:iconGravity="textStart"
+        app:iconTint="@color/fin_blue" />
+
     <TextView
         android:id="@+id/tvGoalProgress"
         android:layout_width="wrap_content"

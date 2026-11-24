@@ -42,7 +42,7 @@ class ActiveGoalsAdapter(
 
         val percent = ((item.currentAmount / item.targetAmount) * 100).toInt()
         b.tvPercent.text = "$percent%"
-        b.goalProgressRing.progress = percent
+        b.goalProgressRing.setProgressCompat(percent, true)
         b.goalProgressRing.setIndicatorColor(scheme.progressColor)
 
         b.tvSaved.text = formatAmount(item.currentAmount)

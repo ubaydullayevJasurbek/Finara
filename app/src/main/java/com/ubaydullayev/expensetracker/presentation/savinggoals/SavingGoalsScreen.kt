@@ -1,5 +1,8 @@
 package com.ubaydullayev.expensetracker.presentation.savinggoals
 
+import com.ubaydullayev.expensetracker.R
+import androidx.navigation.fragment.findNavController
+import com.ubaydullayev.expensetracker.presentation.common.playEnterAnimationOnce
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -46,6 +49,13 @@ class SavingGoalsScreen :
 
         setupRecyclerViews()
         observeData()
+
+        // Avval "+" bosilganda hech narsa bo'lmasdi: maqsad yaratishning yo'li yo'q edi
+        val openCreateGoal = View.OnClickListener {
+            findNavController().navigate(R.id.action_savingGoalsScreen_to_createGoalSheet)
+        }
+        binding.btnAddSavingGoals.setOnClickListener(openCreateGoal)
+        binding.btnCreateGoalEmpty.setOnClickListener(openCreateGoal)
     }
 
     private fun setupRecyclerViews() {
@@ -99,15 +109,22 @@ class SavingGoalsScreen :
 
         binding.tvTotalSavedAmount.text = formatAmount(state.totalSaved)
         binding.tvTargetSubtitle.text = "of ${formatAmount(state.totalTarget)} target"
-        binding.overallProgressIndicator.progress = state.overallPercent
+        binding.overallProgressIndicator.setProgressCompat(state.overallPercent, true)
         binding.tvOverallPercent.text = "${state.overallPercent}%"
 
         binding.tvMilestoneValue.text =
             "${formatAmount(state.milestoneRemaining)} more to reach ${formatAmount(state.nextMilestoneTarget.toDouble())} saved"
 
         activeAdapter.updateData(state.activeGoals)
+        binding.rvActiveGoals.playEnterAnimationOnce(state.activeGoals.isNotEmpty(), "goals_active")
         completedAdapter.updateData(state.completedGoals)
         plannedAdapter.updateData(state.plannedGoals)
+
+        // Umuman maqsad yo'q: bo'sh holat kartasi, milestone va "Active Goals" sarlavhasi yashiriladi
+        val noGoals = state.activeGoals.isEmpty() && state.completedGoals.isEmpty() && state.plannedGoals.isEmpty()
+        binding.emptyGoalsCard.visibility = if (noGoals) View.VISIBLE else View.GONE
+        binding.milestoneCard.visibility = if (noGoals) View.GONE else View.VISIBLE
+        binding.tvActiveGoalsTitle.visibility = if (state.activeGoals.isEmpty()) View.GONE else View.VISIBLE
 
         binding.sectionCompleted.visibility =
             if (state.completedGoals.isEmpty()) View.GONE else View.VISIBLE

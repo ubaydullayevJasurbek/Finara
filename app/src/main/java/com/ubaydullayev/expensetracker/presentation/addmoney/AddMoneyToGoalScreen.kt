@@ -7,7 +7,6 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Toast
 import androidx.core.content.ContextCompat
-import androidx.core.content.res.ResourcesCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -24,6 +23,7 @@ import com.ubaydullayev.expensetracker.databinding.ScreenAddMoneyToGoalBinding
 import com.ubaydullayev.expensetracker.domain.model.Contribution
 import com.ubaydullayev.expensetracker.domain.model.GoalStatus
 import com.ubaydullayev.expensetracker.domain.model.SavingGoal
+import com.ubaydullayev.expensetracker.presentation.common.finaraChoiceChip
 import com.ubaydullayev.expensetracker.utils.CurrencyFormatter
 import com.ubaydullayev.expensetracker.utils.formatAmount
 import kotlinx.coroutines.flow.first
@@ -87,7 +87,13 @@ class AddMoneyToGoalScreen : BottomSheetDialogFragment() {
         val hasGoals = goals.isNotEmpty()
         binding.goalsScroll.visibility = if (hasGoals) View.VISIBLE else View.GONE
         binding.tvNoGoals.visibility = if (hasGoals) View.GONE else View.VISIBLE
-        binding.btnConfirmAddMoney.isEnabled = hasGoals
+        binding.btnCreateFirstGoal.visibility = if (hasGoals) View.GONE else View.VISIBLE
+        binding.btnCreateFirstGoal.setOnClickListener {
+            findNavController().navigate(R.id.action_addMoneyToGoalScreen_to_createGoalSheet)
+        }
+        // Maqsad yo'q bo'lsa summa va tugmalar keraksiz
+        listOf(binding.amountBox, binding.btnQuick10, binding.btnQuick50, binding.btnQuick100, binding.btnConfirmAddMoney)
+            .forEach { it.visibility = if (hasGoals) View.VISIBLE else View.GONE }
 
         binding.chipGroupGoals.removeAllViews()
         goals.forEach { goal -> binding.chipGroupGoals.addView(createGoalChip(goal)) }
@@ -96,22 +102,10 @@ class AddMoneyToGoalScreen : BottomSheetDialogFragment() {
         if (goals.size == 1) (binding.chipGroupGoals.getChildAt(0) as Chip).isChecked = true
     }
 
-    private fun createGoalChip(goal: SavingGoal): Chip {
-        val ctx = requireContext()
-        return Chip(ctx).apply {
-            id = View.generateViewId()
-            text = goal.title
-            isCheckable = true
-            isCheckedIconVisible = false
-            chipBackgroundColor = ContextCompat.getColorStateList(ctx, R.color.chip_bg_selector)
-            setTextColor(ContextCompat.getColorStateList(ctx, R.color.chip_text_selector))
-            chipStrokeColor = ContextCompat.getColorStateList(ctx, R.color.chip_stroke_selector)
-            chipStrokeWidth = resources.displayMetrics.density
-            chipCornerRadius = 20f * resources.displayMetrics.density
-            typeface = ResourcesCompat.getFont(ctx, R.font.inter_medium)
+    private fun createGoalChip(goal: SavingGoal): Chip =
+        requireContext().finaraChoiceChip(goal.title).apply {
             setOnCheckedChangeListener { _, checked -> if (checked) selectGoal(goal) }
         }
-    }
 
     private fun selectGoal(goal: SavingGoal) {
         selectedGoal = goal

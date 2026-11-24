@@ -77,6 +77,14 @@ class OnboardingScreen : BaseFragment<ScreenOnboardingBinding>() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.viewPager.adapter = OnboardingAdapter(pages)
+        // Sahifalar almashganda: eskisi biroz kichrayib so'nadi, yangisi kattalashib keladi
+        binding.viewPager.setPageTransformer { page, position ->
+            val distance = kotlin.math.abs(position).coerceAtMost(1f)
+            val scale = 1f - distance * 0.12f
+            page.scaleX = scale
+            page.scaleY = scale
+            page.alpha = 1f - distance * 0.6f
+        }
         binding.viewPager.isUserInputEnabled = false
         binding.tabIndicator.attachTo(binding.viewPager)
 

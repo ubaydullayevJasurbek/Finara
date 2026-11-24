@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saving goals: yaratish oynasi va bo'sh holat -->
+<resources>
+    <string name="goal_new_title">New saving goal</string>
+    <string name="goal_new_subtitle">What are you saving for?</string>
+    <string name="goal_name_hint">Goal name</string>
+    <string name="goal_target_hint">Target amount (%1$s)</string>
+    <string name="goal_category_label">Category</string>
+    <string name="goal_priority_label">Priority</string>
+    <string name="goal_date_label">Target date</string>
+    <string name="goal_create">Create goal</string>
+    <string name="goal_name_required">Enter a name</string>
+    <string name="goal_target_required">Enter an amount</string>
+    <string name="goal_created">Goal "%1$s" created</string>
+    <string name="goal_priority_high">High</string>
+    <string name="goal_priority_medium">Medium</string>
+    <string name="goal_priority_low">Low</string>
+    <string name="goal_empty_title">Start your first goal</string>
+    <string name="goal_empty_body">A trip, a new laptop or a safety cushion. Set a target and add money as you go.</string>
+</resources>
