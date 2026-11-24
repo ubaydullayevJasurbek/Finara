@@ -20,4 +20,8 @@ class ContributionRepositoryImpl(private val dao: ContributionDao) : Contributio
     override suspend fun addContribution(contribution: Contribution) {
         dao.insert(contribution.toEntity())
     }
+
+    override suspend fun deleteForGoal(goalId: Long) {
+        dao.deleteForGoal(goalId)
+    }
 }

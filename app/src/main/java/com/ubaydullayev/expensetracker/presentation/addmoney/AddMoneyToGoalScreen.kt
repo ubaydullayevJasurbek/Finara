@@ -98,8 +98,19 @@ class AddMoneyToGoalScreen : BottomSheetDialogFragment() {
         binding.chipGroupGoals.removeAllViews()
         goals.forEach { goal -> binding.chipGroupGoals.addView(createGoalChip(goal)) }
 
-        // Bitta maqsad bo'lsa, darhol tanlanadi
-        if (goals.size == 1) (binding.chipGroupGoals.getChildAt(0) as Chip).isChecked = true
+        // Saving Goals kartasidan kelgan bo'lsa - o'sha maqsad; bitta maqsad bo'lsa - u tanlanadi
+        val presetId = arguments?.getLong("goalId", -1L) ?: -1L
+        val presetIndex = goals.indexOfFirst { it.id == presetId }
+        val index = when {
+            presetIndex >= 0 -> presetIndex
+            goals.size == 1 -> 0
+            else -> -1
+        }
+        if (index >= 0) {
+            val chip = binding.chipGroupGoals.getChildAt(index) as Chip
+            chip.isChecked = true
+            binding.goalsScroll.post { binding.goalsScroll.smoothScrollTo(chip.left, 0) }
+        }
     }
 
     private fun createGoalChip(goal: SavingGoal): Chip =

@@ -175,63 +175,85 @@
 
                 </FrameLayout>
 
-            </androidx.constraintlayout.widget.ConstraintLayout>
+                <androidx.constraintlayout.widget.Barrier
+                    android:id="@+id/heroTopBarrier"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    app:barrierDirection="bottom"
+                    app:constraint_referenced_ids="tvTargetSubtitle,progressRing" />
 
-            <!-- ==================== NEXT MILESTONE ==================== -->
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:id="@+id/milestoneCard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="14dp"
-                android:background="@drawable/bg_milestone_card"
-                android:padding="16dp">
-
-                <FrameLayout
-                    android:id="@+id/milestoneIconBg"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:background="@drawable/bg_circle_milestone_icon"
-                    app:layout_constraintBottom_toBottomOf="parent"
+                <!-- Shu oy qo'shilgan va oyiga o'rtacha -->
+                <LinearLayout
+                    android:id="@+id/heroStats"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
+                    app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent">
+                    app:layout_constraintTop_toBottomOf="@id/heroTopBarrier">
 
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:layout_gravity="center"
-                        android:importantForAccessibility="no"
-                        android:src="@drawable/ic_flag"
-                        app:tint="@color/fin_warning" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_hero_stat"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp">
 
-                </FrameLayout>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_medium"
+                            android:text="@string/goals_this_month"
+                            android:textColor="#B3FFFFFF"
+                            android:textSize="11sp" />
 
-                <TextView
-                    android:id="@+id/tvMilestoneLabel"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:fontFamily="@font/inter_medium"
-                    android:text="Next Milestone"
-                    android:textColor="@color/fin_warning"
-                    android:textSize="12sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/milestoneIconBg"
-                    app:layout_constraintTop_toTopOf="@id/milestoneIconBg" />
+                        <TextView
+                            android:id="@+id/tvThisMonth"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/inter_extra_bold"
+                            android:maxLines="1"
+                            android:textColor="@color/white"
+                            android:textSize="15sp" />
+                    </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tvMilestoneValue"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_marginTop="2dp"
-                    android:fontFamily="@font/inter_extra_bold"
-                    android:text="$1,160 more to reach $14,000 saved"
-                    android:textColor="@color/fin_navy"
-                    android:textSize="14sp"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintStart_toEndOf="@id/milestoneIconBg"
-                    app:layout_constraintTop_toBottomOf="@id/tvMilestoneLabel" />
+                    <Space
+                        android:layout_width="8dp"
+                        android:layout_height="1dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_hero_stat"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="10dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/inter_medium"
+                            android:text="@string/goals_avg_month"
+                            android:textColor="#B3FFFFFF"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/tvAvgPerMonth"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="@font/inter_extra_bold"
+                            android:maxLines="1"
+                            android:textColor="@color/white"
+                            android:textSize="15sp" />
+                    </LinearLayout>
+                </LinearLayout>
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -314,7 +336,7 @@
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="24dp"
                 android:fontFamily="@font/inter_extra_bold"
-                android:text="Active Goals"
+                android:text="@string/goals_active_title"
                 android:textColor="@color/fin_navy"
                 android:textSize="18sp" />
 
@@ -323,41 +345,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="6dp"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never"
                 tools:itemCount="3"
-                tools:listitem="@layout/item_active_saving_goal" />
-
-            <!-- Bu yerdan keyin: Completed, Upcoming/Planned bo'limlari -->
-            <!-- ==================== UPCOMING / PLANNED ==================== -->
-            <LinearLayout
-                android:id="@+id/sectionPlanned"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvPlannedTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="20dp"
-                    android:layout_marginTop="24dp"
-                    android:fontFamily="@font/inter_extra_bold"
-                    android:text="Planned Goals"
-                    android:textColor="@color/fin_navy"
-                    android:textSize="18sp" />
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rvPlannedGoals"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginHorizontal="20dp"
-                    android:layout_marginTop="14dp"
-                    android:nestedScrollingEnabled="false"
-                    android:overScrollMode="never" />
-
-            </LinearLayout>
+                tools:listitem="@layout/item_saving_goal" />
 
             <!-- ==================== COMPLETED ==================== -->
             <LinearLayout
@@ -373,7 +365,7 @@
                     android:layout_marginHorizontal="20dp"
                     android:layout_marginTop="24dp"
                     android:fontFamily="@font/inter_extra_bold"
-                    android:text="Completed"
+                    android:text="@string/goals_completed_title"
                     android:textColor="@color/fin_navy"
                     android:textSize="18sp" />
 
@@ -402,7 +394,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter_extra_bold"
-                    android:text="Contribution History"
+                    android:text="@string/goals_contributions_title"
                     android:textColor="@color/fin_navy"
                     android:textSize="18sp"
                     app:layout_constraintEnd_toStartOf="@id/tvContributionPeriod"
@@ -601,41 +593,6 @@
                                     android:textSize="11sp" />
 
                             </LinearLayout>
-
-                        </LinearLayout>
-
-                        <!-- Divider -->
-                        <View
-                            android:layout_width="match_parent"
-                            android:layout_height="1dp"
-                            android:layout_marginTop="16dp"
-                            android:layout_marginBottom="14dp"
-                            android:background="@color/fin_border" />
-
-                        <!-- Average qatori -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:fontFamily="@font/inter_medium"
-                                android:text="Avg. monthly contribution"
-                                android:textColor="@color/fin_text_secondary"
-                                android:textSize="13.5sp" />
-
-                            <TextView
-                                android:id="@+id/tvAvgContribution"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/inter_extra_bold"
-                                android:text="$680"
-                                android:textColor="@color/fin_navy"
-                                android:textSize="15sp" />
 
                         </LinearLayout>
 

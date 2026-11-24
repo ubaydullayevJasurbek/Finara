@@ -1,5 +1,6 @@
 package com.ubaydullayev.expensetracker.adapter.savinggoaladapter
 
+import com.ubaydullayev.expensetracker.presentation.savinggoals.goalPlanText
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -33,7 +34,7 @@ class SavingGoalDataAdapter(private var items: List<SavingGoal>) :
 
         b.tvGoalName.text = item.title
         b.tvCategoryTag.text = item.category
-        b.tvEstDate.text = item.estimatedDate
+        b.tvEstDate.text = b.root.context.goalPlanText(item).first
         b.tvPriority.text = item.priority
         b.tvTargetDate.text = item.targetDate
 

@@ -1,5 +1,6 @@
 package com.ubaydullayev.expensetracker.presentation.home
 
+import com.ubaydullayev.expensetracker.presentation.savinggoals.goalPlanText
 import com.ubaydullayev.expensetracker.presentation.common.MotionMemory
 import com.ubaydullayev.expensetracker.presentation.common.navigateToTab
 import androidx.core.animation.doOnEnd
@@ -352,7 +353,7 @@ class HomeScreen :
         val cardBinding = binding.includeGoalCard
         cardBinding.tvGoalName.text = goal.title
         cardBinding.tvCategoryTag.text = goal.category
-        cardBinding.tvEstDate.text = goal.estimatedDate
+        cardBinding.tvEstDate.text = cardBinding.root.context.goalPlanText(goal).first
         cardBinding.tvPriority.text = goal.priority
         cardBinding.tvTargetDate.text = goal.targetDate
 

@@ -7,4 +7,7 @@ interface ContributionRepository {
 
     fun getContributionsSince(sinceTimestamp:Long): Flow<List<Contribution>>
     suspend fun addContribution(contribution: Contribution)
+
+    /** Maqsad o'chirilganda uning hissalari ham o'chiriladi. */
+    suspend fun deleteForGoal(goalId: Long)
 }

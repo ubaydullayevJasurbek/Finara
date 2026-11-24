@@ -18,6 +18,7 @@ import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.repository.SavingGoalRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.SheetCreateGoalBinding
+import com.ubaydullayev.expensetracker.domain.model.GoalPlan
 import com.ubaydullayev.expensetracker.domain.model.GoalStatus
 import com.ubaydullayev.expensetracker.domain.model.SavingGoal
 import com.ubaydullayev.expensetracker.presentation.common.finaraChoiceChip
@@ -28,8 +29,8 @@ import java.util.Calendar
 import java.util.Locale
 
 /**
- * Yangi jamg'arma maqsadi. Saving Goals'dagi "+" tugmasidan va Add Money'dan
- * (maqsad yo'q bo'lsa) ochiladi.
+ * Yangi jamg'arma maqsadi yoki mavjudini tahrirlash (goalId argumenti berilsa).
+ * Saving Goals'dagi "+", maqsad amallari (Edit) va Add Money'dan (maqsad yo'q bo'lsa) ochiladi.
  */
 class CreateGoalSheet : BottomSheetDialogFragment() {
 
@@ -41,6 +42,14 @@ class CreateGoalSheet : BottomSheetDialogFragment() {
 
     private var category = CATEGORIES.first()
     private var priority = PRIORITY_MEDIUM
+
+    /** Tahrirlanayotgan maqsad (null - yangi maqsad). */
+    private var editing: SavingGoal? = null
+    private val editingId: Long by lazy { arguments?.getLong("goalId", -1L) ?: -1L }
+
+    private val repository by lazy {
+        SavingGoalRepositoryImpl(AppDatabase.getInstance(requireContext().applicationContext).savingGoalDao())
+    }
 
     override fun getTheme(): Int = R.style.AppBottomSheetDialogTheme
 
@@ -59,8 +68,36 @@ class CreateGoalSheet : BottomSheetDialogFragment() {
         setupPriorityChips()
         renderTargetDate()
         binding.rowTargetDate.setOnClickListener { pickTargetDate() }
-        binding.btnCreateGoal.setOnClickListener { createGoal() }
+        binding.btnCreateGoal.setOnClickListener { saveGoal() }
+
+        if (editingId > 0 && savedInstanceState == null) loadForEditing()
     }
+
+    private fun loadForEditing() {
+        binding.tvSheetTitle.setText(R.string.goal_edit_title)
+        binding.tvSheetSubtitle.visibility = View.GONE
+        binding.btnCreateGoal.setText(R.string.goal_save_changes)
+        viewLifecycleOwner.lifecycleScope.launch {
+            val goal = repository.getGoalById(editingId) ?: return@launch dismiss()
+            editing = goal
+            binding.etGoalName.setText(goal.title)
+            binding.etGoalTarget.setText(plainNumber(CurrencyFormatter.fromHome(goal.targetAmount)))
+            checkChip(binding.chipGroupCategory, CATEGORIES.indexOfFirst { it.equals(goal.category, true) })
+            checkChip(binding.chipGroupPriority, PRIORITIES.indexOf(goal.priority.uppercase()))
+            GoalPlan.parseMonth(goal.targetDate)?.let { month ->
+                targetDate.timeInMillis = month.timeInMillis
+                renderTargetDate()
+            }
+        }
+    }
+
+    private fun checkChip(group: ViewGroup, index: Int) {
+        if (index >= 0) (group.getChildAt(index) as? Chip)?.isChecked = true
+    }
+
+    /** 1500.0 -> "1500", 12.5 -> "12.5" (maydonda ortiqcha ".0" bo'lmasin). */
+    private fun plainNumber(value: Double): String =
+        java.math.BigDecimal(value).setScale(2, java.math.RoundingMode.HALF_UP).stripTrailingZeros().toPlainString()
 
     override fun onStart() {
         super.onStart()
@@ -117,7 +154,7 @@ class CreateGoalSheet : BottomSheetDialogFragment() {
 
     private fun monthYear(): String = SimpleDateFormat("MMM yyyy", Locale.US).format(targetDate.time)
 
-    private fun createGoal() {
+    private fun saveGoal() {
         val name = binding.etGoalName.text?.toString()?.trim().orEmpty()
         val target = binding.etGoalTarget.text?.toString()?.toDoubleOrNull()
 
@@ -133,23 +170,42 @@ class CreateGoalSheet : BottomSheetDialogFragment() {
         if (!valid || target == null) return
 
         binding.btnCreateGoal.isEnabled = false
-        val goal = SavingGoal(
-            id = 0,
-            title = name,
-            category = category,
-            estimatedDate = "Est. ${monthYear()}",
-            priority = priority,
-            targetDate = monthYear(),
-            currentAmount = 0.0,
-            targetAmount = CurrencyFormatter.toHome(target),
-            status = GoalStatus.ACTIVE
-        )
-
+        val targetHome = CurrencyFormatter.toHome(target)
         val appContext = requireContext().applicationContext
-        val repository = SavingGoalRepositoryImpl(AppDatabase.getInstance(appContext).savingGoalDao())
+        val original = editing
+
         viewLifecycleOwner.lifecycleScope.launch {
-            repository.addGoal(goal)
-            Toast.makeText(appContext, appContext.getString(R.string.goal_created, name), Toast.LENGTH_SHORT).show()
+            if (original == null) {
+                repository.addGoal(
+                    SavingGoal(
+                        id = 0,
+                        title = name,
+                        category = category,
+                        estimatedDate = "",
+                        priority = priority,
+                        targetDate = monthYear(),
+                        currentAmount = 0.0,
+                        targetAmount = targetHome,
+                        status = GoalStatus.ACTIVE
+                    )
+                )
+                Toast.makeText(appContext, appContext.getString(R.string.goal_created, name), Toast.LENGTH_SHORT).show()
+            } else {
+                // Maqsad summasi kamaytirilib, jamg'arilgan summa yetib qolsa - bajarilgan bo'ladi;
+                // oshirilsa - yana faol
+                val status = if (original.currentAmount >= targetHome) GoalStatus.COMPLETED else GoalStatus.ACTIVE
+                repository.updateGoal(
+                    original.copy(
+                        title = name,
+                        category = category,
+                        priority = priority,
+                        targetDate = monthYear(),
+                        targetAmount = targetHome,
+                        status = status
+                    )
+                )
+                Toast.makeText(appContext, R.string.goal_saved, Toast.LENGTH_SHORT).show()
+            }
             findNavController().popBackStack()
         }
     }
@@ -160,11 +216,12 @@ class CreateGoalSheet : BottomSheetDialogFragment() {
     }
 
     private companion object {
-        /** GoalColorProvider'da rangi bor kategoriyalar birinchi. */
+        /** Kategoriyalar (ikonka va ranglari GoalStyle.kt da). */
         val CATEGORIES = listOf("Travel", "Safety", "Tech", "Home", "Education", "Other")
 
         const val PRIORITY_HIGH = "HIGH"
         const val PRIORITY_MEDIUM = "MEDIUM"
         const val PRIORITY_LOW = "LOW"
+        val PRIORITIES = listOf(PRIORITY_HIGH, PRIORITY_MEDIUM, PRIORITY_LOW)
     }
 }
