@@ -1,5 +1,6 @@
 package com.ubaydullayev.expensetracker.presentation.notifications
 
+import com.ubaydullayev.expensetracker.presentation.common.playEnterAnimationOnce
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -92,7 +93,10 @@ class NotificationsScreen :
 
     private fun render(state: NotificationsUiState) {
         // Ro'yxat yoki bo'sh holat
-        adapter.submitList(state.items)
+        adapter.submitList(state.items) {
+            // Ro'yxat farqi fonda hisoblanadi: animatsiyani elementlar qo'yilgandan keyin boshlaymiz
+            if (view != null) binding.rvNotifications.playEnterAnimationOnce(state.items.isNotEmpty(), "notifications")
+        }
         binding.rvNotifications.isVisible = !state.isEmpty
         binding.emptyState.isVisible = state.isEmpty
 

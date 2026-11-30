@@ -22,10 +22,15 @@
     <string name="add_money_title">Add to savings</string>
     <string name="add_money_subtitle">Move money into one of your goals</string>
     <string name="add_money_goal_label">Goal</string>
-    <string name="add_money_no_goals">You don\'t have active goals yet. Create one on the Saving Goals screen.</string>
+    <string name="add_money_no_goals">You don\'t have an active goal yet. Create one, then add money to it.</string>
     <string name="add_money_amount_error">Enter an amount</string>
     <string name="add_money_choose_goal">Choose a goal first</string>
     <string name="add_money_confirm">Add money</string>
     <string name="add_money_progress">%1$s of %2$s saved · %3$s to go</string>
     <string name="add_money_done">Added to %1$s</string>
+
+    <!-- Google bilan kirish -->
+    <string name="google_error_no_account">No Google account found on this phone. Add one in Settings and try again.</string>
+    <string name="google_error_network">No internet connection. Try again.</string>
+    <string name="google_error_generic">Couldn\'t sign in with Google. Try again.</string>
 </resources>

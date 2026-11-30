@@ -1,67 +1,75 @@
 package com.ubaydullayev.expensetracker.adapter.savinggoaladapter
 
-import android.annotation.SuppressLint
+import android.content.res.ColorStateList
+import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.constraintlayout.widget.ConstraintLayout
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.ubaydullayev.expensetracker.databinding.ItemActiveSavingGoalBinding
+import com.ubaydullayev.expensetracker.R
+import com.ubaydullayev.expensetracker.databinding.ItemSavingGoalBinding
 import com.ubaydullayev.expensetracker.domain.model.SavingGoal
-import com.ubaydullayev.expensetracker.utils.GoalColorProvider
+import com.ubaydullayev.expensetracker.presentation.savinggoals.GoalStyle
+import com.ubaydullayev.expensetracker.presentation.savinggoals.goalPlanText
 import com.ubaydullayev.expensetracker.utils.formatAmount
 
+/** Faol maqsadlar: karta bosilsa - amallar, "+ Add" - shu maqsadga pul qo'shish. */
 class ActiveGoalsAdapter(
-    private var items: List<SavingGoal>
+    private var items: List<SavingGoal> = emptyList(),
+    private val onGoalClick: (SavingGoal) -> Unit,
+    private val onAddClick: (SavingGoal) -> Unit
 ) : RecyclerView.Adapter<ActiveGoalsAdapter.ViewHolder>() {
 
-    inner class ViewHolder(val binding: ItemActiveSavingGoalBinding) :
-        RecyclerView.ViewHolder(binding.root)
+    class ViewHolder(val binding: ItemSavingGoalBinding) : RecyclerView.ViewHolder(binding.root)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val binding = ItemActiveSavingGoalBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        )
-        return ViewHolder(binding)
-    }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(
+        ItemSavingGoalBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+    )
 
-    @SuppressLint("SetTextI18n")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val item = items[position]
+        val goal = items[position]
         val b = holder.binding
-        val scheme = GoalColorProvider.getScheme(item.category)
+        val ctx = b.root.context
+        val style = GoalStyle.of(goal.category)
+        val color = ContextCompat.getColor(ctx, style.color)
+        val tint = ContextCompat.getColor(ctx, style.tint)
 
-        b.bannerContainer.setBackgroundResource(scheme.bannerBg)
-        b.ivGoalIcon.setImageResource(scheme.iconRes)
-        b.tvPriority.text = item.priority
-        b.tvTargetDate.text = item.targetDate
+        b.ivGoalIcon.setImageResource(style.icon)
+        b.ivGoalIcon.imageTintList = ColorStateList.valueOf(color)
+        b.iconTile.background = GradientDrawable().apply {
+            cornerRadius = 13f * ctx.resources.displayMetrics.density
+            setColor(tint)
+        }
 
-        b.tvGoalName.text = item.title
-        b.tvCategoryTag.text = item.category
-        b.tvCategoryTag.setTextColor(scheme.tagTextColor)
-        b.tvEstDate.text = item.estimatedDate
+        b.tvGoalName.text = goal.title
+        b.tvGoalMeta.text = if (goal.targetDate.isBlank()) goal.category
+        else ctx.getString(R.string.goals_card_meta, goal.category, goal.targetDate)
 
-        val percent = ((item.currentAmount / item.targetAmount) * 100).toInt()
+        val percent = if (goal.targetAmount > 0) {
+            ((goal.currentAmount / goal.targetAmount) * 100).toInt().coerceIn(0, 100)
+        } else 0
         b.tvPercent.text = "$percent%"
-        b.goalProgressRing.progress = percent
-        b.goalProgressRing.setIndicatorColor(scheme.progressColor)
+        b.goalProgress.setIndicatorColor(color)
+        b.goalProgress.trackColor = tint
+        b.goalProgress.setProgressCompat(percent, true)
 
-        b.tvSaved.text = formatAmount(item.currentAmount)
-        b.tvTargetAmount.text = "/ ${formatAmount(item.targetAmount)}"
+        b.tvAmount.text = ctx.getString(
+            R.string.goals_card_amount, formatAmount(goal.currentAmount), formatAmount(goal.targetAmount)
+        )
 
-        val remaining = item.targetAmount - item.currentAmount
-        b.tvToGo.text = "${formatAmount(remaining)} to go"
+        val (planText, planColor) = ctx.goalPlanText(goal)
+        b.tvPlan.text = planText
+        b.tvPlan.setTextColor(ContextCompat.getColor(ctx, planColor))
 
-        val fillParams = b.goalProgressFill.layoutParams as ConstraintLayout.LayoutParams
-        fillParams.matchConstraintPercentWidth = percent / 100f
-        b.goalProgressFill.layoutParams = fillParams
-        b.goalProgressFill.setBackgroundColor(scheme.progressColor)
+        b.btnAddMoney.contentDescription = ctx.getString(R.string.goals_add_cd, goal.title)
+        b.btnAddMoney.setOnClickListener { onAddClick(goal) }
+        b.root.setOnClickListener { onGoalClick(goal) }
     }
 
-    @SuppressLint("NotifyDataSetChanged")
+    override fun getItemCount() = items.size
+
     fun updateData(newItems: List<SavingGoal>) {
         items = newItems
         notifyDataSetChanged()
     }
-
-    override fun getItemCount() = items.size
 }

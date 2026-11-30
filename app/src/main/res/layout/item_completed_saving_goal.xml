@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Bajarilgan maqsad: ixcham qator, yashil belgi. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="12dp"
-    app:cardBackgroundColor="@color/white"
+    android:layout_marginTop="8dp"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/fin_surface"
     app:cardCornerRadius="18dp"
     app:cardElevation="0dp"
     app:strokeColor="@color/fin_border"
@@ -13,64 +17,63 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
         android:gravity="center_vertical"
-        android:padding="14dp">
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="12dp">
 
         <FrameLayout
-            android:id="@+id/completedIconBg"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:background="@drawable/bg_circle_completed_icon">
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_fin_icon_tile_success">
 
             <ImageView
-                android:id="@+id/ivCompletedIcon"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:layout_gravity="center"
                 android:importantForAccessibility="no"
                 android:src="@drawable/ic_check"
                 app:tint="@color/fin_success" />
-
         </FrameLayout>
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
             android:layout_marginStart="12dp"
+            android:layout_weight="1"
             android:orientation="vertical">
 
             <TextView
-                android:id="@+id/tvCompletedName"
-                android:layout_width="wrap_content"
+                android:id="@+id/tvGoalName"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:ellipsize="end"
                 android:fontFamily="@font/inter_extra_bold"
-                android:text="Emergency Fund"
+                android:maxLines="1"
                 android:textColor="@color/fin_navy"
-                android:textSize="15sp" />
+                android:textSize="14sp"
+                tools:text="New bike" />
 
             <TextView
-                android:id="@+id/tvCompletedDate"
+                android:id="@+id/tvSaved"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:fontFamily="@font/inter_medium"
-                android:text="Completed Feb 2026"
                 android:textColor="@color/fin_text_secondary"
-                android:textSize="12sp" />
-
+                android:textSize="12sp"
+                tools:text="$1,200 saved" />
         </LinearLayout>
 
         <TextView
-            android:id="@+id/tvCompletedAmount"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_pill_success_tint"
             android:fontFamily="@font/inter_extra_bold"
-            android:text="$10,000"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="4dp"
+            android:text="@string/goals_done"
             android:textColor="@color/fin_success"
-            android:textSize="15sp" />
-
+            android:textSize="11sp" />
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

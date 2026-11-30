@@ -43,7 +43,7 @@ class BudgetCategoryAdapter(
             0
         }
 
-        b.progressCategory.progress = percent.coerceAtMost(100)
+        b.progressCategory.setProgressCompat(percent.coerceAtMost(100), true)
         b.tvSpent.text = formatAmount(item.spentAmount)
         b.tvLimit.text = "/ ${formatAmount(item.limitAmount)}"
 

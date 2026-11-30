@@ -7,4 +7,7 @@
     <string name="detail_delete_message">It will be removed from your history, balance and budgets. This can\'t be undone.</string>
     <string name="detail_delete">Delete</string>
     <string name="detail_cancel">Cancel</string>
+    <string name="edit_transaction_title">Edit transaction</string>
+    <string name="edit_transaction_save">Save changes</string>
+    <string name="edit_transaction_saved">Changes saved</string>
 </resources>

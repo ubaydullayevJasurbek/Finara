@@ -33,7 +33,7 @@ interface SavingGoalDao {
     @Query("SELECT * FROM saving_goals WHERE id = :id")
     suspend fun getGoalById(id: Long): SavingGoalEntity?
 
-    @Query("SELECT * FROM saving_goals WHERE status = 'ACTIVE' ORDER BY title ASC")
+    @Query("SELECT * FROM saving_goals WHERE status != 'COMPLETED' ORDER BY title ASC")
     fun getActiveGoals(): Flow<List<SavingGoalEntity>>
 
     // ---- Backup / Restore (BackupManager) ----

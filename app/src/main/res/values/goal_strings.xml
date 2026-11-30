@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saving goals: yaratish oynasi va bo'sh holat -->
+<resources>
+    <string name="goal_new_title">New saving goal</string>
+    <string name="goal_new_subtitle">What are you saving for?</string>
+    <string name="goal_name_hint">Goal name</string>
+    <string name="goal_target_hint">Target amount (%1$s)</string>
+    <string name="goal_category_label">Category</string>
+    <string name="goal_priority_label">Priority</string>
+    <string name="goal_date_label">Target date</string>
+    <string name="goal_create">Create goal</string>
+    <string name="goal_name_required">Enter a name</string>
+    <string name="goal_target_required">Enter an amount</string>
+    <string name="goal_created">Goal "%1$s" created</string>
+    <string name="goal_priority_high">High</string>
+    <string name="goal_priority_medium">Medium</string>
+    <string name="goal_priority_low">Low</string>
+    <string name="goal_empty_title">Start your first goal</string>
+    <string name="goal_empty_body">A trip, a new laptop or a safety cushion. Set a target and add money as you go.</string>
+
+    <!-- Saving Goals ekrani -->
+    <string name="goals_header_subtitle">%1$d active · %2$d completed</string>
+    <string name="goals_target_of">of %1$s</string>
+    <string name="goals_this_month">This month</string>
+    <string name="goals_avg_month">Avg per month</string>
+    <string name="goals_active_title">Active</string>
+    <string name="goals_completed_title">Completed</string>
+    <string name="goals_contributions_title">Contributions</string>
+    <string name="goals_card_meta">%1$s · by %2$s</string>
+    <string name="goals_card_amount">%1$s of %2$s</string>
+    <string name="goals_plan_per_month">%1$s / month to finish on time</string>
+    <string name="goals_plan_overdue">Target date passed</string>
+    <string name="goals_plan_reached">Target reached</string>
+    <string name="goals_plan_no_deadline">No target date</string>
+    <string name="goals_add">Add</string>
+    <string name="goals_add_cd">Add money to %1$s</string>
+    <string name="goals_completed_saved">%1$s saved</string>
+    <string name="goals_done">Done</string>
+
+    <!-- Maqsad amallari -->
+    <string name="goal_actions_summary">%1$s of %2$s · %3$d%%</string>
+    <string name="goal_action_add">Add money</string>
+    <string name="goal_action_edit">Edit goal</string>
+    <string name="goal_action_complete">Mark as completed</string>
+    <string name="goal_action_delete">Delete goal</string>
+    <string name="goal_completed_toast">"%1$s" completed</string>
+    <string name="goal_delete_title">Delete this goal?</string>
+    <string name="goal_delete_message">"%1$s" and its contribution history will be removed. This can\'t be undone.</string>
+    <string name="goal_deleted">Goal deleted</string>
+    <string name="goal_delete">Delete</string>
+    <string name="goal_cancel">Cancel</string>
+    <string name="goal_edit_title">Edit goal</string>
+    <string name="goal_save_changes">Save changes</string>
+    <string name="goal_saved">Changes saved</string>
+</resources>

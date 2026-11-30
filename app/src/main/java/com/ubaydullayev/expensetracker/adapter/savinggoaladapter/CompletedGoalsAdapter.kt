@@ -1,44 +1,37 @@
 package com.ubaydullayev.expensetracker.adapter.savinggoaladapter
 
-import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.databinding.ItemCompletedSavingGoalBinding
 import com.ubaydullayev.expensetracker.domain.model.SavingGoal
-import java.text.SimpleDateFormat
-import java.util.Locale
 import com.ubaydullayev.expensetracker.utils.formatAmount
 
+/** Bajarilgan maqsadlar: ixcham qatorlar; bosilsa amallar (masalan o'chirish). */
 class CompletedGoalsAdapter(
-    private var items: List<SavingGoal>
+    private var items: List<SavingGoal> = emptyList(),
+    private val onGoalClick: (SavingGoal) -> Unit
 ) : RecyclerView.Adapter<CompletedGoalsAdapter.ViewHolder>() {
 
-    inner class ViewHolder(val binding: ItemCompletedSavingGoalBinding) :
-        RecyclerView.ViewHolder(binding.root)
+    class ViewHolder(val binding: ItemCompletedSavingGoalBinding) : RecyclerView.ViewHolder(binding.root)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val binding = ItemCompletedSavingGoalBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        )
-        return ViewHolder(binding)
-    }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int) = ViewHolder(
+        ItemCompletedSavingGoalBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+    )
 
-    @SuppressLint("DefaultLocale", "SetTextI18n")
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val item = items[position]
+        val goal = items[position]
         val b = holder.binding
-
-        b.tvCompletedName.text = item.title
-        b.tvCompletedDate.text = "Target: ${item.targetDate}"
-        b.tvCompletedAmount.text = formatAmount(item.targetAmount)
+        b.tvGoalName.text = goal.title
+        b.tvSaved.text = b.root.context.getString(R.string.goals_completed_saved, formatAmount(goal.currentAmount))
+        b.root.setOnClickListener { onGoalClick(goal) }
     }
 
-    @SuppressLint("NotifyDataSetChanged")
+    override fun getItemCount() = items.size
+
     fun updateData(newItems: List<SavingGoal>) {
         items = newItems
         notifyDataSetChanged()
     }
-
-    override fun getItemCount() = items.size
 }

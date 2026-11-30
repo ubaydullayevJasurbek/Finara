@@ -16,6 +16,9 @@ interface ContributionDao {
     @Query("SELECT * FROM goal_contributions WHERE timestamp >= :sinceTimestamp ORDER BY timestamp ASC")
     fun getContributionsSince(sinceTimestamp: Long): Flow<List<ContributionEntity>>
 
+    @Query("DELETE FROM goal_contributions WHERE goalId = :goalId")
+    suspend fun deleteForGoal(goalId: Long)
+
     // ---- Backup / Restore (BackupManager) ----
 
     @Query("SELECT * FROM goal_contributions")

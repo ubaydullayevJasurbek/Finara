@@ -34,7 +34,7 @@ class CategoryAdapter(private val items: List<BudgetCategory>) :
         ivCategoryIcon.setImageResource(item.iconRes)
         ivCategoryIcon.setColorFilter(item.iconTint)
         cardIcon.setCardBackgroundColor(item.iconBgColor)
-        progressCategory.setProgressCompat(item.percent.coerceAtMost(100), false)
+        progressCategory.setProgressCompat(item.percent.coerceAtMost(100), true)
         progressCategory.setIndicatorColor(s.main)
         ivTrend.setImageResource(if (item.isOverForecast) R.drawable.ic_trend_up else R.drawable.ic_trend_down)
         ivTrend.setColorFilter(if (item.isOverForecast) 0xFFD92D20.toInt() else 0xFF0F7B55.toInt())

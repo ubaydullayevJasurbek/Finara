@@ -13,7 +13,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import java.util.Calendar
-import kotlin.math.ceil
 
 data class SavingGoalsUiState(
     val activeCount: Int = 0,
@@ -21,12 +20,11 @@ data class SavingGoalsUiState(
     val totalSaved: Double = 0.0,
     val totalTarget: Double = 0.0,
     val overallPercent: Int = 0,
-    val milestoneRemaining: Double = 0.0,
-    val nextMilestoneTarget: Int = 0,
     val activeGoals: List<SavingGoal> = emptyList(),
-    val completedGoals: List<SavingGoal> = emptyList(),
-    val plannedGoals: List<SavingGoal> = emptyList()
-)
+    val completedGoals: List<SavingGoal> = emptyList()
+) {
+    val isEmpty: Boolean get() = activeGoals.isEmpty() && completedGoals.isEmpty()
+}
 
 class SavingGoalsViewModel(
     private val savingGoalRepository: SavingGoalRepository,
@@ -38,6 +36,7 @@ class SavingGoalsViewModel(
             .map { allGoals -> buildUiState(allGoals) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), SavingGoalsUiState())
 
+    /** Oxirgi 6 oy; oxirgi element - joriy oy. */
     val monthlyContributions: StateFlow<List<MonthlyContribution>> =
         contributionRepository.getContributionsSince(getSixMonthsAgoTimestamp())
             .map { contributions -> ContributionGrouper.groupByLastSixMonths(contributions) }
@@ -49,16 +48,13 @@ class SavingGoalsViewModel(
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0.0)
 
     private fun buildUiState(allGoals: List<SavingGoal>): SavingGoalsUiState {
-        val active = allGoals.filter { it.status == GoalStatus.ACTIVE }
+        // PLANNED holatini yaratib bo'lmaydi; eski ma'lumotda bo'lsa, faol maqsad sifatida ko'rsatiladi
+        val active = allGoals.filter { it.status != GoalStatus.COMPLETED }
         val completed = allGoals.filter { it.status == GoalStatus.COMPLETED }
-        val planned = allGoals.filter { it.status == GoalStatus.PLANNED }
 
         val totalSaved = active.sumOf { it.currentAmount }
         val totalTarget = active.sumOf { it.targetAmount }
-        val percent = if (totalTarget > 0) ((totalSaved / totalTarget) * 100).toInt() else 0
-
-        val nextMilestone = (ceil(totalSaved / 1000.0) * 1000).toInt()
-        val remaining = nextMilestone - totalSaved
+        val percent = if (totalTarget > 0) ((totalSaved / totalTarget) * 100).toInt().coerceIn(0, 100) else 0
 
         return SavingGoalsUiState(
             activeCount = active.size,
@@ -66,11 +62,8 @@ class SavingGoalsViewModel(
             totalSaved = totalSaved,
             totalTarget = totalTarget,
             overallPercent = percent,
-            milestoneRemaining = remaining,
-            nextMilestoneTarget = nextMilestone,
             activeGoals = active,
-            completedGoals = completed,
-            plannedGoals = planned
+            completedGoals = completed
         )
     }
 

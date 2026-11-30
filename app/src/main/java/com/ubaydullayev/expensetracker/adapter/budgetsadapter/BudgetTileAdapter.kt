@@ -73,7 +73,7 @@ class BudgetTileAdapter(
         b.tvCategoryName.text = item.title
         b.tvAmounts.text = "${formatAmount(item.spentAmount)} / ${formatAmount(item.limitAmount)}"
         b.tvPercent.text = "$percent%"
-        b.progressRing.progress = percent.coerceAtMost(100)
+        b.progressRing.setProgressCompat(percent.coerceAtMost(100), true)
 
         // Holat: 80% gacha Safe (yashil), 80-99% Near limit (sariq), 100%+ Over (qizil)
         val (mainRes, softRes, labelRes) = when {

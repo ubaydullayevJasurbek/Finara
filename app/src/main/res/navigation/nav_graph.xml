@@ -189,7 +189,51 @@
             android:id="@+id/savingGoalsScreen"
             android:name="com.ubaydullayev.expensetracker.presentation.savinggoals.SavingGoalsScreen"
             android:label="screen_saving_goals"
-            tools:layout="@layout/screen_saving_goals" />
+            tools:layout="@layout/screen_saving_goals">
+            <action
+                android:id="@+id/action_savingGoalsScreen_to_createGoalSheet"
+                app:destination="@id/createGoalSheet" />
+            <action
+                android:id="@+id/action_savingGoalsScreen_to_goalActionsSheet"
+                app:destination="@id/goalActionsSheet" />
+            <action
+                android:id="@+id/action_savingGoalsScreen_to_addMoneyToGoalScreen"
+                app:destination="@id/addMoneyToGoalScreen" />
+        </fragment>
+
+        <!-- Maqsad amallari: Add money / Edit / Complete / Delete -->
+        <dialog
+            android:id="@+id/goalActionsSheet"
+            android:name="com.ubaydullayev.expensetracker.presentation.savinggoals.GoalActionsSheet"
+            android:label="sheet_goal_actions"
+            tools:layout="@layout/sheet_goal_actions">
+            <argument
+                android:name="goalId"
+                app:argType="long" />
+            <action
+                android:id="@+id/action_goalActionsSheet_to_addMoneyToGoalScreen"
+                app:destination="@id/addMoneyToGoalScreen"
+                app:popUpTo="@id/goalActionsSheet"
+                app:popUpToInclusive="true" />
+            <action
+                android:id="@+id/action_goalActionsSheet_to_createGoalSheet"
+                app:destination="@id/createGoalSheet"
+                app:popUpTo="@id/goalActionsSheet"
+                app:popUpToInclusive="true" />
+        </dialog>
+
+        <!-- Yangi maqsad (bottom sheet): Saving Goals va Add Money'dan -->
+        <dialog
+            android:id="@+id/createGoalSheet"
+            android:name="com.ubaydullayev.expensetracker.presentation.savinggoals.CreateGoalSheet"
+            android:label="sheet_create_goal"
+            tools:layout="@layout/sheet_create_goal">
+            <!-- Tahrirlash rejimi: maqsad id'si (-1 - yangi maqsad) -->
+            <argument
+                android:name="goalId"
+                android:defaultValue="-1L"
+                app:argType="long" />
+        </dialog>
 
         <fragment
             android:id="@+id/addTransactionScreen"
@@ -201,6 +245,12 @@
                 android:name="transactionType"
                 android:defaultValue="Expense"
                 app:argType="string" />
+
+            <!-- Tahrirlash rejimi: mavjud tranzaksiya id'si (-1 - yangi tranzaksiya) -->
+            <argument
+                android:name="transactionId"
+                android:defaultValue="-1L"
+                app:argType="long" />
 
         </fragment>
 
@@ -214,6 +264,9 @@
                 android:name="transactionId"
                 app:argType="long" />
 
+            <action
+                android:id="@+id/action_transactionDetailScreen_to_addTransactionScreen"
+                app:destination="@id/addTransactionScreen" />
         </fragment>
 
         <!-- Bottom sheet: "+" menyusidan ochiladi -->
@@ -221,7 +274,19 @@
             android:id="@+id/addMoneyToGoalScreen"
             android:name="com.ubaydullayev.expensetracker.presentation.addmoney.AddMoneyToGoalScreen"
             android:label="screen_add_money_to_goal"
-            tools:layout="@layout/screen_add_money_to_goal" />
+            tools:layout="@layout/screen_add_money_to_goal">
+            <!-- Oldindan tanlangan maqsad (-1 - tanlanmagan) -->
+            <argument
+                android:name="goalId"
+                android:defaultValue="-1L"
+                app:argType="long" />
+            <!-- Maqsad yo'q bo'lsa: Add Money yopilib, Create goal ochiladi -->
+            <action
+                android:id="@+id/action_addMoneyToGoalScreen_to_createGoalSheet"
+                app:destination="@id/createGoalSheet"
+                app:popUpTo="@id/addMoneyToGoalScreen"
+                app:popUpToInclusive="true" />
+        </dialog>
         <fragment
             android:id="@+id/notificationsScreen"
             android:name="com.ubaydullayev.expensetracker.presentation.notifications.NotificationsScreen"
