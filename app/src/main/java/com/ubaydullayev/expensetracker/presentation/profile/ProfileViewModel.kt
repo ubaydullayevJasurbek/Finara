@@ -15,6 +15,7 @@ import com.ubaydullayev.expensetracker.data.backup.BackupFormatException
 import com.ubaydullayev.expensetracker.data.backup.BackupManager
 import com.ubaydullayev.expensetracker.data.backup.BackupSummary
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
+import com.ubaydullayev.expensetracker.domain.model.UserProfile
 import com.ubaydullayev.expensetracker.domain.model.Transaction
 import com.ubaydullayev.expensetracker.domain.repository.SavingGoalRepository
 import com.ubaydullayev.expensetracker.domain.repository.TransactionRepository
@@ -67,24 +68,38 @@ class ProfileViewModel(
         ?.takeIf { it > 0 }
         ?.let { SimpleDateFormat("MMM yyyy", Locale.US).format(Date(it)) }
 
+    private data class Settings(
+        val profile: UserProfile,
+        val currency: String,
+        val hideBalance: Boolean,
+        val spendingAlerts: Boolean,
+        val dailyReminder: Boolean,
+    )
+
     private val settings = combine(
         prefs.profile,
         prefs.currencyCode,
-        prefs.hideBalanceOnStart
-    ) { profile, currency, hideBalance -> Triple(profile, currency, hideBalance) }
+        prefs.hideBalanceOnStart,
+        prefs.spendingAlerts,
+        prefs.dailyReminder,
+    ) { profile, currency, hideBalance, alerts, reminder ->
+        Settings(profile, currency, hideBalance, alerts, reminder)
+    }
 
     val uiState: StateFlow<ProfileUiState> = combine(
         settings,
         transactionRepository.getAllTransactions().map { it.size },
         savingGoalRepository.getAllGoals().map { it.size },
         busy
-    ) { (profile, currency, hideBalance), transactions, goals, isBusy ->
+    ) { s, transactions, goals, isBusy ->
         ProfileUiState(
-            name = profile.displayName,
-            email = profile.email,
-            initials = profile.initials,
-            currencyCode = currency,
-            hideBalanceOnStart = hideBalance,
+            name = s.profile.displayName,
+            email = s.profile.email,
+            initials = s.profile.initials,
+            currencyCode = s.currency,
+            hideBalanceOnStart = s.hideBalance,
+            spendingAlerts = s.spendingAlerts,
+            dailyReminder = s.dailyReminder,
             transactionCount = transactions,
             goalCount = goals,
             memberSince = memberSince(),
@@ -114,6 +129,10 @@ class ProfileViewModel(
     fun setCurrency(code: String) = prefs.setCurrencyCode(code)
 
     fun setHideBalanceOnStart(hide: Boolean) = prefs.setHideBalanceOnStart(hide)
+
+    fun setSpendingAlerts(enabled: Boolean) = prefs.setSpendingAlerts(enabled)
+
+    fun setDailyReminder(enabled: Boolean) = prefs.setDailyReminder(enabled)
 
     fun signOut() = runBusy {
         session.signOut()

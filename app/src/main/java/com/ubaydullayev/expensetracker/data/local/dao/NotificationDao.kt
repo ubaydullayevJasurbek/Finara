@@ -2,6 +2,7 @@ package com.ubaydullayev.expensetracker.data.local.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import com.ubaydullayev.expensetracker.data.local.entity.NotificationEntity
 import kotlinx.coroutines.flow.Flow
@@ -17,6 +18,13 @@ interface NotificationDao {
 
     @Insert
     suspend fun insert(notification: NotificationEntity)
+
+    /**
+     * Shu [NotificationEntity.dedupKey] bilan yozuv bo'lsa, hech narsa qilmaydi.
+     * Qaytaradi: yangi qator id'si yoki -1 (allaqachon bor edi).
+     */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIfNew(notification: NotificationEntity): Long
 
     @Query("UPDATE notifications SET isRead = 1 WHERE id = :id")
     suspend fun markAsRead(id: Long)

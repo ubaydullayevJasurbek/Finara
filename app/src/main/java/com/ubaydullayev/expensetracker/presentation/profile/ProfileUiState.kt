@@ -6,6 +6,8 @@ data class ProfileUiState(
     val initials: String = "?",
     val currencyCode: String = "USD",
     val hideBalanceOnStart: Boolean = false,
+    val spendingAlerts: Boolean = true,
+    val dailyReminder: Boolean = true,
     val transactionCount: Int? = null,
     val goalCount: Int? = null,
     /** Masalan "Nov 2026"; Firebase ma'lumot bermasa null. */

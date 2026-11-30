@@ -1,6 +1,8 @@
 package com.ubaydullayev.expensetracker.app
 
 import android.app.Application
+import com.ubaydullayev.expensetracker.core.notify.FinaraNotifier
+import com.ubaydullayev.expensetracker.core.notify.ReminderScheduler
 import androidx.appcompat.app.AppCompatDelegate
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
 
@@ -18,5 +20,8 @@ class App : Application() {
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
         // Saqlangan valyutani CurrencyFormatter.current ga yuklaydi (UserPreferences init ichida)
         UserPreferences.getInstance(this)
+        // Bildirishnoma kanallari va kechki tekshiruv signali (sozlamalarga qarab)
+        FinaraNotifier.createChannels(this)
+        ReminderScheduler.sync(this)
     }
 }

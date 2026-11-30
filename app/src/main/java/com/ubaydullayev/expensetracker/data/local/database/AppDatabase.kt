@@ -27,6 +27,7 @@ import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
  * 1 - dastlabki sxema (upcoming_bills jadvali bilan).
  * 2 - upcoming_bills olib tashlandi: takrorlanuvchi to'lovlar "Recurring" belgili
  *     tranzaksiyalardan hisoblanadi (RecurringPayment).
+ * 3 - notifications.dedupKey (unique): ilova yaratgan ogohlantirishlar takrorlanmaydi.
  */
 @Database(
     entities = [
@@ -37,7 +38,7 @@ import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
         ContributionEntity::class,
         NotificationEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -60,6 +61,16 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** Bildirishnomalarga takrorlanmaslik kaliti qo'shiladi; mavjud yozuvlar saqlanadi. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE notifications ADD COLUMN dedupKey TEXT")
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS index_notifications_dedupKey ON notifications (dedupKey)"
+                )
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
@@ -67,7 +78,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "expense_tracker_db"
                 )
-                    .addMigrations(MIGRATION_1_2)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                     .build()
                     .also { INSTANCE = it }
             }

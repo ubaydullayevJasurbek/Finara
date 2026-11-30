@@ -40,7 +40,8 @@ class BackupCodecTest {
         customCategories = listOf(CustomCategoryEntity(id = 1, name = "Pets")),
         contributions = listOf(ContributionEntity(id = 11, goalId = 3, amount = 240.0, timestamp = 1_795_100_000_000)),
         notifications = listOf(
-            NotificationEntity(id = 5, title = "Budget", message = "92%", type = "BUDGET", timestamp = 1_795_200_000_000, isRead = true)
+            NotificationEntity(id = 5, title = "Budget", message = "92%", type = "BUDGET", timestamp = 1_795_200_000_000, isRead = true, dedupKey = "budget:1:2026-11:80"),
+            NotificationEntity(id = 6, title = "Old", message = "", type = "BILL", timestamp = 1_795_200_000_001)
         )
     )
 
