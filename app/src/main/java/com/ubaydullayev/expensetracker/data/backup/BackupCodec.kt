@@ -166,6 +166,7 @@ object BackupCodec {
     private fun NotificationEntity.toJson() = JSONObject().apply {
         put("id", id); put("title", title); put("message", message); put("type", type)
         put("timestamp", timestamp); put("isRead", isRead)
+        dedupKey?.let { put("dedupKey", it) }
     }
 
     private fun JSONObject.toNotification() = NotificationEntity(
@@ -174,6 +175,8 @@ object BackupCodec {
         message = optString("message", ""),
         type = getString("type"),
         timestamp = getLong("timestamp"),
-        isRead = optBoolean("isRead", false)
+        isRead = optBoolean("isRead", false),
+        // Eski zaxiralarda yo'q: null - kalitsiz yozuv
+        dedupKey = if (has("dedupKey") && !isNull("dedupKey")) getString("dedupKey") else null
     )
 }

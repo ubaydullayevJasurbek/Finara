@@ -23,6 +23,18 @@ class UserPreferences(context: Context) {
     private val _hideBalanceOnStart = MutableStateFlow(prefs.getBoolean(KEY_HIDE_BALANCE, false))
     val hideBalanceOnStart: StateFlow<Boolean> = _hideBalanceOnStart.asStateFlow()
 
+    /** Budjet, to'lov va maqsad ogohlantirishlari (ilova ichida va telefonda). */
+    private val _spendingAlerts = MutableStateFlow(prefs.getBoolean(KEY_SPENDING_ALERTS, true))
+    val spendingAlerts: StateFlow<Boolean> = _spendingAlerts.asStateFlow()
+
+    /** Har kuni 20:00 da: bugun hech narsa kiritilmagan bo'lsa eslatma. */
+    private val _dailyReminder = MutableStateFlow(prefs.getBoolean(KEY_DAILY_REMINDER, true))
+    val dailyReminder: StateFlow<Boolean> = _dailyReminder.asStateFlow()
+
+    /** Android 13+ bildirishnoma ruxsati bir marta avtomatik so'raladi. */
+    val notificationPermissionAsked: Boolean
+        get() = prefs.getBoolean(KEY_NOTIF_PERMISSION_ASKED, false)
+
     /** Qurilmadagi ma'lumotlar egasining Firebase UID'i (null - hali belgilanmagan). */
     val ownerUid: String?
         get() = prefs.getString(KEY_OWNER_UID, null)
@@ -51,6 +63,18 @@ class UserPreferences(context: Context) {
         _hideBalanceOnStart.value = hide
     }
 
+    fun setSpendingAlerts(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_SPENDING_ALERTS, enabled) }
+        _spendingAlerts.value = enabled
+    }
+
+    fun setDailyReminder(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_DAILY_REMINDER, enabled) }
+        _dailyReminder.value = enabled
+    }
+
+    fun setNotificationPermissionAsked() = prefs.edit { putBoolean(KEY_NOTIF_PERMISSION_ASKED, true) }
+
     fun setOwnerUid(uid: String) = prefs.edit { putString(KEY_OWNER_UID, uid) }
 
     fun setRememberSession(remember: Boolean) = prefs.edit { putBoolean(KEY_REMEMBER, remember) }
@@ -60,6 +84,8 @@ class UserPreferences(context: Context) {
         prefs.edit(commit = true) { clear() }
         _profile.value = readProfile()
         _hideBalanceOnStart.value = false
+        _spendingAlerts.value = true
+        _dailyReminder.value = true
         _currencyCode.value = DEFAULT_CURRENCY
         CurrencyFormatter.current = AppCurrency.fromCode(DEFAULT_CURRENCY)
     }
@@ -74,6 +100,9 @@ class UserPreferences(context: Context) {
         private const val KEY_EMAIL = "email"
         private const val KEY_CURRENCY = "currency"
         private const val KEY_HIDE_BALANCE = "hide_balance_on_start"
+        private const val KEY_SPENDING_ALERTS = "notif_spending_alerts"
+        private const val KEY_DAILY_REMINDER = "notif_daily_reminder"
+        private const val KEY_NOTIF_PERMISSION_ASKED = "notif_permission_asked"
         private const val KEY_OWNER_UID = "owner_uid"
         private const val KEY_REMEMBER = "remember_session"
         private const val DEFAULT_CURRENCY = "USD"

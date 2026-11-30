@@ -9,6 +9,8 @@ import android.content.ActivityNotFoundException
 import android.content.DialogInterface
 import android.content.Intent
 import android.content.res.ColorStateList
+import android.os.Build
+import android.provider.Settings
 import android.os.Bundle
 import androidx.activity.result.contract.ActivityResultContracts
 import android.view.LayoutInflater
@@ -31,12 +33,16 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.snackbar.Snackbar
 import com.google.firebase.Firebase
 import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.auth
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.core.auth.GoogleSignInHelper
 import com.ubaydullayev.expensetracker.core.auth.SessionManager
+import com.ubaydullayev.expensetracker.core.notify.AlertSync
+import com.ubaydullayev.expensetracker.core.notify.FinaraNotifier
+import com.ubaydullayev.expensetracker.core.notify.ReminderScheduler
 import com.ubaydullayev.expensetracker.data.backup.BackupSummary
 import com.ubaydullayev.expensetracker.data.backup.BackupManager
 import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
@@ -82,6 +88,16 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
     private val googleHelper by lazy { GoogleSignInHelper(this, Firebase.auth) }
 
     /** Zaxira faylini qayerga saqlashni foydalanuvchi tanlaydi (telefon, Drive...). */
+    /** Android 13+: bildirishnoma ruxsati. Rad etilsa - telefon sozlamalariga yo'l ko'rsatiladi. */
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                viewLifecycleOwner.lifecycleScope.launch { AlertSync.run(requireContext()) }
+            } else {
+                showNotificationsBlocked()
+            }
+        }
+
     private val createBackupFile =
         registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
             uri?.let { viewModel.backupTo(it) }
@@ -129,6 +145,14 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
         rowHideBalance.setup(
             R.drawable.ic_eye_off, R.string.profile_hide_balance,
             subtitle = R.string.profile_hide_balance_sub, trailing = Trailing.SWITCH
+        )
+        rowSpendingAlerts.setup(
+            R.drawable.ic_notifications, R.string.profile_spending_alerts,
+            subtitle = R.string.profile_spending_alerts_sub, trailing = Trailing.SWITCH
+        )
+        rowDailyReminder.setup(
+            R.drawable.ic_clock, R.string.profile_daily_reminder,
+            subtitle = R.string.profile_daily_reminder_sub, trailing = Trailing.SWITCH
         )
         rowBackup.setup(R.drawable.ic_backup, R.string.profile_backup, R.string.profile_backup_sub)
         rowRestore.setup(R.drawable.ic_restore, R.string.profile_restore, R.string.profile_restore_sub)
@@ -179,6 +203,21 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
             viewModel.setHideBalanceOnStart(checked)
         }
 
+        rowSpendingAlerts.root.setOnClickListener { rowSpendingAlerts.switchRow.toggle() }
+        // render() ham switch'ni o'rnatadi: holat bilan bir xil bo'lsa - bu foydalanuvchi emas
+        rowSpendingAlerts.switchRow.setOnCheckedChangeListener { _, checked ->
+            if (checked == viewModel.uiState.value.spendingAlerts) return@setOnCheckedChangeListener
+            viewModel.setSpendingAlerts(checked)
+            onNotificationSettingChanged(checked)
+            if (checked) viewLifecycleOwner.lifecycleScope.launch { AlertSync.run(requireContext()) }
+        }
+        rowDailyReminder.root.setOnClickListener { rowDailyReminder.switchRow.toggle() }
+        rowDailyReminder.switchRow.setOnCheckedChangeListener { _, checked ->
+            if (checked == viewModel.uiState.value.dailyReminder) return@setOnCheckedChangeListener
+            viewModel.setDailyReminder(checked)
+            onNotificationSettingChanged(checked)
+        }
+
         rowBackup.root.setOnClickListener {
             val date = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
             createBackupFile.launch("finara-backup-$date.json")
@@ -221,6 +260,13 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
 
         if (rowHideBalance.switchRow.isChecked != state.hideBalanceOnStart) {
             rowHideBalance.switchRow.isChecked = state.hideBalanceOnStart
+        }
+
+        if (rowSpendingAlerts.switchRow.isChecked != state.spendingAlerts) {
+            rowSpendingAlerts.switchRow.isChecked = state.spendingAlerts
+        }
+        if (rowDailyReminder.switchRow.isChecked != state.dailyReminder) {
+            rowDailyReminder.switchRow.isChecked = state.dailyReminder
         }
 
         progressBusy.visibility = if (state.busy) View.VISIBLE else View.GONE
@@ -424,6 +470,42 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
             startActivity(intent)
         } catch (e: ActivityNotFoundException) {
             toast(R.string.profile_no_email_app)
+        }
+    }
+
+    // ---------- Bildirishnomalar ----------
+
+    /** Kechki signalni yangilaydi; yoqilganda telefon bildirishnoma chiqara olishini tekshiradi. */
+    private fun onNotificationSettingChanged(enabled: Boolean) {
+        val context = requireContext()
+        ReminderScheduler.sync(context)
+        if (!enabled || FinaraNotifier.canPost(context)) return
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !FinaraNotifier.hasPermission(context)) {
+            notificationPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            showNotificationsBlocked()
+        }
+    }
+
+    /** Ruxsat yo'q yoki telefon sozlamalarida o'chirilgan: ilova ichidagi ro'yxat baribir ishlaydi. */
+    private fun showNotificationsBlocked() {
+        Snackbar.make(binding.root, R.string.profile_notif_blocked, Snackbar.LENGTH_LONG)
+            .setAction(R.string.profile_notif_open_settings) { openNotificationSettings() }
+            .show()
+    }
+
+    private fun openNotificationSettings() {
+        val context = requireContext()
+        val intent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+        } else {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())
+        }
+        try {
+            startActivity(intent)
+        } catch (e: ActivityNotFoundException) {
+            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri()))
         }
     }
 

@@ -1,6 +1,8 @@
 package com.ubaydullayev.expensetracker.presentation.main
 
+import android.Manifest
 import android.content.res.ColorStateList
+import android.os.Build
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
@@ -9,6 +11,7 @@ import android.view.animation.OvershootInterpolator
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
@@ -22,13 +25,25 @@ import androidx.core.view.updatePadding
 import androidx.core.widget.NestedScrollView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.recyclerview.widget.RecyclerView
 import com.ubaydullayev.expensetracker.R
+import com.ubaydullayev.expensetracker.core.notify.AlertSync
+import com.ubaydullayev.expensetracker.core.notify.FinaraNotifier
+import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
+import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
 import com.ubaydullayev.expensetracker.databinding.ActivityMainBinding
 import com.ubaydullayev.expensetracker.presentation.common.MotionCoordinator
 import com.ubaydullayev.expensetracker.presentation.common.navigateToTab
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
 
@@ -60,6 +75,12 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    /** Android 13+: ruxsat berilsa, hozirgi holat darhol tekshiriladi. */
+    private val notificationPermission =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) lifecycleScope.launch { AlertSync.run(this@MainActivity) }
+        }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         enableEdgeToEdge()
@@ -76,6 +97,36 @@ class MainActivity : AppCompatActivity() {
         applyBottomBarInset()
         setupBottomBar()
         reserveSpaceUnderBottomBar()
+        watchForAlerts()
+    }
+
+    /**
+     * Ilova ochiq paytda tranzaksiya, budjet yoki maqsad o'zgarsa - ogohlantirishlarni tekshiradi.
+     * Ketma-ket o'zgarishlar (masalan, zaxiradan tiklash) bitta tekshiruvga yig'iladi.
+     */
+    private fun watchForAlerts() {
+        val db = AppDatabase.getInstance(this)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                merge(
+                    db.transactionDao().getAllTransactions().map { },
+                    db.budgetDao().getAllBudgets().map { },
+                    db.savingGoalDao().getAllGoals().map { },
+                ).collectLatest {
+                    delay(ALERT_CHECK_DELAY_MS)
+                    AlertSync.run(this@MainActivity)
+                }
+            }
+        }
+    }
+
+    /** Home birinchi marta ochilganda bir marta so'raladi (rad etilsa, Profile'dan yoqiladi). */
+    private fun maybeAskNotificationPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+        val prefs = UserPreferences.getInstance(this)
+        if (prefs.notificationPermissionAsked || FinaraNotifier.hasPermission(this)) return
+        prefs.setNotificationPermissionAsked()
+        notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
     }
 
     private fun setupBottomBar() {
@@ -90,6 +141,7 @@ class MainActivity : AppCompatActivity() {
             val isTabScreen = tabs.any { it.destinationId == destination.id }
             binding.bottomBarContainer.isVisible = isTabScreen
             if (isTabScreen) selectTab(destination.id)
+            if (destination.id == R.id.homeScreen) maybeAskNotificationPermission()
         }
     }
 
@@ -195,6 +247,7 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         const val INDICATOR_ANIM_MS = 320L
+        const val ALERT_CHECK_DELAY_MS = 800L
     }
 
     private fun applyBottomBarInset() {

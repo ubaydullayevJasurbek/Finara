@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ilova o'zi yaratadigan bildirishnomalar va ularning sozlamalari. -->
+<resources>
+    <!-- Kanallar (telefon sozlamalarida ko'rinadi) -->
+    <string name="notif_channel_alerts">Spending alerts</string>
+    <string name="notif_channel_alerts_desc">Budget limits, upcoming payments and reached goals</string>
+    <string name="notif_channel_reminders">Daily reminder</string>
+    <string name="notif_channel_reminders_desc">An evening reminder to log the day\'s expenses</string>
+
+    <!-- Budjet -->
+    <string name="notif_budget_warning_title">%1$s budget at %2$d%%</string>
+    <string name="notif_budget_warning_text">You\'ve spent %1$s of %2$s. %3$s left for %4$s.</string>
+    <string name="notif_budget_over_title">%1$s budget exceeded</string>
+    <string name="notif_budget_over_text">You\'ve spent %1$s of your %2$s limit this month (%3$s over).</string>
+    <plurals name="notif_days">
+        <item quantity="one">%d day</item>
+        <item quantity="other">%d days</item>
+    </plurals>
+
+    <!-- Takroriy to'lov -->
+    <string name="notif_payment_title">%1$s is due %2$s</string>
+    <string name="notif_payment_today">today</string>
+    <string name="notif_payment_tomorrow">tomorrow</string>
+    <string name="notif_payment_in_days">in %d days</string>
+    <string name="notif_payment_text">%1$s · %2$s. Make sure the money is there.</string>
+
+    <!-- Maqsad -->
+    <string name="notif_goal_title">Goal reached: %1$s 🎉</string>
+    <string name="notif_goal_text">You saved %1$s. Mark it as completed or set a new goal.</string>
+
+    <!-- Kunlik eslatma (faqat telefonda, ro'yxatga yozilmaydi) -->
+    <string name="notif_daily_title">Did you spend anything today?</string>
+    <string name="notif_daily_text">Take 10 seconds to log today\'s expenses in Finara.</string>
+
+    <!-- Profile sozlamalari -->
+    <string name="profile_section_notifications">Notifications</string>
+    <string name="profile_spending_alerts">Spending alerts</string>
+    <string name="profile_spending_alerts_sub">Budgets at 80% and 100%, payments due, goals reached</string>
+    <string name="profile_daily_reminder">Daily reminder</string>
+    <string name="profile_daily_reminder_sub">At 20:00 if nothing was logged today</string>
+    <string name="profile_notif_blocked">Notifications are turned off for Finara. Allow them in phone settings.</string>
+    <string name="profile_notif_open_settings">Settings</string>
+</resources>
