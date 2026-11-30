@@ -2,9 +2,12 @@ package com.ubaydullayev.expensetracker.adapter.transactionadapter
 
 import android.annotation.SuppressLint
 import android.graphics.drawable.GradientDrawable
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.ubaydullayev.expensetracker.domain.model.Transaction
 import com.ubaydullayev.expensetracker.databinding.ItemTransactionBinding
@@ -15,7 +18,9 @@ import com.ubaydullayev.expensetracker.utils.DateFormatter
 import com.ubaydullayev.expensetracker.utils.formatAmount
 
 class TransactionsAdapter(
-    private var items: List<Transaction>
+    private var items: List<Transaction>,
+    /** null - qatorlar bosilmaydi (Home). Analytics'da Detail ekraniga o'tadi. */
+    private val onItemClick: ((transaction: Transaction, row: View) -> Unit)? = null
 ) : RecyclerView.Adapter<TransactionsAdapter.ViewHolder>() {
 
     inner class ViewHolder(val binding: ItemTransactionBinding) :
@@ -67,6 +72,17 @@ class TransactionsAdapter(
         }
 
         b.divider.visibility = if (position == items.size - 1) View.GONE else View.VISIBLE
+
+        if (onItemClick != null) {
+            // Detail'ga container transform uchun har qatorning nomi noyob bo'lishi kerak
+            ViewCompat.setTransitionName(b.root, "top_expense_${item.id}")
+            b.root.setOnClickListener { onItemClick.invoke(item, b.root) }
+            if (b.root.foreground == null) {
+                val ripple = TypedValue()
+                b.root.context.theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
+                b.root.foreground = ContextCompat.getDrawable(b.root.context, ripple.resourceId)
+            }
+        }
     }
 
     @SuppressLint("NotifyDataSetChanged")

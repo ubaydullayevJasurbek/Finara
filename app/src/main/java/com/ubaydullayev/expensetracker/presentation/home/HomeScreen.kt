@@ -318,7 +318,7 @@ class HomeScreen :
         if (insight == null) return
         binding.tvInsightText.text = insight.text
         binding.tvInsightPeriod.text = insight.period
-        binding.btnInsightAction.setText(R.string.home_see_transactions)
+        binding.btnInsightAction.setText(R.string.home_see_analytics)
     }
 
     private fun setupHeroInsets() {
@@ -408,9 +408,12 @@ class HomeScreen :
             findNavController().navigate(R.id.action_homeScreen_to_savingGoalsScreen)
         }
 
-        // Insight -> tranzaksiyalar ro'yxati
+        // Insight va daromad/xarajat bloki -> Analytics (joriy oy)
         binding.btnInsightAction.setOnClickListener {
-            findNavController().navigateToTab(R.id.transactionScreen)
+            findNavController().navigate(R.id.action_homeScreen_to_analyticsScreen)
+        }
+        binding.incomeExpenseBox.setOnClickListener {
+            findNavController().navigate(R.id.action_homeScreen_to_analyticsScreen)
         }
 
         // SavingGoals "See all"

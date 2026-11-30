@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fin_bg"
+    tools:context=".presentation.analytics.AnalyticsScreen">
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/analyticsScrollView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="never"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp">
+
+            <!-- ==================== 1. HERO ====================
+                 Status bar ostiga cho'ziladi: tepa inset kodda paddingTop'ga qo'shiladi. -->
+            <LinearLayout
+                android:id="@+id/heroContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero_analytics"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingTop="12dp"
+                android:paddingBottom="22dp">
+
+                <!-- ← Analytics -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBack"
+                        style="@style/AnalyticsGlassIconButton"
+                        android:contentDescription="@string/analytics_cd_back"
+                        app:icon="@drawable/ic_back" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/inter_extra_bold"
+                        android:text="@string/analytics_title"
+                        android:textColor="@color/white"
+                        android:textSize="24sp" />
+                </LinearLayout>
+
+                <!-- Oy almashtirgich: ◀ November 2026 ▶ -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPrevMonth"
+                        style="@style/AnalyticsGlassIconButton"
+                        android:contentDescription="@string/tx_cd_prev_month"
+                        android:rotation="180"
+                        app:icon="@drawable/ic_chevron_right" />
+
+                    <TextView
+                        android:id="@+id/tvMonth"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="8dp"
+                        android:gravity="center"
+                        android:minWidth="128dp"
+                        android:textColor="@color/white"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        tools:text="November 2026" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNextMonth"
+                        style="@style/AnalyticsGlassIconButton"
+                        android:contentDescription="@string/tx_cd_next_month"
+                        app:icon="@drawable/ic_chevron_right" />
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/inter_medium"
+                    android:text="@string/analytics_spent_in_month"
+                    android:textColor="@color/white_70"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvSpentAmount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/inter_extra_bold"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.02"
+                    android:textColor="@color/white"
+                    android:textSize="34sp"
+                    tools:text="$2,184.50" />
+
+                <!-- Income / Net / Saved: glass plitkalar -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        style="@style/AnalyticsHeroTile"
+                        android:layout_marginEnd="4dp">
+
+                        <TextView
+                            style="@style/AnalyticsHeroTileLabel"
+                            android:text="@string/analytics_income" />
+
+                        <TextView
+                            android:id="@+id/tvHeroIncome"
+                            style="@style/AnalyticsHeroTileValue"
+                            tools:text="$3,200" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/AnalyticsHeroTile"
+                        android:layout_marginHorizontal="4dp">
+
+                        <TextView
+                            style="@style/AnalyticsHeroTileLabel"
+                            android:text="@string/analytics_net" />
+
+                        <TextView
+                            android:id="@+id/tvHeroNet"
+                            style="@style/AnalyticsHeroTileValue"
+                            tools:text="+$1,015" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        style="@style/AnalyticsHeroTile"
+                        android:layout_marginStart="4dp">
+
+                        <TextView
+                            style="@style/AnalyticsHeroTileLabel"
+                            android:text="@string/analytics_saved" />
+
+                        <TextView
+                            android:id="@+id/tvHeroSaved"
+                            style="@style/AnalyticsHeroTileValue"
+                            tools:text="32%" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ==================== 2. 6 OYLIK GRAFIK ==================== -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardTrend"
+                style="@style/AnalyticsCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        style="@style/AnalyticsCardTitle"
+                        android:text="@string/analytics_trend_title" />
+
+                    <TextView
+                        style="@style/AnalyticsCardSubtitle"
+                        android:text="@string/analytics_trend_subtitle" />
+
+                    <com.ubaydullayev.expensetracker.presentation.analytics.TrendBarChartView
+                        android:id="@+id/trendChart"
+                        android:layout_width="match_parent"
+                        android:layout_height="180dp"
+                        android:layout_marginTop="14dp" />
+
+                    <!-- Tanlangan oy qiymatlari -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:background="@drawable/bg_analytics_dot"
+                            android:backgroundTint="@color/analytics_income" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="@string/analytics_legend_income"
+                            android:textColor="@color/fin_text_secondary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvLegendIncome"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:textColor="@color/fin_navy"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            tools:text="$3,200" />
+
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="10dp"
+                            android:background="@drawable/bg_analytics_dot"
+                            android:backgroundTint="@color/fin_orange" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="@string/analytics_legend_expense"
+                            android:textColor="@color/fin_text_secondary"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tvLegendExpense"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:textColor="@color/fin_navy"
+                            android:textSize="13sp"
+                            android:textStyle="bold"
+                            tools:text="$2,184" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ==================== Bo'sh oy ==================== -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardEmpty"
+                style="@style/AnalyticsCard"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="24dp">
+
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_fin_icon_tile"
+                        android:importantForAccessibility="no"
+                        android:padding="12dp"
+                        android:src="@drawable/ic_analytics"
+                        app:tint="@color/fin_blue" />
+
+                    <TextView
+                        android:id="@+id/tvEmptyTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:gravity="center"
+                        android:textColor="@color/fin_navy"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="No transactions in November" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="2dp"
+                        android:text="@string/analytics_empty_text"
+                        android:textColor="@color/fin_text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Oyda tranzaksiya bo'lsa ko'rinadigan bloklar -->
+            <LinearLayout
+                android:id="@+id/contentContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- ==================== 3. KATEGORIYALAR ==================== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardCategories"
+                    style="@style/AnalyticsCard">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            style="@style/AnalyticsCardTitle"
+                            android:text="@string/analytics_categories_title" />
+
+                        <TextView
+                            android:id="@+id/tvCategoriesSubtitle"
+                            style="@style/AnalyticsCardSubtitle"
+                            tools:text="5 categories" />
+
+                        <FrameLayout
+                            android:layout_width="180dp"
+                            android:layout_height="180dp"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="16dp">
+
+                            <com.ubaydullayev.expensetracker.presentation.analytics.DonutChartView
+                                android:id="@+id/donutChart"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent" />
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center_horizontal"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/inter_medium"
+                                    android:text="@string/analytics_donut_caption"
+                                    android:textColor="@color/fin_text_secondary"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:id="@+id/tvDonutTotal"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="@font/inter_extra_bold"
+                                    android:maxWidth="124dp"
+                                    android:maxLines="1"
+                                    android:textColor="@color/fin_navy"
+                                    android:textSize="18sp"
+                                    app:autoSizeMaxTextSize="18sp"
+                                    app:autoSizeMinTextSize="11sp"
+                                    app:autoSizeTextType="uniform"
+                                    tools:text="$2,184" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <!-- Kategoriya qatorlari kodda qo'shiladi (item_analytics_category) -->
+                        <LinearLayout
+                            android:id="@+id/categoryList"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ==================== 4. O'TGAN OY BILAN SOLISHTIRISH ==================== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardCompare"
+                    style="@style/AnalyticsCard">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:id="@+id/tvCompareTitle"
+                            style="@style/AnalyticsCardTitle"
+                            tools:text="Compared to October" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                style="@style/AnalyticsStatTile"
+                                android:layout_marginEnd="5dp">
+
+                                <TextView
+                                    style="@style/AnalyticsStatLabel"
+                                    android:text="@string/analytics_compare_spending" />
+
+                                <TextView
+                                    android:id="@+id/tvCmpSpending"
+                                    style="@style/AnalyticsStatValue"
+                                    tools:text="$2,184" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/pillCmpSpending"
+                                        style="@style/AnalyticsChangePill"
+                                        android:layout_marginEnd="6dp"
+                                        tools:text="▲ 12%" />
+
+                                    <TextView
+                                        android:id="@+id/tvCmpSpendingSub"
+                                        style="@style/AnalyticsStatSub"
+                                        tools:text="was $1,950" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <LinearLayout
+                                style="@style/AnalyticsStatTile"
+                                android:layout_marginStart="5dp">
+
+                                <TextView
+                                    style="@style/AnalyticsStatLabel"
+                                    android:text="@string/analytics_compare_income" />
+
+                                <TextView
+                                    android:id="@+id/tvCmpIncome"
+                                    style="@style/AnalyticsStatValue"
+                                    tools:text="$3,200" />
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/pillCmpIncome"
+                                        style="@style/AnalyticsChangePill"
+                                        android:layout_marginEnd="6dp"
+                                        tools:text="0%" />
+
+                                    <TextView
+                                        android:id="@+id/tvCmpIncomeSub"
+                                        style="@style/AnalyticsStatSub"
+                                        tools:text="was $3,200" />
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
+
+                            <LinearLayout
+                                style="@style/AnalyticsStatTile"
+                                android:layout_marginEnd="5dp">
+
+                                <TextView
+                                    style="@style/AnalyticsStatLabel"
+                                    android:text="@string/analytics_compare_per_day" />
+
+                                <TextView
+                                    android:id="@+id/tvCmpPerDay"
+                                    style="@style/AnalyticsStatValue"
+                                    tools:text="$91" />
+
+                                <TextView
+                                    android:id="@+id/tvCmpPerDaySub"
+                                    style="@style/AnalyticsStatSub"
+                                    android:layout_marginTop="4dp"
+                                    tools:text="over 24 days" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                style="@style/AnalyticsStatTile"
+                                android:layout_marginStart="5dp">
+
+                                <TextView
+                                    style="@style/AnalyticsStatLabel"
+                                    android:text="@string/analytics_compare_increase" />
+
+                                <TextView
+                                    android:id="@+id/tvCmpIncrease"
+                                    style="@style/AnalyticsStatValue"
+                                    tools:text="Groceries" />
+
+                                <TextView
+                                    android:id="@+id/tvCmpIncreaseSub"
+                                    style="@style/AnalyticsStatSub"
+                                    android:layout_marginTop="4dp"
+                                    tools:text="+$120" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ==================== 5. ENG KATTA XARAJATLAR ==================== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardTopExpenses"
+                    style="@style/AnalyticsCard">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingHorizontal="16dp"
+                        android:paddingTop="16dp"
+                        android:paddingBottom="6dp">
+
+                        <TextView
+                            style="@style/AnalyticsCardTitle"
+                            android:text="@string/analytics_top_title" />
+
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/rvTopExpenses"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:nestedScrollingEnabled="false"
+                            android:overScrollMode="never"
+                            tools:itemCount="3"
+                            tools:listitem="@layout/item_transaction" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

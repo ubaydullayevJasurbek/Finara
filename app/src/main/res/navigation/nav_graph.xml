@@ -149,6 +149,10 @@
                 android:id="@+id/action_homeScreen_to_savingGoalsScreen"
                 app:destination="@id/savingGoalsScreen" />
 
+            <action
+                android:id="@+id/action_homeScreen_to_analyticsScreen"
+                app:destination="@id/analyticsScreen" />
+
         </fragment>
         <fragment
             android:id="@+id/transactionScreen"
@@ -158,6 +162,9 @@
             <action
                 android:id="@+id/action_transactionScreen_to_transactionDetailScreen"
                 app:destination="@id/transactionDetailScreen" />
+            <action
+                android:id="@+id/action_transactionScreen_to_analyticsScreen"
+                app:destination="@id/analyticsScreen" />
         </fragment>
         <fragment
             android:id="@+id/budgetScreen"
@@ -287,6 +294,22 @@
                 app:popUpTo="@id/addMoneyToGoalScreen"
                 app:popUpToInclusive="true" />
         </dialog>
+        <!-- Analytics: Home va Transactions'dan; tanlangan oy bilan ochiladi -->
+        <fragment
+            android:id="@+id/analyticsScreen"
+            android:name="com.ubaydullayev.expensetracker.presentation.analytics.AnalyticsScreen"
+            android:label="screen_analytics"
+            tools:layout="@layout/screen_analytics">
+            <!-- 0 = joriy oy, -1 = o'tgan oy... -->
+            <argument
+                android:name="monthOffset"
+                android:defaultValue="0"
+                app:argType="integer" />
+            <action
+                android:id="@+id/action_analyticsScreen_to_transactionDetailScreen"
+                app:destination="@id/transactionDetailScreen" />
+        </fragment>
+
         <fragment
             android:id="@+id/notificationsScreen"
             android:name="com.ubaydullayev.expensetracker.presentation.notifications.NotificationsScreen"

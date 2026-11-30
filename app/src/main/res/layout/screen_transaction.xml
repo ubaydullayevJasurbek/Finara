@@ -37,13 +37,28 @@
                 android:paddingTop="16dp"
                 android:paddingBottom="22dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                <!-- Sarlavha + Analytics tugmasi (tanlangan oy bilan ochadi) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/inter_extra_bold"
-                    android:text="@string/nav_transactions"
-                    android:textColor="@color/white"
-                    android:textSize="24sp" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/inter_extra_bold"
+                        android:text="@string/nav_transactions"
+                        android:textColor="@color/white"
+                        android:textSize="24sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenAnalytics"
+                        style="@style/AnalyticsGlassIconButton"
+                        android:contentDescription="@string/analytics_cd_open"
+                        app:icon="@drawable/ic_analytics" />
+                </LinearLayout>
 
                 <!-- Oy almashtirgich: ◀ November 2026 ▶ -->
                 <LinearLayout

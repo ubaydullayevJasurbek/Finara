@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ustunli grafik ikonka (tint bilan bo'yaladi). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M5,13h2.5a1,1 0,0 1,1 1v5a1,1 0,0 1,-1 1H5a1,1 0,0 1,-1 -1v-5a1,1 0,0 1,1 -1zM10.75,4h2.5a1,1 0,0 1,1 1v14a1,1 0,0 1,-1 1h-2.5a1,1 0,0 1,-1 -1V5a1,1 0,0 1,1 -1zM16.5,9H19a1,1 0,0 1,1 1v9a1,1 0,0 1,-1 1h-2.5a1,1 0,0 1,-1 -1v-9a1,1 0,0 1,1 -1z" />
+</vector>

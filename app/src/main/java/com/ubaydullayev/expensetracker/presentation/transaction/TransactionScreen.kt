@@ -137,6 +137,12 @@ class TransactionScreen :
         }
         binding.btnPrevMonth.setOnClickListener { viewModel.previousMonth() }
         binding.btnNextMonth.setOnClickListener { viewModel.nextMonth() }
+        // Analytics shu ekranda tanlangan oy bilan ochiladi
+        binding.btnOpenAnalytics.setOnClickListener {
+            findNavController().navigate(
+                TransactionScreenDirections.actionTransactionScreenToAnalyticsScreen(viewModel.monthOffset.value)
+            )
+        }
     }
 
     @SuppressLint("SetTextI18n")
