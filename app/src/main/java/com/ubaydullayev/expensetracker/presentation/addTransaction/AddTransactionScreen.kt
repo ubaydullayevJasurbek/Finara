@@ -31,7 +31,15 @@ import com.ubaydullayev.expensetracker.data.repository.TransactionRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.DialogAddMerchantBinding
 import com.ubaydullayev.expensetracker.databinding.DialogAddNoteBinding
 import com.ubaydullayev.expensetracker.databinding.ScreenAddTransactionBinding
+import com.ubaydullayev.expensetracker.domain.model.RecurringBill
+import com.ubaydullayev.expensetracker.domain.model.RecurringFrequency
+import com.ubaydullayev.expensetracker.domain.model.RecurringSchedule
 import com.ubaydullayev.expensetracker.domain.model.Transaction
+import com.ubaydullayev.expensetracker.data.repository.RecurringBillRepositoryImpl
+import com.ubaydullayev.expensetracker.presentation.common.finaraChoiceChip
+import com.ubaydullayev.expensetracker.presentation.recurring.RecurringUi
+import com.google.android.material.chip.Chip
+import androidx.core.view.isVisible
 import com.ubaydullayev.expensetracker.presentation.addTransaction.categorysheet.CategoryPickerSheet
 import com.ubaydullayev.expensetracker.presentation.common.BaseFragment
 import com.ubaydullayev.expensetracker.presentation.common.applySystemBarInsetsAsPadding
@@ -49,6 +57,9 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
     private var selectedTimestamp: Long = System.currentTimeMillis()
 
     private var enteredNote: String = ""
+
+    /** Recurring yoqilgan xarajat qanchalik tez-tez takrorlanadi. */
+    private var recurringFrequency = RecurringFrequency.MONTHLY
 
     /** Tahrirlash rejimi: Detail'dagi Edit tugmasidan ochilganda mavjud tranzaksiya id'si. */
     private val editingId: Long? get() = args.transactionId.takeIf { it > 0 }
@@ -83,6 +94,7 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         updateDateTimeDisplay()
         setupNoteInput()
         setupAddTransactionButton()
+        setupRecurringFrequency()
 
         // Ekran qayta yaratilganda (masalan burilishda) maydonlar allaqachon to'ldirilgan bo'ladi
         if (editingId != null && savedInstanceState == null) loadForEditing()
@@ -113,6 +125,10 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
             enteredNote = t.note
             updateNoteDisplay()
             binding.switchRecurring.isChecked = t.isRecurring
+            // Shu to'lov ro'yxatda bo'lsa, uning davriyligi tanlanadi
+            AppDatabase.getInstance(requireContext()).recurringBillDao()
+                .findByTitleAndCategory(t.title.trim(), t.category)
+                ?.let { selectFrequency(RecurringFrequency.from(it.frequency)) }
             binding.switchReceipt.isChecked = t.hasAttachment
         }
     }
@@ -189,8 +205,23 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         val repository = TransactionRepositoryImpl(
             AppDatabase.getInstance(requireContext()).transactionDao()
         )
+        val recurringRepository = RecurringBillRepositoryImpl(AppDatabase.getInstance(requireContext()))
 
         viewLifecycleOwner.lifecycleScope.launch {
+            // Recurring xarajat: Recurring payments ro'yxatiga qo'shiladi yoki yangilanadi
+            if (transaction.isRecurring && !transaction.isIncome) {
+                val anchor = RecurringSchedule.dayOfMonth(transaction.timestamp)
+                recurringRepository.upsertFromTransaction(
+                    RecurringBill(
+                        title = transaction.title.trim(),
+                        category = transaction.category,
+                        amount = transaction.amount,
+                        frequency = recurringFrequency,
+                        nextDue = RecurringSchedule.advance(transaction.timestamp, recurringFrequency, anchor),
+                        anchorDay = anchor,
+                    )
+                )
+            }
             if (editingId != null) {
                 // Tahrirlash: o'sha yozuv yangilanadi va Detail ekranga qaytiladi
                 AppDatabase.getInstance(requireContext()).transactionDao().update(transaction.toEntity())
@@ -201,6 +232,33 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
                 findNavController().popBackStack(R.id.homeScreen, false)
             }
         }
+    }
+
+    /** Weekly / Monthly / Yearly: faqat Recurring yoqilgan xarajatda ko'rinadi. */
+    private fun setupRecurringFrequency() {
+        val group = binding.chipGroupRecurringFrequency
+        RecurringFrequency.entries.forEach { value ->
+            val chip = requireContext().finaraChoiceChip(getString(RecurringUi.frequencyLabel(value)))
+            chip.tag = value
+            chip.setOnCheckedChangeListener { _, checked -> if (checked) recurringFrequency = value }
+            group.addView(chip)
+            if (value == recurringFrequency) chip.isChecked = true
+        }
+        binding.switchRecurring.setOnCheckedChangeListener { _, _ -> updateFrequencyVisibility() }
+        updateFrequencyVisibility()
+    }
+
+    private fun selectFrequency(value: RecurringFrequency) {
+        val group = binding.chipGroupRecurringFrequency
+        for (i in 0 until group.childCount) {
+            val chip = group.getChildAt(i) as Chip
+            if (chip.tag == value) chip.isChecked = true
+        }
+    }
+
+    private fun updateFrequencyVisibility() {
+        binding.chipGroupRecurringFrequency.isVisible =
+            binding.switchRecurring.isChecked && selectedType == "Expense"
     }
 
     private fun shakeView(view: View) {
@@ -340,6 +398,7 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
 
     private fun applyTypeSelection(type: String) {
         selectedType = type // aks holda Income/Transfer tab tanlansa ham tranzaksiya "Expense" bo'lib saqlanardi
+        updateFrequencyVisibility()
 
         binding.tabExpense.background = null
         binding.tabIncome.background = null

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home: takrorlanuvchi to'lovlar -->
+<!-- Takroriy to'lovlar: Home, Recurring payments ekrani, amallar va tahrirlash oynalari -->
 <resources>
     <string name="recurring_due_today">Due today</string>
     <string name="recurring_due_tomorrow">Tomorrow</string>
@@ -11,7 +11,64 @@
         <item quantity="one">Overdue %d day</item>
         <item quantity="other">Overdue %d days</item>
     </plurals>
-    <string name="recurring_subtitle">Monthly · %1$s</string>
-    <string name="recurring_monthly_total">%1$s / month</string>
+    <!-- "Monthly · Dec 5" -->
+    <string name="recurring_subtitle">%1$s · %2$s</string>
+    <string name="recurring_monthly_total">%1$s / month →</string>
     <string name="recurring_empty">Turn on Recurring when you add rent, internet or a subscription. Finara will show the next payment here.</string>
+
+    <string name="recurring_weekly">Weekly</string>
+    <string name="recurring_monthly">Monthly</string>
+    <string name="recurring_yearly">Yearly</string>
+    <string name="recurring_paused_pill">Paused</string>
+
+    <!-- Ekran -->
+    <string name="recurring_title">Recurring payments</string>
+    <string name="recurring_header_subtitle">%1$d active · %2$d paused</string>
+    <string name="recurring_cd_add">Add recurring payment</string>
+    <string name="recurring_cd_back">Back</string>
+    <string name="recurring_per_month">Per month</string>
+    <string name="recurring_per_year">%s per year</string>
+    <string name="recurring_next_label">Next payment</string>
+    <string name="recurring_next_value">%1$s · %2$s</string>
+    <string name="recurring_next_none">Nothing scheduled</string>
+    <string name="recurring_due_week_label">Due in 7 days</string>
+    <string name="recurring_section_active">Active</string>
+    <string name="recurring_section_paused">Paused</string>
+    <string name="recurring_empty_title">No recurring payments yet</string>
+    <string name="recurring_empty_text">Add rent, internet or subscriptions to see what\'s coming and get a reminder before each payment.</string>
+    <string name="recurring_add_first">Add recurring payment</string>
+
+    <!-- Amallar -->
+    <string name="recurring_action_paid">Mark as paid</string>
+    <string name="recurring_action_paid_sub">Adds %s as an expense today</string>
+    <string name="recurring_action_edit">Edit</string>
+    <string name="recurring_action_pause">Pause</string>
+    <string name="recurring_action_pause_sub">No reminders until you resume</string>
+    <string name="recurring_action_resume">Resume</string>
+    <string name="recurring_action_delete">Delete</string>
+    <string name="recurring_actions_summary">%1$s · %2$s · next %3$s</string>
+    <string name="recurring_paid_toast">%1$s paid. Next payment: %2$s</string>
+    <string name="recurring_paused_toast">%s paused</string>
+    <string name="recurring_resumed_toast">%s resumed</string>
+    <string name="recurring_deleted_toast">Recurring payment deleted</string>
+    <string name="recurring_delete_title">Delete recurring payment?</string>
+    <string name="recurring_delete_message">%s will be removed from upcoming payments. Past expenses stay in your transactions.</string>
+    <string name="recurring_cancel">Cancel</string>
+    <string name="recurring_delete">Delete</string>
+
+    <!-- Qo'shish / tahrirlash -->
+    <string name="recurring_new_title">New recurring payment</string>
+    <string name="recurring_new_subtitle">Rent, internet, subscriptions…</string>
+    <string name="recurring_edit_title">Edit recurring payment</string>
+    <string name="recurring_name_hint">Name</string>
+    <string name="recurring_amount_hint">Amount (%s)</string>
+    <string name="recurring_category_label">Category</string>
+    <string name="recurring_frequency_label">Repeats</string>
+    <string name="recurring_next_date_label">Next payment</string>
+    <string name="recurring_create">Add payment</string>
+    <string name="recurring_save">Save changes</string>
+    <string name="recurring_name_required">Enter a name</string>
+    <string name="recurring_amount_required">Enter an amount</string>
+    <string name="recurring_created">%s added</string>
+    <string name="recurring_saved">Changes saved</string>
 </resources>

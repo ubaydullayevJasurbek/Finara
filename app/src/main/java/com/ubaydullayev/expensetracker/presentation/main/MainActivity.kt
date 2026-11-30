@@ -101,7 +101,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * Ilova ochiq paytda tranzaksiya, budjet yoki maqsad o'zgarsa - ogohlantirishlarni tekshiradi.
+     * Ilova ochiq paytda tranzaksiya, budjet, maqsad yoki takroriy to'lov o'zgarsa - ogohlantirishlarni tekshiradi.
      * Ketma-ket o'zgarishlar (masalan, zaxiradan tiklash) bitta tekshiruvga yig'iladi.
      */
     private fun watchForAlerts() {
@@ -112,6 +112,7 @@ class MainActivity : AppCompatActivity() {
                     db.transactionDao().getAllTransactions().map { },
                     db.budgetDao().getAllBudgets().map { },
                     db.savingGoalDao().getAllGoals().map { },
+                    db.recurringBillDao().getAll().map { },
                 ).collectLatest {
                     delay(ALERT_CHECK_DELAY_MS)
                     AlertSync.run(this@MainActivity)

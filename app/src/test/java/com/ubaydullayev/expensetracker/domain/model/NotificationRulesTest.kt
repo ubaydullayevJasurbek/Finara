@@ -27,6 +27,11 @@ class NotificationRulesTest {
     private fun recurring(title: String, time: Long) =
         Transaction(1, title, "Software", 12.99, isIncome = false, timestamp = time, isRecurring = true)
 
+    private fun bill(title: String, due: Long, paused: Boolean = false) = RecurringBill(
+        id = 1, title = title, category = "Software", amount = 12.99,
+        frequency = RecurringFrequency.MONTHLY, nextDue = due, anchorDay = 1, isPaused = paused
+    )
+
     @Test
     fun `budget below 80 percent is quiet`() {
         assertTrue(NotificationRules.budgetEvents(listOf(budget(1, 79.0, 100.0)), now, tz).isEmpty())
@@ -62,19 +67,19 @@ class NotificationRulesTest {
 
     @Test
     fun `payment due within two days is reminded with a per-date key`() {
-        // oxirgi to'lov 26-oktyabr -> keyingisi 26-noyabr (2 kun qoldi)
-        val events = NotificationRules.paymentEvents(listOf(recurring("Netflix", at(2026, Calendar.OCTOBER, 26))), now, tz)
+        val events = NotificationRules.paymentEvents(listOf(bill("Netflix", at(2026, Calendar.NOVEMBER, 26, 0))), now, tz)
         val e = events.single() as NotificationEvent.PaymentDue
         assertEquals(2, e.daysUntil)
         assertEquals("bill:netflix|Software:2026-11-26", e.key)
     }
 
     @Test
-    fun `payment due today is reminded but far or overdue ones are not`() {
-        val today = recurring("Internet", at(2026, Calendar.OCTOBER, 24))
-        val far = recurring("Spotify", at(2026, Calendar.NOVEMBER, 10))
-        val overdue = recurring("Gym", at(2026, Calendar.OCTOBER, 20))
-        val events = NotificationRules.paymentEvents(listOf(today, far, overdue), now, tz)
+    fun `payment due today is reminded but far, overdue or paused ones are not`() {
+        val today = bill("Internet", at(2026, Calendar.NOVEMBER, 24, 0))
+        val far = bill("Spotify", at(2026, Calendar.DECEMBER, 10, 0))
+        val overdue = bill("Gym", at(2026, Calendar.NOVEMBER, 20, 0))
+        val paused = bill("Cloud", at(2026, Calendar.NOVEMBER, 25, 0), paused = true)
+        val events = NotificationRules.paymentEvents(listOf(today, far, overdue, paused), now, tz)
         assertEquals(listOf("Internet"), events.map { (it as NotificationEvent.PaymentDue).title })
         assertEquals(0, (events.single() as NotificationEvent.PaymentDue).daysUntil)
     }
@@ -89,7 +94,7 @@ class NotificationRulesTest {
     fun `evaluate combines all sources`() {
         val events = NotificationRules.evaluate(
             budgets = listOf(budget(1, 90.0, 100.0)),
-            transactions = listOf(recurring("Netflix", at(2026, Calendar.OCTOBER, 25))),
+            bills = listOf(bill("Netflix", at(2026, Calendar.NOVEMBER, 25, 0))),
             goals = listOf(goal(7, 50.0, 50.0)),
             now = now,
             timeZone = tz,

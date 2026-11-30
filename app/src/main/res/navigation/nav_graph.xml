@@ -153,6 +153,10 @@
                 android:id="@+id/action_homeScreen_to_analyticsScreen"
                 app:destination="@id/analyticsScreen" />
 
+            <action
+                android:id="@+id/action_homeScreen_to_recurringScreen"
+                app:destination="@id/recurringScreen" />
+
         </fragment>
         <fragment
             android:id="@+id/transactionScreen"
@@ -309,6 +313,48 @@
                 android:id="@+id/action_analyticsScreen_to_transactionDetailScreen"
                 app:destination="@id/transactionDetailScreen" />
         </fragment>
+
+        <!-- Recurring payments: Home'dagi "Upcoming payments" bo'limidan -->
+        <fragment
+            android:id="@+id/recurringScreen"
+            android:name="com.ubaydullayev.expensetracker.presentation.recurring.RecurringScreen"
+            android:label="screen_recurring"
+            tools:layout="@layout/screen_recurring">
+            <action
+                android:id="@+id/action_recurringScreen_to_recurringActionsSheet"
+                app:destination="@id/recurringActionsSheet" />
+            <action
+                android:id="@+id/action_recurringScreen_to_editRecurringSheet"
+                app:destination="@id/editRecurringSheet" />
+        </fragment>
+
+        <!-- To'lov amallari: Mark as paid / Edit / Pause / Delete -->
+        <dialog
+            android:id="@+id/recurringActionsSheet"
+            android:name="com.ubaydullayev.expensetracker.presentation.recurring.RecurringActionsSheet"
+            android:label="sheet_recurring_actions"
+            tools:layout="@layout/sheet_recurring_actions">
+            <argument
+                android:name="billId"
+                app:argType="long" />
+            <action
+                android:id="@+id/action_recurringActionsSheet_to_editRecurringSheet"
+                app:destination="@id/editRecurringSheet"
+                app:popUpTo="@id/recurringActionsSheet"
+                app:popUpToInclusive="true" />
+        </dialog>
+
+        <!-- Takroriy to'lov qo'shish / tahrirlash (billId: -1 - yangi) -->
+        <dialog
+            android:id="@+id/editRecurringSheet"
+            android:name="com.ubaydullayev.expensetracker.presentation.recurring.EditRecurringSheet"
+            android:label="sheet_edit_recurring"
+            tools:layout="@layout/sheet_edit_recurring">
+            <argument
+                android:name="billId"
+                android:defaultValue="-1L"
+                app:argType="long" />
+        </dialog>
 
         <fragment
             android:id="@+id/notificationsScreen"
