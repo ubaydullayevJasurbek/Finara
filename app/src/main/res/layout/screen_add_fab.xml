@@ -104,20 +104,22 @@
         android:baselineAligned="false"
         android:orientation="horizontal">
 
+        <!-- Transfer yashirin: hisoblar (hamyonlar) qo'shilguncha ishlamaydi (P0 #1).
+             Saving goal shu qatorni to'liq egallaydi. -->
         <include
             android:id="@+id/cardTransfer"
             layout="@layout/item_add_option_card"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginEnd="6dp"
-            android:layout_weight="1" />
+            android:layout_weight="1"
+            android:visibility="gone" />
 
         <include
             android:id="@+id/cardSavingGoal"
             layout="@layout/item_add_option_card"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
             android:layout_weight="1" />
     </LinearLayout>
 

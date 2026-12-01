@@ -433,8 +433,11 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         binding.tabTransfer.setOnClickListener { applyTypeSelection("Transfer") }
     }
 
-    private fun applyTypeSelection(type: String) {
-        selectedType = type // aks holda Income/Transfer tab tanlansa ham tranzaksiya "Expense" bo'lib saqlanardi
+    private fun applyTypeSelection(requested: String) {
+        // Transfer hisoblar (hamyonlar) qo'shilguncha o'chirilgan: u xarajat bo'lib saqlanib, balansni
+        // noto'g'ri kamaytirardi. Eski havola yoki argument bilan kelsa ham Expense ochiladi (P0 #1).
+        val type = if (requested == "Transfer") "Expense" else requested
+        selectedType = type // aks holda Income tab tanlansa ham tranzaksiya "Expense" bo'lib saqlanardi
         updateFrequencyVisibility()
 
         binding.tabExpense.background = null

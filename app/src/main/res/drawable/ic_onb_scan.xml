@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onboarding 3 glyph: chek skanerlash (ramka burchaklari + chek). ic_onb_ai uslubida, white @97%. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="78dp"
+    android:height="78dp"
+    android:viewportWidth="78"
+    android:viewportHeight="78">
+    <!-- Kamera ramkasi burchaklari -->
+    <path
+        android:pathData="M11,24V17C11,13.6863 13.6863,11 17,11H24M54,11H61C64.3137,11 67,13.6863 67,17V24M67,54V61C67,64.3137 64.3137,67 61,67H54M24,67H17C13.6863,67 11,64.3137 11,61V54"
+        android:fillColor="#00000000"
+        android:strokeColor="#F7FFFFFF"
+        android:strokeWidth="4.875"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Chek: tishli pastki chet va qatorlar -->
+    <path
+        android:pathData="M28,22H50V54L46.333,51L42.667,54L39,51L35.333,54L31.667,51L28,54Z"
+        android:fillColor="#00000000"
+        android:strokeColor="#F7FFFFFF"
+        android:strokeWidth="3.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M33.5,31H44.5M33.5,38H44.5M33.5,45H39"
+        android:fillColor="#00000000"
+        android:strokeColor="#F7FFFFFF"
+        android:strokeWidth="3.9"
+        android:strokeLineCap="round" />
+</vector>
