@@ -221,7 +221,7 @@
                     android:text="@string/remember_me"
                     android:textColor="@color/text_secondary"
                     android:textSize="13sp"
-                    app:buttonTint="@color/brand_green" />
+                    app:buttonTint="@color/fin_blue" />
 
                 <Space
                     android:layout_width="0dp"
@@ -232,7 +232,7 @@
                     android:id="@+id/forgotPasswordBtn"
                     style="@style/Widget.Finara.TextLink"
                     android:text="@string/forgot_password"
-                    android:textColor="@color/brand_badge_green" />
+                    android:textColor="@color/fin_blue" />
             </LinearLayout>
 
             <!-- Primary CTA: pill-shaped gradient button with a trailing arrow. -->

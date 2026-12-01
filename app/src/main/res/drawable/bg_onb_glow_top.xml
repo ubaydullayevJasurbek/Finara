@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Figma 254:15: 260dp radial glow, #33D999 @34% -> transparent. -->
+<!-- Figma 254:15: 260dp radial glow, #3A9FD6 @34% -> transparent. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
     <gradient

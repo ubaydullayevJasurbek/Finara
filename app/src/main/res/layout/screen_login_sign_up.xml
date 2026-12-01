@@ -246,7 +246,7 @@
                 android:text="@string/agree_terms"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp"
-                app:buttonTint="@color/brand_green" />
+                app:buttonTint="@color/fin_blue" />
 
             <!-- Primary CTA: pill-shaped gradient button with a trailing arrow (Figma 262:114) -->
             <com.google.android.material.button.MaterialButton

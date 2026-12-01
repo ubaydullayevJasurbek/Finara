@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><!-- Sign In brand panel gradient (Figma 262:15): 133.631deg, #0F6B4D/#084533/#0A261F. -->
+<?xml version="1.0" encoding="utf-8"?><!-- Sign In brand panel gradient (Figma 262:15): 133.631deg, #0B5A80/#0A3A55/#061A24. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="390dp"
@@ -14,16 +14,16 @@
                 android:startY="-31.9"
                 android:type="linear">
                 <item
-                    android:color="#FF0F6B4D"
+                    android:color="#FF0B5A80"
                     android:offset="0" />
                 <item
-                    android:color="#FF084533"
+                    android:color="#FF0A3A55"
                     android:offset="0.41379" />
                 <item
-                    android:color="#FF0A261F"
+                    android:color="#FF061A24"
                     android:offset="0.68966" />
                 <item
-                    android:color="#FF0A261F"
+                    android:color="#FF061A24"
                     android:offset="1" />
             </gradient>
         </aapt:attr>

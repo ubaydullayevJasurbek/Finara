@@ -465,14 +465,9 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
 
         selectedTab.setTextColor(ContextCompat.getColor(requireContext(), selectedTextColor))
 
-        // Panel rangi turga qarab: Expense qizil, Income yashil, Transfer ko'k
-        binding.panelBg.setImageResource(
-            when (type) {
-                "Expense" -> R.drawable.bg_add_panel_expense
-                "Income" -> R.drawable.bg_add_panel_income
-                else -> R.drawable.bg_add_panel_transfer
-            }
-        )
+        // Panel har doim brend navy rangida (audit qarori #4: ilova bitta rangda). Tur endi
+        // tanlangan tab matnining rangi bilan ko'rinadi: Expense qizil, Income yashil.
+        binding.panelBg.setImageResource(R.drawable.bg_add_panel_transfer)
 
 
         binding.tvScreenTitle.text = if (editingId != null) getString(R.string.edit_transaction_title) else when (type) {
