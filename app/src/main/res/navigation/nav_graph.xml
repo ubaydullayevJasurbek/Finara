@@ -157,6 +157,11 @@
                 android:id="@+id/action_homeScreen_to_recurringScreen"
                 app:destination="@id/recurringScreen" />
 
+            <!-- Scan receipt: o'qilgan chek bilan Add Transaction -->
+            <action
+                android:id="@+id/action_homeScreen_to_addTransactionScreen"
+                app:destination="@id/addTransactionScreen" />
+
         </fragment>
         <fragment
             android:id="@+id/transactionScreen"
@@ -263,6 +268,20 @@
             <!-- Tahrirlash rejimi: mavjud tranzaksiya id'si (-1 - yangi tranzaksiya) -->
             <argument
                 android:name="transactionId"
+                android:defaultValue="-1L"
+                app:argType="long" />
+
+            <!-- Chekdan o'qilgan qiymatlar (Home > Scan receipt). Bo'sh / -1 - topilmagan -->
+            <argument
+                android:name="receiptAmount"
+                android:defaultValue=""
+                app:argType="string" />
+            <argument
+                android:name="receiptMerchant"
+                android:defaultValue=""
+                app:argType="string" />
+            <argument
+                android:name="receiptDate"
                 android:defaultValue="-1L"
                 app:argType="long" />
 

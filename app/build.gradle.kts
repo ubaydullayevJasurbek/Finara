@@ -100,4 +100,7 @@ dependencies {
 
     implementation(libs.lottie)
 
+    // Chek skanerlash: matnni telefonning o'zida o'qiydi (internet shart emas)
+    implementation(libs.mlkit.text.recognition)
+
 }

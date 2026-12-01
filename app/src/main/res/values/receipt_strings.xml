@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home > Scan receipt -->
+<resources>
+    <string name="receipt_source_title">Scan a receipt</string>
+    <string name="receipt_source_camera">Take a photo</string>
+    <string name="receipt_source_gallery">Choose from gallery</string>
+    <string name="receipt_reading">Reading the receipt…</string>
+    <string name="receipt_not_found">Couldn\'t read the receipt. Fill in the details yourself.</string>
+    <string name="receipt_partly_found">Check the details: some fields couldn\'t be read.</string>
+    <string name="receipt_no_camera">No camera app found on this phone.</string>
+</resources>

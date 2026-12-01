@@ -397,7 +397,7 @@
 
                 <!-- Quick actions: faqat ishlaydiganlari.
                      "Add" bottom bar'dagi "+" da, Statistics -> Budget tab.
-                     Scan: OCR ulanmaguncha gone; ulangach visible qiling. -->
+                     Scan: chek rasmidan summa/do'kon/sana (ML Kit, ReceiptScanner). -->
                 <LinearLayout
                     android:id="@+id/quickActionsContainer"
                     android:layout_width="match_parent"
@@ -418,7 +418,6 @@
                         android:textColor="@color/white"
                         android:textSize="13sp"
                         android:textStyle="bold"
-                        android:visibility="gone"
                         app:backgroundTint="@color/onb_white_16"
                         app:cornerRadius="14dp"
                         app:icon="@drawable/scan_qr_code"
@@ -428,8 +427,7 @@
                         app:iconTint="@color/white"
                         app:rippleColor="@color/onb_white_20"
                         app:strokeColor="@color/onb_white_20"
-                        app:strokeWidth="1dp"
-                        tools:visibility="visible" />
+                        app:strokeWidth="1dp" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnAddToGoal"

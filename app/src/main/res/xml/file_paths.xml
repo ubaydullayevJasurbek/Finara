@@ -4,4 +4,8 @@
     <cache-path
         name="exports"
         path="exports/" />
+    <!-- Home > Scan receipt: kamera surati shu yerga yoziladi -->
+    <cache-path
+        name="receipts"
+        path="receipts/" />
 </paths>
