@@ -40,11 +40,11 @@ object AlertSync {
             val now = System.currentTimeMillis()
             val (start, end) = BudgetCalculator.monthRange(now)
             val budgets = db.budgetDao().getBudgetsWithSpending(start, end).first().map { it.toDomainModel() }
-            val transactions = db.transactionDao().getAllTransactions().first().map { it.toDomainModel() }
+            val bills = db.recurringBillDao().getAll().first().map { it.toDomainModel() }
             val goals = db.savingGoalDao().getAllGoals().first().map { it.toDomainModel() }
 
             val repository = NotificationRepositoryImpl(db.notificationDao())
-            NotificationRules.evaluate(budgets, transactions, goals, now).forEach { event ->
+            NotificationRules.evaluate(budgets, bills, goals, now).forEach { event ->
                 val texts = AlertTexts.of(appContext, event)
                 val isNew = repository.addIfNew(
                     Notification(

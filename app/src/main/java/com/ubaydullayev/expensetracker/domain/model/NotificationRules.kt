@@ -67,17 +67,17 @@ object NotificationRules {
 
     /**
      * @param budgets joriy oydagi haqiqiy sarf bilan (BudgetDao.getBudgetsWithSpending)
-     * @param transactions barcha tranzaksiyalar (takroriy to'lovlar shulardan hisoblanadi)
+     * @param bills saqlangan takroriy to'lovlar (to'xtatilganlari eslatilmaydi)
      */
     fun evaluate(
         budgets: List<Budget>,
-        transactions: List<Transaction>,
+        bills: List<RecurringBill>,
         goals: List<SavingGoal>,
         now: Long,
         timeZone: TimeZone = TimeZone.getDefault(),
     ): List<NotificationEvent> =
         budgetEvents(budgets, now, timeZone) +
-            paymentEvents(transactions, now, timeZone) +
+            paymentEvents(bills, now, timeZone) +
             goalEvents(goals)
 
     /** Har budjet uchun eng yuqori yetilgan daraja: 100% bo'lsa 80% alohida chiqmaydi. */
@@ -106,15 +106,15 @@ object NotificationRules {
     }
 
     /** To'lov kuni va undan [PAYMENT_REMIND_DAYS] kun oldin; har to'lov sanasi uchun bir marta. */
-    fun paymentEvents(transactions: List<Transaction>, now: Long, timeZone: TimeZone): List<NotificationEvent> =
-        RecurringPayment.fromTransactions(transactions, now, timeZone)
+    fun paymentEvents(bills: List<RecurringBill>, now: Long, timeZone: TimeZone): List<NotificationEvent> =
+        RecurringSchedule.upcoming(bills, now, timeZone)
             .filter { it.daysUntil in 0..PAYMENT_REMIND_DAYS }
             .map { payment ->
-                val due = Calendar.getInstance(timeZone).apply { timeInMillis = payment.nextDue }
+                val due = Calendar.getInstance(timeZone).apply { timeInMillis = payment.bill.nextDue }
                 NotificationEvent.PaymentDue(
-                    title = payment.title,
-                    category = payment.category,
-                    amount = payment.amount,
+                    title = payment.bill.title,
+                    category = payment.bill.category,
+                    amount = payment.bill.amount,
                     dueDayKey = String.format(
                         Locale.ROOT, "%04d-%02d-%02d",
                         due.get(Calendar.YEAR), due.get(Calendar.MONTH) + 1, due.get(Calendar.DAY_OF_MONTH)

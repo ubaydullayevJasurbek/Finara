@@ -5,7 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.ubaydullayev.expensetracker.domain.model.Budget
 import com.ubaydullayev.expensetracker.domain.model.SavingGoal
 import com.ubaydullayev.expensetracker.domain.model.Transaction
-import com.ubaydullayev.expensetracker.domain.model.RecurringPayment
+import com.ubaydullayev.expensetracker.domain.model.RecurringSchedule
+import com.ubaydullayev.expensetracker.domain.model.UpcomingBill
+import com.ubaydullayev.expensetracker.domain.repository.RecurringBillRepository
 import com.ubaydullayev.expensetracker.domain.repository.BudgetRepository
 import com.ubaydullayev.expensetracker.domain.repository.SavingGoalRepository
 import com.ubaydullayev.expensetracker.domain.repository.TransactionRepository
@@ -27,7 +29,8 @@ import kotlin.math.roundToInt
 class HomeViewModel(
     private val transactionRepository: TransactionRepository,
     private val savingGoalRepository: SavingGoalRepository,
-    private val budgetRepository: BudgetRepository
+    private val budgetRepository: BudgetRepository,
+    recurringBillRepository: RecurringBillRepository
 ) : ViewModel() {
 
     val budgets: StateFlow<List<Budget>> =
@@ -42,17 +45,19 @@ class HomeViewModel(
                 initialValue = emptyList()
             )
 
-    /**
-     * "Recurring" belgili xarajatlardan hisoblangan keyingi to'lovlar (eng yaqini birinchi).
-     * Alohida jadval yo'q: foydalanuvchi qo'shimcha hech narsa kiritmaydi.
-     */
-    val recurringPayments: StateFlow<List<RecurringPayment>> =
-        transactionRepository.getAllTransactions()
-            .map { RecurringPayment.fromTransactions(it, System.currentTimeMillis()) }
+    /** Faol takroriy to'lovlar (eng yaqini birinchi) va ularning oyiga jami. */
+    val recurringPayments: StateFlow<RecurringSummary> =
+        recurringBillRepository.getAll()
+            .map { bills ->
+                RecurringSummary(
+                    upcoming = RecurringSchedule.upcoming(bills, System.currentTimeMillis()),
+                    monthlyTotal = RecurringSchedule.monthlyTotal(bills)
+                )
+            }
             .stateIn(
                 scope = viewModelScope,
                 started = SharingStarted.WhileSubscribed(5000),
-                initialValue = emptyList()
+                initialValue = RecurringSummary()
             )
 
     val savingGoals: StateFlow<List<SavingGoal>> =
@@ -201,3 +206,9 @@ class HomeViewModel(
         return FinancialHealth(score = score, label = label, message = message)
     }
 }
+
+/** Home "Upcoming payments" bo'limi uchun. */
+data class RecurringSummary(
+    val upcoming: List<UpcomingBill> = emptyList(),
+    val monthlyTotal: Double = 0.0,
+)

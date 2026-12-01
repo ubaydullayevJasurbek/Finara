@@ -4,6 +4,7 @@ import com.ubaydullayev.expensetracker.data.local.entity.BudgetEntity
 import com.ubaydullayev.expensetracker.data.local.entity.ContributionEntity
 import com.ubaydullayev.expensetracker.data.local.entity.CustomCategoryEntity
 import com.ubaydullayev.expensetracker.data.local.entity.NotificationEntity
+import com.ubaydullayev.expensetracker.data.local.entity.RecurringBillEntity
 import com.ubaydullayev.expensetracker.data.local.entity.SavingGoalEntity
 import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
 import org.json.JSONArray
@@ -19,7 +20,8 @@ import org.json.JSONObject
  *   "createdAt": 1795400000000,
  *   "currency": "USD",
  *   "transactions": [ {...} ], "savingGoals": [...], "budgets": [...],
- *   "customCategories": [...], "contributions": [...], "notifications": [...]
+ *   "customCategories": [...], "contributions": [...], "notifications": [...],
+ *   "recurringBills": [...]          // 2026-12 dan; eski fayllarda yo'q
  * }
  *
  * Format o'zgarsa FORMAT_VERSION oshiriladi; eski fayllarni o'qish saqlanib qolishi kerak.
@@ -40,6 +42,7 @@ object BackupCodec {
         put("customCategories", array(data.customCategories) { it.toJson() })
         put("contributions", array(data.contributions) { it.toJson() })
         put("notifications", array(data.notifications) { it.toJson() })
+        data.recurringBills?.let { bills -> put("recurringBills", array(bills) { it.toJson() }) }
     }.toString(2)
 
     /** @throws BackupFormatException fayl Finara zaxirasi bo'lmasa yoki buzilgan bo'lsa. */
@@ -64,7 +67,12 @@ object BackupCodec {
                 budgets = root.list("budgets") { it.toBudget() },
                 customCategories = root.list("customCategories") { it.toCustomCategory() },
                 contributions = root.list("contributions") { it.toContribution() },
-                notifications = root.list("notifications") { it.toNotification() }
+                notifications = root.list("notifications") { it.toNotification() },
+                recurringBills = if (root.has("recurringBills")) {
+                    root.list("recurringBills") { it.toRecurringBill() }
+                } else {
+                    null
+                }
             )
         } catch (e: JSONException) {
             throw BackupFormatException("Damaged backup", e)
@@ -159,6 +167,26 @@ object BackupCodec {
         goalId = getLong("goalId"),
         amount = getDouble("amount"),
         timestamp = getLong("timestamp")
+    )
+
+    // ---------- recurring bills ----------
+
+    private fun RecurringBillEntity.toJson() = JSONObject().apply {
+        put("id", id); put("title", title); put("category", category); put("amount", amount)
+        put("frequency", frequency); put("nextDue", nextDue); put("anchorDay", anchorDay)
+        put("isPaused", isPaused); put("createdAt", createdAt)
+    }
+
+    private fun JSONObject.toRecurringBill() = RecurringBillEntity(
+        id = getLong("id"),
+        title = getString("title"),
+        category = getString("category"),
+        amount = getDouble("amount"),
+        frequency = optString("frequency", "MONTHLY"),
+        nextDue = getLong("nextDue"),
+        anchorDay = optInt("anchorDay", 1),
+        isPaused = optBoolean("isPaused", false),
+        createdAt = optLong("createdAt", 0L)
     )
 
     // ---------- notifications ----------

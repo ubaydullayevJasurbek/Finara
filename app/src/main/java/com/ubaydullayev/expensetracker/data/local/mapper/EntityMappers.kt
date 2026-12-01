@@ -3,6 +3,7 @@ package com.ubaydullayev.expensetracker.data.local.mapper
 import com.ubaydullayev.expensetracker.data.local.entity.BudgetEntity
 import com.ubaydullayev.expensetracker.data.local.entity.ContributionEntity
 import com.ubaydullayev.expensetracker.data.local.entity.NotificationEntity
+import com.ubaydullayev.expensetracker.data.local.entity.RecurringBillEntity
 import com.ubaydullayev.expensetracker.data.local.entity.SavingGoalEntity
 import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
 import com.ubaydullayev.expensetracker.domain.model.Budget
@@ -10,6 +11,8 @@ import com.ubaydullayev.expensetracker.domain.model.Contribution
 import com.ubaydullayev.expensetracker.domain.model.GoalStatus
 import com.ubaydullayev.expensetracker.domain.model.Notification
 import com.ubaydullayev.expensetracker.domain.model.NotificationType
+import com.ubaydullayev.expensetracker.domain.model.RecurringBill
+import com.ubaydullayev.expensetracker.domain.model.RecurringFrequency
 import com.ubaydullayev.expensetracker.domain.model.SavingGoal
 import com.ubaydullayev.expensetracker.domain.model.Transaction
 
@@ -135,4 +138,27 @@ fun Notification.toEntity() = NotificationEntity(
     type = type.name,
     timestamp = timestamp,
     isRead = isRead
+)
+fun RecurringBillEntity.toDomainModel() = RecurringBill(
+    id = id,
+    title = title,
+    category = category,
+    amount = amount,
+    frequency = RecurringFrequency.from(frequency),
+    nextDue = nextDue,
+    anchorDay = anchorDay,
+    isPaused = isPaused,
+    createdAt = createdAt
+)
+
+fun RecurringBill.toEntity() = RecurringBillEntity(
+    id = id,
+    title = title,
+    category = category,
+    amount = amount,
+    frequency = frequency.name,
+    nextDue = nextDue,
+    anchorDay = anchorDay,
+    isPaused = isPaused,
+    createdAt = createdAt
 )

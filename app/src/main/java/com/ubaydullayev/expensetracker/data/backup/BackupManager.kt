@@ -3,6 +3,9 @@ package com.ubaydullayev.expensetracker.data.backup
 import android.content.Context
 import android.net.Uri
 import androidx.room.withTransaction
+import com.ubaydullayev.expensetracker.data.local.mapper.toDomainModel
+import com.ubaydullayev.expensetracker.data.local.mapper.toEntity
+import com.ubaydullayev.expensetracker.domain.model.RecurringSchedule
 import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
 import kotlinx.coroutines.Dispatchers
@@ -29,7 +32,8 @@ class BackupManager(context: Context) {
             budgets = db.budgetDao().getAllForBackup(),
             customCategories = db.customCategoryDao().getAllForBackup(),
             contributions = db.contributionDao().getAllForBackup(),
-            notifications = db.notificationDao().getAllForBackup()
+            notifications = db.notificationDao().getAllForBackup(),
+            recurringBills = db.recurringBillDao().getAllForBackup()
         )
         val stream = appContext.contentResolver.openOutputStream(uri, "w")
             ?: error("Cannot open file for writing")
@@ -60,6 +64,7 @@ class BackupManager(context: Context) {
             db.budgetDao().deleteAll()
             db.customCategoryDao().deleteAll()
             db.notificationDao().deleteAll()
+            db.recurringBillDao().deleteAll()
 
             db.transactionDao().insertAll(data.transactions)
             db.savingGoalDao().insertAll(data.savingGoals)
@@ -67,6 +72,11 @@ class BackupManager(context: Context) {
             db.customCategoryDao().insertAll(data.customCategories)
             db.contributionDao().insertAll(data.contributions)
             db.notificationDao().insertAll(data.notifications)
+            // Eski zaxirada to'lovlar bo'limi yo'q: avvalgidek "Recurring" xarajatlardan tuziladi
+            val bills = data.recurringBills ?: RecurringSchedule
+                .importFromTransactions(data.transactions.map { it.toDomainModel() }, System.currentTimeMillis())
+                .map { it.toEntity() }
+            db.recurringBillDao().insertAll(bills)
         }
         prefs.setCurrencyCode(data.currencyCode)
     }

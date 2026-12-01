@@ -30,6 +30,7 @@ import com.ubaydullayev.expensetracker.adapter.recurringadapter.RecurringPayment
 import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
 import com.ubaydullayev.expensetracker.data.repository.BudgetRepositoryImpl
+import com.ubaydullayev.expensetracker.data.repository.RecurringBillRepositoryImpl
 import com.ubaydullayev.expensetracker.data.repository.SavingGoalRepositoryImpl
 import com.ubaydullayev.expensetracker.data.repository.TransactionRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.ScreenHomeBinding
@@ -60,7 +61,8 @@ class HomeScreen :
             return HomeViewModelFactory(
                 transactionRepository = TransactionRepositoryImpl(database.transactionDao()),
                 savingGoalRepository = SavingGoalRepositoryImpl(database.savingGoalDao()),
-                budgetRepository = BudgetRepositoryImpl(database.budgetDao())
+                budgetRepository = BudgetRepositoryImpl(database.budgetDao()),
+                recurringBillRepository = RecurringBillRepositoryImpl(database)
             )
         }
 
@@ -104,7 +106,7 @@ class HomeScreen :
             isNestedScrollingEnabled = false
         }
 
-        recurringAdapter = RecurringPaymentsAdapter()
+        recurringAdapter = RecurringPaymentsAdapter { openRecurring() }
         binding.rvUpcomingBills.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = recurringAdapter
@@ -137,7 +139,8 @@ class HomeScreen :
                 }
 
                 launch {
-                    viewModel.recurringPayments.collect { payments ->
+                    viewModel.recurringPayments.collect { summary ->
+                        val payments = summary.upcoming
                         // Bo'lim doim ko'rinadi: bo'sh bo'lsa, qanday qo'shish haqida izoh
                         val isEmpty = payments.isEmpty()
                         binding.tvUpcomingEmpty.visibility = if (isEmpty) View.VISIBLE else View.GONE
@@ -149,7 +152,7 @@ class HomeScreen :
                         binding.btnSeeUpcomingBills.visibility = if (isEmpty) View.GONE else View.VISIBLE
                         binding.btnSeeUpcomingBills.text = getString(
                             R.string.recurring_monthly_total,
-                            formatAmount(payments.sumOf { it.amount })
+                            formatAmount(summary.monthlyTotal)
                         )
                     }
                 }
@@ -381,6 +384,10 @@ class HomeScreen :
         }
     }
 
+    private fun openRecurring() {
+        findNavController().navigate(R.id.action_homeScreen_to_recurringScreen)
+    }
+
     private fun setupClickListeners() {
 
         // Recent Transactions "See all"
@@ -420,6 +427,11 @@ class HomeScreen :
         binding.btnSeeAllSavingGoals.setOnClickListener {
             findNavController().navigate(R.id.action_homeScreen_to_savingGoalsScreen)
         }
+
+        // Upcoming payments: sarlavha, oylik jami va qatorlar -> Recurring payments ekrani
+        binding.tvUpcomingBillsTitle.setOnClickListener { openRecurring() }
+        binding.btnSeeUpcomingBills.setOnClickListener { openRecurring() }
+        binding.tvUpcomingEmpty.setOnClickListener { openRecurring() }
 
         binding.btnNotification.setOnClickListener {
             findNavController().navigate(R.id.notificationsScreen)

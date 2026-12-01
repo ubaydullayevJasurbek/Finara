@@ -4,9 +4,11 @@ import com.ubaydullayev.expensetracker.data.local.entity.BudgetEntity
 import com.ubaydullayev.expensetracker.data.local.entity.ContributionEntity
 import com.ubaydullayev.expensetracker.data.local.entity.CustomCategoryEntity
 import com.ubaydullayev.expensetracker.data.local.entity.NotificationEntity
+import com.ubaydullayev.expensetracker.data.local.entity.RecurringBillEntity
 import com.ubaydullayev.expensetracker.data.local.entity.SavingGoalEntity
 import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
@@ -42,6 +44,12 @@ class BackupCodecTest {
         notifications = listOf(
             NotificationEntity(id = 5, title = "Budget", message = "92%", type = "BUDGET", timestamp = 1_795_200_000_000, isRead = true, dedupKey = "budget:1:2026-11:80"),
             NotificationEntity(id = 6, title = "Old", message = "", type = "BILL", timestamp = 1_795_200_000_001)
+        ),
+        recurringBills = listOf(
+            RecurringBillEntity(
+                id = 4, title = "Netflix", category = "Entertainment", amount = 22.99, frequency = "MONTHLY",
+                nextDue = 1_797_000_000_000, anchorDay = 31, isPaused = true, createdAt = 1_795_000_000_000
+            )
         )
     )
 
@@ -70,6 +78,8 @@ class BackupCodecTest {
         assertEquals(false, data.transactions[0].isRecurring)
         assertEquals("", data.transactions[0].note)
         assertTrue(data.savingGoals.isEmpty())
+        // Eski zaxira: to'lovlar bo'limi yo'q -> tiklashda tranzaksiyalardan hisoblanadi
+        assertNull(data.recurringBills)
     }
 
     @Test

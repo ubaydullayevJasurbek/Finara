@@ -10,14 +10,18 @@ import com.ubaydullayev.expensetracker.data.local.dao.BudgetDao
 import com.ubaydullayev.expensetracker.data.local.dao.ContributionDao
 import com.ubaydullayev.expensetracker.data.local.dao.CustomCategoryDao
 import com.ubaydullayev.expensetracker.data.local.dao.NotificationDao
+import com.ubaydullayev.expensetracker.data.local.dao.RecurringBillDao
 import com.ubaydullayev.expensetracker.data.local.dao.SavingGoalDao
 import com.ubaydullayev.expensetracker.data.local.dao.TransactionDao
 import com.ubaydullayev.expensetracker.data.local.entity.BudgetEntity
 import com.ubaydullayev.expensetracker.data.local.entity.ContributionEntity
 import com.ubaydullayev.expensetracker.data.local.entity.CustomCategoryEntity
 import com.ubaydullayev.expensetracker.data.local.entity.NotificationEntity
+import com.ubaydullayev.expensetracker.data.local.entity.RecurringBillEntity
 import com.ubaydullayev.expensetracker.data.local.entity.SavingGoalEntity
 import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
+import com.ubaydullayev.expensetracker.domain.model.RecurringSchedule
+import com.ubaydullayev.expensetracker.domain.model.Transaction
 
 /**
  * Ilovaning lokal bazasi. Yangi foydalanuvchi bo'sh baza bilan boshlaydi:
@@ -28,6 +32,8 @@ import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
  * 2 - upcoming_bills olib tashlandi: takrorlanuvchi to'lovlar "Recurring" belgili
  *     tranzaksiyalardan hisoblanadi (RecurringPayment).
  * 3 - notifications.dedupKey (unique): ilova yaratgan ogohlantirishlar takrorlanmaydi.
+ * 4 - recurring_bills: takroriy to'lovlar alohida saqlanadi (davriylik, to'xtatish).
+ *     Mavjud "Recurring" xarajatlar migratsiyada oylik to'lovlarga aylantiriladi.
  */
 @Database(
     entities = [
@@ -36,9 +42,10 @@ import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
         BudgetEntity::class,
         CustomCategoryEntity::class,
         ContributionEntity::class,
-        NotificationEntity::class
+        NotificationEntity::class,
+        RecurringBillEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -49,6 +56,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun contributionDao(): ContributionDao
     abstract fun notificationDao(): NotificationDao
     abstract fun customCategoryDao(): CustomCategoryDao
+    abstract fun recurringBillDao(): RecurringBillDao
 
     companion object {
         @Volatile
@@ -71,6 +79,46 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Takroriy to'lovlar jadvali. Avval to'lovlar "Recurring" belgili xarajatlardan hisoblanardi:
+         * foydalanuvchi hech narsani yo'qotmasligi uchun ular shu yerda bir marta jadvalga ko'chiriladi.
+         */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `recurring_bills` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`title` TEXT NOT NULL, `category` TEXT NOT NULL, `amount` REAL NOT NULL, " +
+                        "`frequency` TEXT NOT NULL, `nextDue` INTEGER NOT NULL, `anchorDay` INTEGER NOT NULL, " +
+                        "`isPaused` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL)"
+                )
+                val recurring = mutableListOf<Transaction>()
+                db.query(
+                    "SELECT id, title, category, amount, isIncome, timestamp FROM transactions " +
+                        "WHERE isRecurring = 1 AND isIncome = 0"
+                ).use { c ->
+                    while (c.moveToNext()) {
+                        recurring += Transaction(
+                            id = c.getLong(0),
+                            title = c.getString(1),
+                            category = c.getString(2),
+                            amount = c.getDouble(3),
+                            isIncome = c.getInt(4) == 1,
+                            timestamp = c.getLong(5),
+                            isRecurring = true,
+                        )
+                    }
+                }
+                RecurringSchedule.importFromTransactions(recurring, System.currentTimeMillis()).forEach { b ->
+                    db.execSQL(
+                        "INSERT INTO recurring_bills (title, category, amount, frequency, nextDue, anchorDay, isPaused, createdAt) " +
+                            "VALUES (?, ?, ?, ?, ?, ?, 0, ?)",
+                        arrayOf<Any>(b.title, b.category, b.amount, b.frequency.name, b.nextDue, b.anchorDay, b.createdAt)
+                    )
+                }
+            }
+        }
+
         fun getInstance(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
@@ -78,7 +126,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "expense_tracker_db"
                 )
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                     .build()
                     .also { INSTANCE = it }
             }

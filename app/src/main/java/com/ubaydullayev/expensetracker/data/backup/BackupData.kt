@@ -4,6 +4,7 @@ import com.ubaydullayev.expensetracker.data.local.entity.BudgetEntity
 import com.ubaydullayev.expensetracker.data.local.entity.ContributionEntity
 import com.ubaydullayev.expensetracker.data.local.entity.CustomCategoryEntity
 import com.ubaydullayev.expensetracker.data.local.entity.NotificationEntity
+import com.ubaydullayev.expensetracker.data.local.entity.RecurringBillEntity
 import com.ubaydullayev.expensetracker.data.local.entity.SavingGoalEntity
 import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
 
@@ -19,7 +20,9 @@ data class BackupData(
     val budgets: List<BudgetEntity>,
     val customCategories: List<CustomCategoryEntity>,
     val contributions: List<ContributionEntity>,
-    val notifications: List<NotificationEntity>
+    val notifications: List<NotificationEntity>,
+    /** null - eski zaxira (bu bo'lim yo'q edi): tiklashda "Recurring" xarajatlardan hisoblanadi. */
+    val recurringBills: List<RecurringBillEntity>? = null
 ) {
     /** Tiklashdan oldin foydalanuvchiga ko'rsatiladigan qisqa ma'lumot. */
     val summary: BackupSummary
