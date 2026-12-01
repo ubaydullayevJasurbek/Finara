@@ -26,11 +26,31 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Release imzosi: kalit ma'lumotlari repoga TUSHMAYDI. Loyiha ildizidagi keystore.properties
+    // (.gitignore'da) dan o'qiladi. Fayl bo'lmasa, release build imzosiz yig'iladi (xato bermaydi).
+    val keystoreProps = java.util.Properties().apply {
+        val f = rootProject.file("keystore.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    signingConfigs {
+        if (keystoreProps.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            // R8: kodni qisqartirish, obfuskatsiya va ishlatilmagan resurslarni olib tashlash.
+            // Qo'shimcha qoidalar: src/main/keepRules/rules.keep
             optimization {
-                enable = false
+                enable = true
             }
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
     compileOptions {
