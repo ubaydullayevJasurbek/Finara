@@ -99,6 +99,8 @@ class OnboardingScreen : BaseFragment<ScreenOnboardingBinding>() {
         )
         bindChrome(binding.viewPager.currentItem)
 
+        // Bosilgandagi ripple ham yumaloq bo'lsin (to'rtburchak bo'lib burchaklardan chiqmasin)
+        binding.btnGetStarted.clipToOutline = true
         binding.btnGetStarted.setOnClickListener {
             val current = binding.viewPager.currentItem
             if (current < pages.lastIndex) {

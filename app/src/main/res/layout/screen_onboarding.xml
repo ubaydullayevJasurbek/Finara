@@ -71,6 +71,8 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
+        <!-- Soyasiz (elevation yo'q): soya yumaloq burchaklar ostida to'rtburchak kulrang
+             "burchak" qoldirardi. Ripple tugma shakli bo'yicha kesiladi (OnboardingScreen: clipToOutline). -->
         <LinearLayout
             android:id="@+id/btnGetStarted"
             android:layout_width="match_parent"
@@ -79,7 +81,6 @@
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
-            android:elevation="6dp"
             android:gravity="center"
             android:orientation="horizontal"
             android:paddingTop="18dp"
