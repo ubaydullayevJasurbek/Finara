@@ -72,6 +72,11 @@ android {
     }
 }
 
+// Room sxemasi har build'da app/schemas/<versiya>.json ga yoziladi (AppDatabase.exportSchema)
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 dependencies {
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)

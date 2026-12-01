@@ -46,7 +46,9 @@ import com.ubaydullayev.expensetracker.domain.model.Transaction
         RecurringBillEntity::class
     ],
     version = 4,
-    exportSchema = false
+    // Har versiyaning sxemasi app/schemas/ ga yoziladi (commit qilinadi): keyingi migratsiyalarni
+    // Room'ning MigrationTestHelper bilan tekshirish uchun. v1-v3 uchun fayl yo'q (MigrationTest).
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
 
