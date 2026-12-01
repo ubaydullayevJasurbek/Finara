@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
@@ -28,7 +30,9 @@ android {
 
     // Release imzosi: kalit ma'lumotlari repoga TUSHMAYDI. Loyiha ildizidagi keystore.properties
     // (.gitignore'da) dan o'qiladi. Fayl bo'lmasa, release build imzosiz yig'iladi (xato bermaydi).
-    val keystoreProps = java.util.Properties().apply {
+    // Eslatma: android {} ichida "java" so'zi Gradle'ning java kengaytmasiga ishora qiladi,
+    // shuning uchun Properties fayl boshida import qilingan.
+    val keystoreProps = Properties().apply {
         val f = rootProject.file("keystore.properties")
         if (f.exists()) f.inputStream().use { load(it) }
     }
