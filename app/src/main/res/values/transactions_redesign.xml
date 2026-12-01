@@ -3,6 +3,11 @@
 <resources>
     <string name="tx_net_for_month">Net for the month</string>
     <string name="tx_empty">No transactions found</string>
+    <string name="tx_empty_month_title">No transactions in %s</string>
+    <string name="tx_empty_month_text">Add an expense or income for this month, or check the previous month.</string>
+    <string name="tx_empty_search_title">Nothing matches</string>
+    <string name="tx_empty_search_text">Try another word or the All filter.</string>
+    <string name="tx_empty_add">Add transaction</string>
     <string name="tx_cd_prev_month">Previous month</string>
     <string name="tx_cd_next_month">Next month</string>
 

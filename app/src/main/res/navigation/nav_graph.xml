@@ -169,6 +169,9 @@
             <action
                 android:id="@+id/action_transactionScreen_to_analyticsScreen"
                 app:destination="@id/analyticsScreen" />
+            <action
+                android:id="@+id/action_transactionScreen_to_addTransactionScreen"
+                app:destination="@id/addTransactionScreen" />
         </fragment>
         <fragment
             android:id="@+id/budgetScreen"

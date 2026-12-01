@@ -137,11 +137,33 @@ class TransactionScreen :
         }
         binding.btnPrevMonth.setOnClickListener { viewModel.previousMonth() }
         binding.btnNextMonth.setOnClickListener { viewModel.nextMonth() }
+        binding.btnEmptyAdd.setOnClickListener {
+            findNavController().navigate(R.id.action_transactionScreen_to_addTransactionScreen)
+        }
+
         // Analytics shu ekranda tanlangan oy bilan ochiladi
         binding.btnOpenAnalytics.setOnClickListener {
             findNavController().navigate(
                 TransactionScreenDirections.actionTransactionScreenToAnalyticsScreen(viewModel.monthOffset.value)
             )
+        }
+    }
+
+    /** Qidiruv/filtr natija bermadimi yoki oy umuman bo'shmi - matn va tugma shunga qarab. */
+    private fun renderEmptyState() {
+        val searching = binding.etSearchTransactions.text?.isNotBlank() == true ||
+            viewModel.selectedFilter.value != TransactionFilter.ALL
+        if (searching) {
+            binding.tvEmptyTitle.setText(R.string.tx_empty_search_title)
+            binding.tvEmptyText.setText(R.string.tx_empty_search_text)
+            binding.ivEmptyIcon.setImageResource(R.drawable.ic_search)
+            binding.btnEmptyAdd.visibility = View.GONE
+        } else {
+            val month = viewModel.monthLabel.value.substringBefore(' ')
+            binding.tvEmptyTitle.text = getString(R.string.tx_empty_month_title, month)
+            binding.tvEmptyText.setText(R.string.tx_empty_month_text)
+            binding.ivEmptyIcon.setImageResource(R.drawable.ic_document)
+            binding.btnEmptyAdd.visibility = View.VISIBLE
         }
     }
 
@@ -154,6 +176,7 @@ class TransactionScreen :
                         transactionsAdapter.updateData(items)
                         binding.rvAllTransactions.playEnterAnimationOnce(items.isNotEmpty(), "transactions")
                         binding.tvEmptyState.visibility = if (items.isEmpty()) View.VISIBLE else View.GONE
+                        if (items.isEmpty()) renderEmptyState()
                     }
                 }
                 launch {
@@ -165,7 +188,10 @@ class TransactionScreen :
                     }
                 }
                 launch {
-                    viewModel.monthLabel.collect { binding.monthTransYear.text = it }
+                    viewModel.monthLabel.collect {
+                        binding.monthTransYear.text = it
+                        if (binding.tvEmptyState.visibility == View.VISIBLE) renderEmptyState()
+                    }
                 }
                 launch {
                     viewModel.monthOffset.collect { offset ->

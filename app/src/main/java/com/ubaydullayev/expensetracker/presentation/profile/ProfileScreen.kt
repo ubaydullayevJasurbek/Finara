@@ -191,6 +191,10 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
         tvRowSubtitle.visibility = if (subtitle != null) View.VISIBLE else View.GONE
         subtitle?.let { tvRowSubtitle.setText(it) }
         switchRow.visibility = if (trailing == Trailing.SWITCH) View.VISIBLE else View.GONE
+        // Barcha qatorlardagi switch'ning id'si bir xil (switchRow). Ekran qayta tiklanganda Android
+        // ularning holatini id bo'yicha tiklaydi va bittasining holati (masalan "Hide balance" o'chiq)
+        // qolganlariga yozilib, listener orqali sozlamani o'chirib yuborardi. Holat ViewModel'dan keladi.
+        switchRow.isSaveEnabled = false
         ivChevron.visibility = if (trailing == Trailing.CHEVRON) View.VISIBLE else View.GONE
     }
 
