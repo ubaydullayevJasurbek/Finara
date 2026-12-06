@@ -17,3 +17,10 @@
 -keep class androidx.credentials.playservices.** {
   *;
 }
+
+# Prujinali scroll (Bounce.kt) NestedScrollView'ning effekt maydonlarini nomi bo'yicha
+# almashtiradi - R8 ularni qayta nomlamasin.
+-keepclassmembers class androidx.core.widget.NestedScrollView {
+    android.widget.EdgeEffect mEdgeGlowTop;
+    android.widget.EdgeEffect mEdgeGlowBottom;
+}

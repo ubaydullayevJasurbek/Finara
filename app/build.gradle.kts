@@ -100,6 +100,8 @@ dependencies {
     implementation(libs.androidx.navigation.fragment)
     // Ekran o'tishlari (Fade, Slide) - material orqali ham keladi, lekin to'g'ridan-to'g'ri ishlatamiz
     implementation(libs.androidx.transition)
+    // Prujinali scroll (SpringAnimation)
+    implementation(libs.androidx.dynamicanimation)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.crashlytics)
     implementation(libs.material)

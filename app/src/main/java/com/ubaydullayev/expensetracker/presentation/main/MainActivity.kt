@@ -37,6 +37,7 @@ import com.ubaydullayev.expensetracker.core.notify.FinaraNotifier
 import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
 import com.ubaydullayev.expensetracker.databinding.ActivityMainBinding
+import com.ubaydullayev.expensetracker.presentation.common.FinaraBounce
 import com.ubaydullayev.expensetracker.presentation.common.MotionCoordinator
 import com.ubaydullayev.expensetracker.presentation.common.navigateToTab
 import kotlinx.coroutines.delay
@@ -93,6 +94,8 @@ class MainActivity : AppCompatActivity() {
         navController = navHost.navController
         // Ekranlar orasidagi animatsiyalar (Motion.kt)
         MotionCoordinator(navHost, navController).attach()
+        // Barcha ekranlardagi scroll'larga prujinali tortish (Bounce.kt)
+        FinaraBounce.attach(supportFragmentManager)
 
         applyBottomBarInset()
         setupBottomBar()
