@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.presentation.profile
 
+import javax.inject.Inject
+
+import dagger.hilt.android.lifecycle.HiltViewModel
+
 import android.net.Uri
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
@@ -36,7 +40,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-class ProfileViewModel(
+@HiltViewModel
+class ProfileViewModel @Inject constructor(
     private val prefs: UserPreferences,
     private val session: SessionManager,
     private val transactionRepository: TransactionRepository,

@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.search
 
+import dagger.hilt.android.AndroidEntryPoint
+
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -15,7 +17,6 @@ import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.FragmentNavigatorExtras
@@ -28,10 +29,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.core.locale.AppLanguage
 import com.ubaydullayev.expensetracker.adapter.transactionadapter.GroupedTransactionsAdapter
-import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.local.prefs.RecentSearch
-import com.ubaydullayev.expensetracker.data.local.prefs.RecentSearches
-import com.ubaydullayev.expensetracker.data.repository.TransactionRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.DialogSearchAmountBinding
 import com.ubaydullayev.expensetracker.databinding.ItemSearchMerchantBinding
 import com.ubaydullayev.expensetracker.databinding.ItemSearchRecentBinding
@@ -58,14 +56,9 @@ import kotlinx.coroutines.launch
  *   xarajat qilingan joylar - bosilsa, darhol qidiruvga aylanadi.
  * - Mikrofon: ovoz bilan qidirish (telefonda nutqni tanish xizmati bo'lsa).
  */
+@AndroidEntryPoint
 class SearchScreen :
     BaseViewModelFragment<ScreenSearchBinding, SearchViewModel>(SearchViewModel::class.java) {
-
-    override val viewModelFactory: ViewModelProvider.Factory
-        get() = SearchViewModel.Factory(
-            TransactionRepositoryImpl(AppDatabase.getInstance(requireContext()).transactionDao()),
-            RecentSearches.getInstance(requireContext())
-        )
 
     private lateinit var resultsAdapter: GroupedTransactionsAdapter
 

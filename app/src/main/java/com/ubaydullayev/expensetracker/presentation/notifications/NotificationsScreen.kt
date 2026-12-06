@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.notifications
 
+import dagger.hilt.android.AndroidEntryPoint
+
 import com.ubaydullayev.expensetracker.presentation.common.playEnterAnimationOnce
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -7,18 +9,16 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import com.ubaydullayev.expensetracker.R
-import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
-import com.ubaydullayev.expensetracker.data.repository.NotificationRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.ScreenNotificationsBinding
 import com.ubaydullayev.expensetracker.domain.model.NotificationType
 import com.ubaydullayev.expensetracker.presentation.common.BaseViewModelFragment
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class NotificationsScreen :
     BaseViewModelFragment<ScreenNotificationsBinding, NotificationsViewModel>(
         NotificationsViewModel::class.java
@@ -28,13 +28,6 @@ class NotificationsScreen :
         inflater: LayoutInflater,
         container: ViewGroup?
     ): ScreenNotificationsBinding = ScreenNotificationsBinding.inflate(inflater, container, false)
-
-    override val viewModelFactory: ViewModelProvider.Factory
-        get() = NotificationsViewModelFactory(
-            NotificationRepositoryImpl(
-                AppDatabase.getInstance(requireContext()).notificationDao()
-            )
-        )
 
     private val adapter = NotificationsAdapter { notification ->
         if (!notification.isRead) viewModel.markAsRead(notification.id)

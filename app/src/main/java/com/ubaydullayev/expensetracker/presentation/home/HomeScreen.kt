@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.home
 
+import dagger.hilt.android.AndroidEntryPoint
+
 import com.ubaydullayev.expensetracker.domain.model.GoalPlan
 
 import com.ubaydullayev.expensetracker.utils.CategoryLabels
@@ -36,7 +38,6 @@ import android.view.ViewOutlineProvider
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
@@ -45,12 +46,7 @@ import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.adapter.budgetsadapter.BudgetsAdapter
 import com.ubaydullayev.expensetracker.adapter.transactionadapter.TransactionsAdapter
 import com.ubaydullayev.expensetracker.adapter.recurringadapter.RecurringPaymentsAdapter
-import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
-import com.ubaydullayev.expensetracker.data.repository.BudgetRepositoryImpl
-import com.ubaydullayev.expensetracker.data.repository.RecurringBillRepositoryImpl
-import com.ubaydullayev.expensetracker.data.repository.SavingGoalRepositoryImpl
-import com.ubaydullayev.expensetracker.data.repository.TransactionRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.ItemGettingStartedStepBinding
 import com.ubaydullayev.expensetracker.databinding.ScreenHomeBinding
 import com.ubaydullayev.expensetracker.presentation.main.MainActivity
@@ -66,6 +62,7 @@ import com.ubaydullayev.expensetracker.utils.formatAmount
 import kotlinx.coroutines.launch
 import java.util.Calendar
 
+@AndroidEntryPoint
 class HomeScreen :
     BaseViewModelFragment<ScreenHomeBinding, HomeViewModel>(HomeViewModel::class.java) {
 
@@ -78,17 +75,6 @@ class HomeScreen :
     // Fon to'q yashil bo'lgani uchun status bar ikonkalari oq.
     override val insetTop: Boolean = false
     override val lightStatusBars: Boolean = false
-
-    override val viewModelFactory: ViewModelProvider.Factory
-        get() {
-            val database = AppDatabase.getInstance(requireContext())
-            return HomeViewModelFactory(
-                transactionRepository = TransactionRepositoryImpl(database.transactionDao()),
-                savingGoalRepository = SavingGoalRepositoryImpl(database.savingGoalDao()),
-                budgetRepository = BudgetRepositoryImpl(database.budgetDao()),
-                recurringBillRepository = RecurringBillRepositoryImpl(database)
-            )
-        }
 
     private lateinit var transactionsAdapter: TransactionsAdapter
     private lateinit var recurringAdapter: RecurringPaymentsAdapter

@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.presentation.savinggoals
 
+import javax.inject.Inject
+
+import dagger.hilt.android.lifecycle.HiltViewModel
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ubaydullayev.expensetracker.domain.model.GoalStatus
@@ -26,7 +30,8 @@ data class SavingGoalsUiState(
     val isEmpty: Boolean get() = activeGoals.isEmpty() && completedGoals.isEmpty()
 }
 
-class SavingGoalsViewModel(
+@HiltViewModel
+class SavingGoalsViewModel @Inject constructor(
     private val savingGoalRepository: SavingGoalRepository,
     private val contributionRepository: ContributionRepository
 ) : ViewModel() {

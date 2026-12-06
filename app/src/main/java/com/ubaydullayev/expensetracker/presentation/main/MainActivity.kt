@@ -1,5 +1,8 @@
 package com.ubaydullayev.expensetracker.presentation.main
 
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
+
 import com.ubaydullayev.expensetracker.databinding.ViewAppLockBinding
 
 import com.ubaydullayev.expensetracker.core.security.AppLock
@@ -52,7 +55,12 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
+
+    @Inject
+    lateinit var exchangeRates: ExchangeRateRepository
+
 
     private lateinit var binding: ActivityMainBinding
     private lateinit var navController: NavController
@@ -110,7 +118,7 @@ class MainActivity : AppCompatActivity() {
         reserveSpaceUnderBottomBar()
         watchForAlerts()
         // Kurslar eskirgan bo'lsa (6 soat), fonda yangilanadi
-        lifecycleScope.launch { ExchangeRateRepository.refreshIfStale(this@MainActivity) }
+        lifecycleScope.launch { exchangeRates.refreshIfStale() }
     }
 
     /**

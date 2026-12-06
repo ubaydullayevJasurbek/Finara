@@ -1,7 +1,12 @@
 package com.ubaydullayev.expensetracker.presentation.analytics
 
+import androidx.lifecycle.SavedStateHandle
+
+import javax.inject.Inject
+
+import dagger.hilt.android.lifecycle.HiltViewModel
+
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.ubaydullayev.expensetracker.domain.model.AnalyticsCalculator
 import com.ubaydullayev.expensetracker.domain.model.MonthAnalytics
@@ -19,13 +24,18 @@ import kotlinx.coroutines.flow.stateIn
  * Analytics: tanlangan oy bo'yicha hisobot. Hisob-kitob [AnalyticsCalculator]da,
  * bu yerda faqat oy tanlovi va ma'lumot oqimi.
  */
-class AnalyticsViewModel(
+@HiltViewModel
+class AnalyticsViewModel @Inject constructor(
     transactionRepository: TransactionRepository,
-    initialMonthOffset: Int,
+    savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
-    /** 0 = joriy oy, -1 = o'tgan oy... Kelajak oylarga o'tilmaydi. */
-    private val _monthOffset = MutableStateFlow(initialMonthOffset.coerceAtMost(0))
+    /**
+     * 0 = joriy oy, -1 = o'tgan oy... Kelajak oylarga o'tilmaydi.
+     * Boshlang'ich oy navigatsiya argumentidan ("monthOffset"): Hilt fragment argumentlarini
+     * SavedStateHandle'ga o'zi qo'yadi.
+     */
+    private val _monthOffset = MutableStateFlow((savedStateHandle.get<Int>(ARG_MONTH_OFFSET) ?: 0).coerceAtMost(0))
     val monthOffset: StateFlow<Int> = _monthOffset.asStateFlow()
 
     /** null - ma'lumot hali yuklanmagan. */
@@ -47,18 +57,8 @@ class AnalyticsViewModel(
     fun selectMonth(offset: Int) {
         _monthOffset.value = offset.coerceAtMost(0)
     }
-}
 
-class AnalyticsViewModelFactory(
-    private val transactionRepository: TransactionRepository,
-    private val initialMonthOffset: Int,
-) : ViewModelProvider.Factory {
-
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(AnalyticsViewModel::class.java)) {
-            @Suppress("UNCHECKED_CAST")
-            return AnalyticsViewModel(transactionRepository, initialMonthOffset) as T
-        }
-        throw IllegalArgumentException("Noma'lum ViewModel klassi")
+    private companion object {
+        const val ARG_MONTH_OFFSET = "monthOffset"
     }
 }

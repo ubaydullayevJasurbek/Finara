@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.data.repository
 
+import javax.inject.Inject
+
 import com.ubaydullayev.expensetracker.data.local.dao.TransactionDao
 import com.ubaydullayev.expensetracker.data.local.mapper.toDomainModel
 import com.ubaydullayev.expensetracker.data.local.mapper.toEntity
@@ -8,7 +10,7 @@ import com.ubaydullayev.expensetracker.domain.repository.TransactionRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class TransactionRepositoryImpl(private val dao: TransactionDao) : TransactionRepository {
+class TransactionRepositoryImpl @Inject constructor(private val dao: TransactionDao) : TransactionRepository {
 
 
     override fun getAllTransactions(): Flow<List<Transaction>> {

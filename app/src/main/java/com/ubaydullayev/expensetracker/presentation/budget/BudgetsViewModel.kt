@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.presentation.budget
 
+import javax.inject.Inject
+
+import dagger.hilt.android.lifecycle.HiltViewModel
+
 import com.ubaydullayev.expensetracker.core.locale.AppText
 
 import com.ubaydullayev.expensetracker.R
@@ -17,7 +21,8 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Locale
 
-class BudgetsViewModel(
+@HiltViewModel
+class BudgetsViewModel @Inject constructor(
     private val budgetRepository: BudgetRepository
 ) : ViewModel() {
 

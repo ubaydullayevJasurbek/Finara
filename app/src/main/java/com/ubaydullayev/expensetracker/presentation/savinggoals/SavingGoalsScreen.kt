@@ -1,12 +1,13 @@
 package com.ubaydullayev.expensetracker.presentation.savinggoals
 
+import dagger.hilt.android.AndroidEntryPoint
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
@@ -14,9 +15,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.adapter.savinggoaladapter.ActiveGoalsAdapter
 import com.ubaydullayev.expensetracker.adapter.savinggoaladapter.CompletedGoalsAdapter
-import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
-import com.ubaydullayev.expensetracker.data.repository.ContributionRepositoryImpl
-import com.ubaydullayev.expensetracker.data.repository.SavingGoalRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.ScreenSavingGoalsBinding
 import com.ubaydullayev.expensetracker.domain.model.SavingGoal
 import com.ubaydullayev.expensetracker.presentation.common.BaseViewModelFragment
@@ -30,17 +28,9 @@ import kotlinx.coroutines.launch
  * bajarilganlar va oxirgi 6 oy hissalari.
  * Kartani bosish - amallar (GoalActionsSheet), "+ Add" - shu maqsadga pul qo'shish.
  */
+@AndroidEntryPoint
 class SavingGoalsScreen :
     BaseViewModelFragment<ScreenSavingGoalsBinding, SavingGoalsViewModel>(SavingGoalsViewModel::class.java) {
-
-    override val viewModelFactory: ViewModelProvider.Factory
-        get() {
-            val database = AppDatabase.getInstance(requireContext())
-            return SavingGoalsViewModelFactory(
-                savingGoalRepository = SavingGoalRepositoryImpl(database.savingGoalDao()),
-                contributionRepository = ContributionRepositoryImpl(database.contributionDao())
-            )
-        }
 
     private lateinit var activeAdapter: ActiveGoalsAdapter
     private lateinit var completedAdapter: CompletedGoalsAdapter

@@ -1,6 +1,8 @@
 package com.ubaydullayev.expensetracker.app
 
 import android.app.Application
+import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
 import com.ubaydullayev.expensetracker.core.notify.FinaraNotifier
 import com.ubaydullayev.expensetracker.core.notify.ReminderScheduler
 import androidx.appcompat.app.AppCompatDelegate
@@ -16,7 +18,13 @@ import com.ubaydullayev.expensetracker.data.repository.ExchangeRateRepository
  * "auto dark" feature (e.g. Samsung) swaps in night resources or inverts our colors on device.
  * This is the runtime counterpart to the Light-only theme and `android:forceDarkAllowed=false`.
  */
+@HiltAndroidApp
 class App : Application() {
+
+    /** Hilt super.onCreate() ichida to'ldiradi. */
+    @Inject
+    lateinit var exchangeRates: ExchangeRateRepository
+
     override fun onCreate() {
         super.onCreate()
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
@@ -25,7 +33,7 @@ class App : Application() {
         // Saqlangan valyutani CurrencyFormatter.current ga yuklaydi (UserPreferences init ichida)
         UserPreferences.getInstance(this)
         // Oxirgi saqlangan Markaziy bank kurslari (internetsiz ham darhol)
-        ExchangeRateRepository.loadCached(this)
+        exchangeRates.loadCached()
         // Bildirishnoma kanallari va kechki tekshiruv signali (sozlamalarga qarab)
         FinaraNotifier.createChannels(this)
         ReminderScheduler.sync(this)

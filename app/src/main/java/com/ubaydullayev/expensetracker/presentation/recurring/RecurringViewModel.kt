@@ -1,7 +1,10 @@
 package com.ubaydullayev.expensetracker.presentation.recurring
 
+import javax.inject.Inject
+
+import dagger.hilt.android.lifecycle.HiltViewModel
+
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.ubaydullayev.expensetracker.domain.model.RecurringSchedule
 import com.ubaydullayev.expensetracker.domain.model.UpcomingBill
@@ -23,7 +26,8 @@ data class RecurringUiState(
     val isEmpty: Boolean get() = active.isEmpty() && paused.isEmpty()
 }
 
-class RecurringViewModel(repository: RecurringBillRepository) : ViewModel() {
+@HiltViewModel
+class RecurringViewModel @Inject constructor(repository: RecurringBillRepository) : ViewModel() {
 
     val uiState: StateFlow<RecurringUiState> = repository.getAll()
         .map { bills ->
@@ -43,18 +47,5 @@ class RecurringViewModel(repository: RecurringBillRepository) : ViewModel() {
 
     private companion object {
         const val DUE_SOON_DAYS = 7
-    }
-}
-
-class RecurringViewModelFactory(
-    private val repository: RecurringBillRepository,
-) : ViewModelProvider.Factory {
-
-    override fun <T : ViewModel> create(modelClass: Class<T>): T {
-        if (modelClass.isAssignableFrom(RecurringViewModel::class.java)) {
-            @Suppress("UNCHECKED_CAST")
-            return RecurringViewModel(repository) as T
-        }
-        throw IllegalArgumentException("Noma'lum ViewModel klassi")
     }
 }

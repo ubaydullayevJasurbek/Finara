@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.profile
 
+import dagger.hilt.android.AndroidEntryPoint
+
 import com.ubaydullayev.expensetracker.core.security.AppLock
 
 import com.ubaydullayev.expensetracker.utils.ExchangeRates
@@ -46,16 +48,11 @@ import com.google.firebase.auth.auth
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.core.locale.AppLanguage
 import com.ubaydullayev.expensetracker.core.auth.GoogleSignInHelper
-import com.ubaydullayev.expensetracker.core.auth.SessionManager
 import com.ubaydullayev.expensetracker.core.notify.AlertSync
 import com.ubaydullayev.expensetracker.core.notify.FinaraNotifier
 import com.ubaydullayev.expensetracker.core.notify.ReminderScheduler
 import com.ubaydullayev.expensetracker.data.backup.BackupSummary
-import com.ubaydullayev.expensetracker.data.backup.BackupManager
-import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
-import com.ubaydullayev.expensetracker.data.repository.SavingGoalRepositoryImpl
-import com.ubaydullayev.expensetracker.data.repository.TransactionRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.DialogConfirmPasswordBinding
 import com.ubaydullayev.expensetracker.databinding.DialogEditProfileBinding
 import com.ubaydullayev.expensetracker.databinding.ItemProfileRowBinding
@@ -71,6 +68,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+@AndroidEntryPoint
 class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewModel>(
     ProfileViewModel::class.java
 ) {
@@ -80,17 +78,6 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
 
     override fun inflateBinding(inflater: LayoutInflater, container: ViewGroup?) =
         ScreenProfileBinding.inflate(inflater, container, false)
-
-    override val viewModelFactory
-        get() = AppDatabase.getInstance(requireContext()).let { db ->
-            ProfileViewModelFactory(
-                prefs = UserPreferences.getInstance(requireContext()),
-                session = SessionManager.getInstance(requireContext()),
-                transactionRepository = TransactionRepositoryImpl(db.transactionDao()),
-                savingGoalRepository = SavingGoalRepositoryImpl(db.savingGoalDao()),
-                backupManager = BackupManager(requireContext())
-            )
-        }
 
     private val googleHelper by lazy { GoogleSignInHelper(this, Firebase.auth) }
 

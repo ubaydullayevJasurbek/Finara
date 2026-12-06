@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.budget
 
+import dagger.hilt.android.AndroidEntryPoint
+
 import com.ubaydullayev.expensetracker.utils.CategoryLabels
 
 import com.ubaydullayev.expensetracker.presentation.common.showFinara
@@ -21,7 +23,6 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.core.content.res.ResourcesCompat
@@ -30,8 +31,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.adapter.budgetadapter.BudgetTileAdapter
-import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
-import com.ubaydullayev.expensetracker.data.repository.BudgetRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.DialogAddBudgetBinding
 import com.ubaydullayev.expensetracker.databinding.ScreenBudgetBinding
 import com.ubaydullayev.expensetracker.presentation.addTransaction.categorysheet.CategoryPickerSheet
@@ -41,16 +40,9 @@ import com.ubaydullayev.expensetracker.domain.model.Budget
 import com.ubaydullayev.expensetracker.utils.CurrencyFormatter
 import com.ubaydullayev.expensetracker.utils.formatAmount
 
+@AndroidEntryPoint
 class BudgetScreen :
     BaseViewModelFragment<ScreenBudgetBinding, BudgetsViewModel>(BudgetsViewModel::class.java) {
-
-    override val viewModelFactory: ViewModelProvider.Factory
-        get() {
-            val database = AppDatabase.getInstance(requireContext())
-            return BudgetsViewModelFactory(
-                budgetRepository = BudgetRepositoryImpl(database.budgetDao())
-            )
-        }
 
     private lateinit var categoryAdapter: BudgetTileAdapter
 

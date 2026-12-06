@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.data.repository
 
+import javax.inject.Inject
+
 import com.ubaydullayev.expensetracker.data.local.dao.SavingGoalDao
 import com.ubaydullayev.expensetracker.data.local.mapper.toDomainModel
 import com.ubaydullayev.expensetracker.data.local.mapper.toEntity
@@ -9,7 +11,7 @@ import com.ubaydullayev.expensetracker.domain.repository.SavingGoalRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class SavingGoalRepositoryImpl(private val dao: SavingGoalDao) : SavingGoalRepository {
+class SavingGoalRepositoryImpl @Inject constructor(private val dao: SavingGoalDao) : SavingGoalRepository {
     override fun getAllGoals(): Flow<List<SavingGoal>> {
 
         return dao.getAllGoals().map { entityList ->

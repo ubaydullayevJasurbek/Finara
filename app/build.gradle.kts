@@ -8,6 +8,8 @@ plugins {
     // Applied without a version — inherited from the buildscript classpath in the
     // root build.gradle.kts so KSP stays in lockstep with the bumped Kotlin plugin.
     id("com.google.devtools.ksp")
+    // Dependency injection (Hilt). KSP bilan, kapt emas.
+    id("com.google.dagger.hilt.android")
     id("androidx.navigation.safeargs.kotlin") version "2.9.8"
 }
 
@@ -107,6 +109,9 @@ dependencies {
     implementation(libs.retrofit.gson)
     // Ilova qulfi: barmoq izi, yuz yoki telefon PIN-kodi
     implementation(libs.androidx.biometric)
+    // Dependency injection
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.crashlytics)
     implementation(libs.material)

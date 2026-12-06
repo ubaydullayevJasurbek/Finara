@@ -1,7 +1,10 @@
 package com.ubaydullayev.expensetracker.presentation.search
 
+import javax.inject.Inject
+
+import dagger.hilt.android.lifecycle.HiltViewModel
+
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.ubaydullayev.expensetracker.data.local.prefs.RecentSearch
 import com.ubaydullayev.expensetracker.data.local.prefs.RecentSearches
@@ -37,7 +40,8 @@ data class SearchUiState(
 )
 
 @OptIn(FlowPreview::class)
-class SearchViewModel(
+@HiltViewModel
+class SearchViewModel @Inject constructor(
     repository: TransactionRepository,
     private val recentSearches: RecentSearches,
 ) : ViewModel() {
@@ -105,15 +109,6 @@ class SearchViewModel(
     fun removeRecent(query: String) = recentSearches.remove(query)
 
     fun clearRecent() = recentSearches.clear()
-
-    class Factory(
-        private val repository: TransactionRepository,
-        private val recentSearches: RecentSearches,
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T =
-            SearchViewModel(repository, recentSearches) as T
-    }
 
     private companion object {
         const val QUERY_DEBOUNCE_MS = 150L

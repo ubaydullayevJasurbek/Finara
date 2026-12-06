@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.transaction
 
+import dagger.hilt.android.AndroidEntryPoint
+
 import com.ubaydullayev.expensetracker.presentation.common.playEnterAnimationOnce
 import com.ubaydullayev.expensetracker.presentation.common.FinaraMotion
 import com.google.android.material.transition.Hold
@@ -14,21 +16,19 @@ import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.adapter.transactionadapter.GroupedTransactionsAdapter
-import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
-import com.ubaydullayev.expensetracker.data.repository.TransactionRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.ScreenTransactionBinding
 import com.ubaydullayev.expensetracker.presentation.common.BaseViewModelFragment
 import com.ubaydullayev.expensetracker.presentation.common.applySystemBarInsetsAsPadding
 import com.ubaydullayev.expensetracker.utils.formatAmount
 import kotlinx.coroutines.launch
 
+@AndroidEntryPoint
 class TransactionScreen :
     BaseViewModelFragment<ScreenTransactionBinding, TransactionViewModel>(TransactionViewModel::class.java) {
 
@@ -38,14 +38,6 @@ class TransactionScreen :
     // Hero status bar ostiga cho'ziladi (Home bilan bir xil); ikonkalar oq.
     override val insetTop: Boolean = false
     override val lightStatusBars: Boolean = false
-
-    override val viewModelFactory: ViewModelProvider.Factory
-        get() {
-            val database = AppDatabase.getInstance(requireContext())
-            return TransactionViewModelFactory(
-                transactionRepository = TransactionRepositoryImpl(database.transactionDao())
-            )
-        }
 
     private lateinit var transactionsAdapter: GroupedTransactionsAdapter
 

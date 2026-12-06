@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.data.repository
 
+import javax.inject.Inject
+
 import com.ubaydullayev.expensetracker.data.local.dao.NotificationDao
 import com.ubaydullayev.expensetracker.data.local.mapper.toDomainModel
 import com.ubaydullayev.expensetracker.data.local.mapper.toEntity
@@ -8,7 +10,7 @@ import com.ubaydullayev.expensetracker.domain.repository.NotificationRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class NotificationRepositoryImpl(
+class NotificationRepositoryImpl @Inject constructor(
     private val dao: NotificationDao
 ) : NotificationRepository {
 

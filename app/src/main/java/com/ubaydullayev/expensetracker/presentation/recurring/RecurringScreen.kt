@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.recurring
 
+import dagger.hilt.android.AndroidEntryPoint
+
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -7,15 +9,12 @@ import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.adapter.recurringadapter.RecurringPaymentsAdapter
-import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
-import com.ubaydullayev.expensetracker.data.repository.RecurringBillRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.ScreenRecurringBinding
 import com.ubaydullayev.expensetracker.domain.model.RecurringBill
 import com.ubaydullayev.expensetracker.presentation.common.BaseViewModelFragment
@@ -27,11 +26,9 @@ import kotlinx.coroutines.launch
  * Recurring payments: oyiga jami, keyingi to'lov, faol va to'xtatilgan to'lovlar.
  * Qatorni bosish - amallar (RecurringActionsSheet), "+" - yangi to'lov (EditRecurringSheet).
  */
+@AndroidEntryPoint
 class RecurringScreen :
     BaseViewModelFragment<ScreenRecurringBinding, RecurringViewModel>(RecurringViewModel::class.java) {
-
-    override val viewModelFactory: ViewModelProvider.Factory
-        get() = RecurringViewModelFactory(RecurringBillRepositoryImpl(AppDatabase.getInstance(requireContext())))
 
     private lateinit var activeAdapter: RecurringPaymentsAdapter
     private lateinit var pausedAdapter: RecurringPaymentsAdapter

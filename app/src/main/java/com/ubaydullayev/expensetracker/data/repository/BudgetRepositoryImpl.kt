@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.data.repository
 
+import javax.inject.Inject
+
 import com.ubaydullayev.expensetracker.data.local.dao.BudgetDao
 import com.ubaydullayev.expensetracker.data.local.mapper.toDomainModel
 import com.ubaydullayev.expensetracker.data.local.mapper.toEntity
@@ -9,7 +11,7 @@ import com.ubaydullayev.expensetracker.utils.BudgetCalculator
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class BudgetRepositoryImpl(private val dao: BudgetDao) : BudgetRepository {
+class BudgetRepositoryImpl @Inject constructor(private val dao: BudgetDao) : BudgetRepository {
 
 
     /**

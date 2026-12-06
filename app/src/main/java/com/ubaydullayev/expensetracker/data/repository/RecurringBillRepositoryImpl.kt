@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.data.repository
 
+import javax.inject.Inject
+
 import androidx.room.withTransaction
 import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.local.mapper.toDomainModel
@@ -11,7 +13,7 @@ import com.ubaydullayev.expensetracker.domain.repository.RecurringBillRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-class RecurringBillRepositoryImpl(private val db: AppDatabase) : RecurringBillRepository {
+class RecurringBillRepositoryImpl @Inject constructor(private val db: AppDatabase) : RecurringBillRepository {
 
     private val dao get() = db.recurringBillDao()
 

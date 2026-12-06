@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.analytics
 
+import dagger.hilt.android.AndroidEntryPoint
+
 import com.ubaydullayev.expensetracker.utils.CategoryLabels
 
 import android.content.res.ColorStateList
@@ -15,18 +17,14 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
-import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.google.android.material.transition.Hold
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.adapter.transactionadapter.TransactionsAdapter
-import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
-import com.ubaydullayev.expensetracker.data.repository.TransactionRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.ItemAnalyticsCategoryBinding
 import com.ubaydullayev.expensetracker.databinding.ScreenAnalyticsBinding
 import com.ubaydullayev.expensetracker.domain.model.AnalyticsCalculator
@@ -51,6 +49,7 @@ import kotlin.math.roundToInt
  * -> o'tgan oy bilan solishtirish -> eng katta xarajatlar.
  * Home (daromad/xarajat bloki, Insight) va Transactions (hero'dagi grafik tugmasi) dan ochiladi.
  */
+@AndroidEntryPoint
 class AnalyticsScreen :
     BaseViewModelFragment<ScreenAnalyticsBinding, AnalyticsViewModel>(AnalyticsViewModel::class.java) {
 
@@ -58,16 +57,6 @@ class AnalyticsScreen :
     override val insetTop: Boolean = false
     override val lightStatusBars: Boolean = false
 
-    private val args: AnalyticsScreenArgs by navArgs()
-
-    override val viewModelFactory: ViewModelProvider.Factory
-        get() {
-            val database = AppDatabase.getInstance(requireContext())
-            return AnalyticsViewModelFactory(
-                transactionRepository = TransactionRepositoryImpl(database.transactionDao()),
-                initialMonthOffset = args.monthOffset,
-            )
-        }
 
     private lateinit var topExpensesAdapter: TransactionsAdapter
 

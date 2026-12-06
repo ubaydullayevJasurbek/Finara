@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.presentation.home
 
+import javax.inject.Inject
+
+import dagger.hilt.android.lifecycle.HiltViewModel
+
 import com.ubaydullayev.expensetracker.utils.CategoryLabels
 
 import com.ubaydullayev.expensetracker.core.locale.AppText
@@ -32,7 +36,8 @@ import kotlin.math.roundToInt
 /**
  * Home ekranining holati: balans, tejash foizi, Safe to spend, Insight va ro'yxatlar.
  */
-class HomeViewModel(
+@HiltViewModel
+class HomeViewModel @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val savingGoalRepository: SavingGoalRepository,
     private val budgetRepository: BudgetRepository,

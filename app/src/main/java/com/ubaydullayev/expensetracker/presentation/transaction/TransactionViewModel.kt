@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.presentation.transaction
 
+import javax.inject.Inject
+
+import dagger.hilt.android.lifecycle.HiltViewModel
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ubaydullayev.expensetracker.domain.model.Transaction
@@ -24,7 +28,8 @@ data class MonthSummary(
     val net: Double get() = income - expense
 }
 
-class TransactionViewModel(private val transactionRepository: TransactionRepository) : ViewModel() {
+@HiltViewModel
+class TransactionViewModel @Inject constructor(private val transactionRepository: TransactionRepository) : ViewModel() {
 
     private val _selectedFilter = MutableStateFlow(TransactionFilter.ALL)
     val selectedFilter: StateFlow<TransactionFilter> = _selectedFilter.asStateFlow()
