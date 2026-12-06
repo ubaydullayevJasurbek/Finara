@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Birinchi sozlash (til va valyuta) va Profile > Til -->
+<resources>
+    <string name="setup_title">Welcome to Finara</string>
+    <string name="setup_subtitle">Pick your language and the currency you keep your money in.</string>
+    <string name="setup_language">Language</string>
+    <string name="setup_currency">Currency</string>
+    <string name="setup_hint">You can change both later in Profile.</string>
+    <string name="setup_continue">Continue</string>
+
+    <string name="profile_language">Language</string>
+</resources>

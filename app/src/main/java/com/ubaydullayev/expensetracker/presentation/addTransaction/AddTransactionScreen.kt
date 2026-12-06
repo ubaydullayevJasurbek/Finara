@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.addTransaction
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.widget.Toast
 import com.ubaydullayev.expensetracker.data.local.mapper.toEntity
 import com.ubaydullayev.expensetracker.data.local.mapper.toDomainModel
@@ -213,7 +215,7 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         val amount = getEnteredAmount()
 
         if (amount <= 0.0) {
-            binding.etAmount.error = "Please enter a valid amount"
+            binding.etAmount.error = getString(R.string.error_amount_invalid)
             shakeView(binding.amountRow)
             return
         }
@@ -327,8 +329,8 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
             MaterialAlertDialogBuilder(requireContext(), R.style.RoundedMaterialDialog).setView(
                 dialogBinding.root
             )
-                .setPositiveButton("Save", null)
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(R.string.common_save, null)
+                .setNegativeButton(R.string.common_cancel, null)
                 .create()
 
         dialog.setOnShowListener {
@@ -420,7 +422,7 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
     }
 
     private fun applyCategorySelection(category: String) {
-        binding.tvCategoryValue.text = category
+        binding.tvCategoryValue.text = CategoryLabels.of(requireContext(), category)
         binding.tvCategoryValue.setTextColor(ContextCompat.getColor(requireContext(), R.color.fin_navy))
 
         val style = com.ubaydullayev.expensetracker.utils.CategoryStyleProvider.getStyle(category)
@@ -517,8 +519,8 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
                 requireContext(), R.style.RoundedMaterialDialog
             )
                 .setView(dialogBinding.root)
-                .setPositiveButton("Save", null)
-                .setNegativeButton("Cancel", null)
+                .setPositiveButton(R.string.common_save, null)
+                .setNegativeButton(R.string.common_cancel, null)
                 .create()
 
             dialog.setOnShowListener {
@@ -529,7 +531,7 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
                 saveButton.setOnClickListener {
                     val name = dialogBinding.etMerchantName.text.toString().trim()
                     if (name.isEmpty()) {
-                        dialogBinding.tilMerchantName.error = "Please enter a merchant name"
+                        dialogBinding.tilMerchantName.error = getString(R.string.error_merchant_required)
                     } else {
                         binding.tvMerchantValue.text = name
                         binding.tvMerchantValue.setTextColor(ContextCompat.getColor(requireContext(), R.color.fin_navy))

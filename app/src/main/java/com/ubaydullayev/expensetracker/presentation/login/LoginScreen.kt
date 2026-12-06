@@ -114,9 +114,9 @@ class LoginScreen : BaseFragment<ScreenLoginBinding>() {
         }
 
     private fun mapAuthError(e: Exception): String = when (e) {
-        is FirebaseAuthInvalidUserException -> "Bunday foydalanuvchi topilmadi"
-        is FirebaseAuthInvalidCredentialsException -> "Email yoki parol noto'gri"
-        else -> e.message ?: "Xatolik yuz berdi"
+        is FirebaseAuthInvalidUserException -> getString(R.string.login_error_no_user)
+        is FirebaseAuthInvalidCredentialsException -> getString(R.string.login_error_credentials)
+        else -> getString(R.string.login_error_generic)
     }
 
     private fun setupSocialSignIn() = with(binding) {

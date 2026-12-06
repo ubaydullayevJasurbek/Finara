@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.adapter.budgetadapter
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -35,7 +37,7 @@ class BudgetCategoryAdapter(
         val style = CategoryStyleProvider.getStyle(item.category)
 
         b.ivCategoryIcon.setImageResource(style.iconRes)
-        b.tvCategoryName.text = item.title
+        b.tvCategoryName.text = CategoryLabels.of(b.root.context, item.title)
 
         val percent = if (item.limitAmount > 0) {
             ((item.spentAmount / item.limitAmount) * 100).toInt()
@@ -48,16 +50,17 @@ class BudgetCategoryAdapter(
         b.tvLimit.text = "/ ${formatAmount(item.limitAmount)}"
 
         val leftAmount = item.limitAmount - item.spentAmount
+        val ctx = b.root.context
         b.tvLeft.text = if (leftAmount >= 0) {
-            "${formatAmount(leftAmount)} left"
+            ctx.getString(R.string.budget_left, formatAmount(leftAmount))
         } else {
-            "${formatAmount(-leftAmount)} over"
+            ctx.getString(R.string.budget_over_amount, formatAmount(-leftAmount))
         }
 
         b.tvPercent.text = "$percent%"
         applyStatusColors(b, percent)
 
-        b.tvForecast.text = "Spent ${formatAmount(item.spentAmount)} so far"
+        b.tvForecast.text = ctx.getString(R.string.budget_spent_so_far, formatAmount(item.spentAmount))
         b.ivTrend.setImageResource(
             if (percent < 80) R.drawable.ic_trend_down else R.drawable.ic_trend_up
         )
@@ -77,13 +80,13 @@ class BudgetCategoryAdapter(
 
     private fun applyStatusColors(b: ItemBudgetCategoryBinding, percent: Int) {
         val (bgColor, textColor, statusLabel) = when {
-            percent < 80 -> Triple("#DDF5E8".toColorInt(), "#0F7B55".toColorInt(), "Safe")
-            percent < 100 -> Triple("#FEF3C7".toColorInt(), "#92600A".toColorInt(), "Near limit")
-            else -> Triple("#FFE4E6".toColorInt(), "#E11D48".toColorInt(), "Over")
+            percent < 80 -> Triple("#DDF5E8".toColorInt(), "#0F7B55".toColorInt(), R.string.budget_status_safe)
+            percent < 100 -> Triple("#FEF3C7".toColorInt(), "#92600A".toColorInt(), R.string.budget_status_near)
+            else -> Triple("#FFE4E6".toColorInt(), "#E11D48".toColorInt(), R.string.budget_status_over)
         }
 
         b.cardStatus.setCardBackgroundColor(bgColor)
-        b.tvStatus.text = statusLabel
+        b.tvStatus.setText(statusLabel)
         b.tvStatus.setTextColor(textColor)
         b.cardPercent.setCardBackgroundColor(bgColor)
         b.tvPercent.setTextColor(textColor)

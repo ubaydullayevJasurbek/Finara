@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.adapter.listadapter
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
@@ -33,7 +35,7 @@ class CategoryPickerAdapter(
         val b = holder.binding
         val style = CategoryStyleProvider.getStyle(category)
 
-        b.categoryItemName.text = category
+        b.categoryItemName.text = CategoryLabels.of(b.root.context, category)
         b.categoryItemIcon.setImageResource(style.iconRes)
 
         // Kategoriya rangidagi yumaloq kvadrat plitka, karta o'zi oq

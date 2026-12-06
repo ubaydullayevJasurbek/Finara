@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Avval kodda qattiq yozilgan matnlar (tarjima qilinishi uchun resursga ko'chirildi) -->
+<resources>
+    <!-- Umumiy tugmalar -->
+    <string name="common_save">Save</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_add">Add</string>
+    <string name="common_delete">Delete</string>
+    <string name="common_done">Done</string>
+    <string name="common_edit">Edit</string>
+
+    <!-- Sanalar -->
+    <string name="date_today">Today</string>
+    <string name="date_yesterday">Yesterday</string>
+    <string name="date_with_time">%1$s, %2$s</string>
+
+    <!-- Kategoriyalar (bazada inglizcha kalit, ekranda tarjima - CategoryLabels) -->
+    <string name="cat_income">Income</string>
+    <string name="cat_groceries">Groceries</string>
+    <string name="cat_transport">Transport</string>
+    <string name="cat_shopping">Shopping</string>
+    <string name="cat_entertainment">Entertainment</string>
+    <string name="cat_music">Music</string>
+    <string name="cat_travel">Travel</string>
+    <string name="cat_housing">Housing</string>
+    <string name="cat_insurance">Insurance</string>
+    <string name="cat_software">Software</string>
+    <string name="cat_safety">Safety</string>
+    <string name="cat_tech">Tech</string>
+    <string name="cat_home">Home</string>
+    <string name="cat_education">Education</string>
+    <string name="cat_other">Other</string>
+
+    <!-- Valyutalar -->
+    <string name="currency_usd">US dollar</string>
+    <string name="currency_eur">Euro</string>
+    <string name="currency_gbp">British pound</string>
+    <string name="currency_uzs">Uzbek som</string>
+    <string name="currency_rub">Russian ruble</string>
+    <string name="currency_kzt">Kazakh tenge</string>
+    <string name="currency_try">Turkish lira</string>
+    <string name="currency_uzs_symbol">so\'m</string>
+
+    <!-- Tranzaksiya qo'shish -->
+    <string name="error_amount_invalid">Please enter a valid amount</string>
+    <string name="error_merchant_required">Please enter a merchant name</string>
+    <string name="error_category_required">Please enter a category name</string>
+    <string name="error_category_exists">This category already exists</string>
+
+    <!-- Budjet -->
+    <string name="error_budget_amount">Enter a valid amount</string>
+    <string name="budget_delete_title">Delete budget?</string>
+    <string name="budget_delete_message">\"%1$s\" will be removed. Your transactions stay. This can\'t be undone.</string>
+    <string name="budget_status_safe">Safe</string>
+    <string name="budget_status_near">Near limit</string>
+    <string name="budget_status_over">Over</string>
+    <string name="budget_left">%1$s left</string>
+    <string name="budget_over_amount">%1$s over</string>
+    <string name="budget_spent_so_far">Spent %1$s so far</string>
+    <string name="budget_caption_near">%1$d%% · Near limit</string>
+    <string name="budget_caption_used">%1$d%% used</string>
+    <string name="budget_header_on_track">On track · %1$d%% used</string>
+    <string name="budget_header_near">Near limit · %1$d%% used</string>
+    <string name="budget_header_over">Over budget · %1$d%% used</string>
+    <plurals name="budget_header_categories_over">
+        <item quantity="one">%1$d category over budget · %2$d%% used</item>
+        <item quantity="other">%1$d categories over budget · %2$d%% used</item>
+    </plurals>
+
+    <!-- Jamg'arma -->
+    <string name="goal_to_go">%1$s to go</string>
+
+    <!-- Home: Insight -->
+    <string name="insight_more">You spent %1$d%% more on %2$s than last month.</string>
+    <string name="insight_less">You spent %1$d%% less on %2$s than last month. Nice!</string>
+    <string name="insight_vs_month">vs %1$s</string>
+    <string name="insight_share">%1$s is %2$d%% of your spending this month.</string>
+    <string name="insight_this_month">This month</string>
+
+    <!-- Layout'lardan ko'chirilgan -->
+    <string name="budget_new_title">New budget</string>
+    <string name="budget_new_subtitle">Set a monthly spending limit for one category</string>
+    <string name="label_category">Category</string>
+    <string name="note_add_title">Add note</string>
+    <string name="category_added_sub">Ready to use in your transactions</string>
+    <string name="goals_contrib_period">6 months</string>
+    <string name="detail_duplicate">Duplicate</string>
+    <string name="detail_share">Share</string>
+    <string name="label_date">Date</string>
+    <string name="label_time">Time</string>
+    <string name="label_notes">Notes</string>
+    <string name="detail_recurring_title">Recurring transaction</string>
+    <string name="detail_recurring_sub">This transaction repeats automatically</string>
+
+    <!-- Profil -->
+    <string name="export_subject">Finara transactions</string>
+
+    <!-- Kirish xatolari -->
+    <string name="login_error_no_user">No account with this email</string>
+    <string name="login_error_credentials">Wrong email or password</string>
+    <string name="login_error_generic">Something went wrong. Please try again.</string>
+
+    <!-- Onboarding -->
+    <string name="onb_track_chip">TRACK</string>
+    <string name="onb_track_title">Every transaction,\nbeautifully organized</string>
+    <string name="onb_track_subtitle">Log spending in seconds and see exactly where your money goes each month.</string>
+    <string name="onb_budget_chip">BUDGET</string>
+    <string name="onb_budget_pill1" formatted="false">76% used</string>
+    <string name="onb_budget_pill2">On track</string>
+    <string name="onb_budget_title">Set limits that\nactually stick</string>
+    <string name="onb_budget_subtitle" formatted="false">Set a monthly limit per category. Finara warns you at 80% and 100%.</string>
+    <string name="onb_scan_chip">SCAN</string>
+    <string name="onb_scan_pill2">Read on phone</string>
+    <string name="onb_scan_title">Snap a receipt,\nskip the typing</string>
+    <string name="onb_scan_subtitle">Take a photo and Finara fills in the amount, shop and date. It never leaves your phone.</string>
+    <string name="onb_goals_chip">GOALS</string>
+    <string name="onb_goals_pill1" formatted="false">68% saved</string>
+    <string name="onb_goals_pill2">Goal hit!</string>
+    <string name="onb_goals_title">Reach every goal\nyou set</string>
+    <string name="onb_goals_subtitle">Turn intentions into milestones and celebrate every one you cross.</string>
+</resources>

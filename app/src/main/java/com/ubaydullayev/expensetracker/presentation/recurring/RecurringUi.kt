@@ -30,5 +30,5 @@ object RecurringUi {
     }
 
     /** "Dec 5" */
-    fun shortDate(time: Long): String = SimpleDateFormat("MMM d", Locale.US).format(Date(time))
+    fun shortDate(time: Long): String = SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "MMMd"), Locale.getDefault()).format(Date(time))
 }

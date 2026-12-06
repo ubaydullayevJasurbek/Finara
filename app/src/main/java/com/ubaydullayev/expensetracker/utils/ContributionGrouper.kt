@@ -13,7 +13,7 @@ data class MonthlyContribution(
 object ContributionGrouper {
 
     fun groupByLastSixMonths(contributions: List<Contribution>): List<MonthlyContribution> {
-        val monthFormat = SimpleDateFormat("MMM", Locale.getDefault())
+        val monthFormat = SimpleDateFormat("LLL", Locale.getDefault())
         val calendar = Calendar.getInstance()
 
         // Oxirgi 6 oyning "kalit"larini (masalan "2026-10") tayyorlaymiz, eng eskisidan boshlab

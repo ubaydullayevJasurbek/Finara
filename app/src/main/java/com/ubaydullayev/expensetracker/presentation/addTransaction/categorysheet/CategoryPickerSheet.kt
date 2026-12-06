@@ -107,8 +107,8 @@ class CategoryPickerSheet : BottomSheetDialogFragment() {
 
         val dialog = MaterialAlertDialogBuilder(requireContext(), R.style.RoundedMaterialDialog)
             .setView(dialogBinding.root)
-            .setPositiveButton("Add", null)
-            .setNegativeButton("Cancel", null)
+            .setPositiveButton(R.string.common_add, null)
+            .setNegativeButton(R.string.common_cancel, null)
             .create()
 
         dialog.setOnShowListener {
@@ -120,7 +120,7 @@ class CategoryPickerSheet : BottomSheetDialogFragment() {
 
                 when {
                     name.isEmpty() -> {
-                        shakeAndError(dialogBinding.tilCategoryName, "Please enter a category name")
+                        shakeAndError(dialogBinding.tilCategoryName, getString(R.string.error_category_required))
                     }
 
                     else -> checkAndSaveCategory(name, dialogBinding, dialog)
@@ -144,7 +144,7 @@ class CategoryPickerSheet : BottomSheetDialogFragment() {
                 val existsInCustom = dao.categoryExists(name)
 
                 if (existsInDefaults || existsInCustom) {
-                    shakeAndError(dialogBinding.tilCategoryName, "This category already exists")
+                    shakeAndError(dialogBinding.tilCategoryName, getString(R.string.error_category_exists))
                     return@launch
                 }
 
@@ -153,7 +153,7 @@ class CategoryPickerSheet : BottomSheetDialogFragment() {
                 showSuccessDialog()
 
             } catch (e: android.database.sqlite.SQLiteConstraintException) {
-                shakeAndError(dialogBinding.tilCategoryName, "This category already exists")
+                shakeAndError(dialogBinding.tilCategoryName, getString(R.string.error_category_exists))
             }
         }
     }

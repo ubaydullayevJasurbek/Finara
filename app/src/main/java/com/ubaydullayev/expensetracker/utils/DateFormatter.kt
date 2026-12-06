@@ -1,21 +1,31 @@
 package com.ubaydullayev.expensetracker.utils
 
+import android.text.format.DateFormat
+import com.ubaydullayev.expensetracker.R
+import com.ubaydullayev.expensetracker.core.locale.AppText
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 
 object DateFormatter {
 
+    /**
+     * Til uchun to'g'ri tartib va soat formati: "Dec 6" / "6 дек." / "6-dek", "8:24 PM" / "20:24".
+     * [skeleton] - ICU skeleti ("MMMd", "jm"), tartibni tizim o'zi tanlaydi.
+     */
+    fun localized(skeleton: String): SimpleDateFormat =
+        SimpleDateFormat(DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton), Locale.getDefault())
+
     fun formatTransactionDate(timestamp: Long): String {
         val now = Calendar.getInstance()
         val txDate = Calendar.getInstance().apply { timeInMillis = timestamp }
 
-        val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
+        val time = localized("jm").format(txDate.time)
 
         return when {
-            isSameDay(now, txDate) -> "Today, ${timeFormat.format(txDate.time)}"
-            isYesterday(now, txDate) -> "Yesterday, ${timeFormat.format(txDate.time)}"
-            else -> SimpleDateFormat("MMM d", Locale.getDefault()).format(txDate.time)
+            isSameDay(now, txDate) -> AppText.get(R.string.date_with_time, AppText.get(R.string.date_today), time)
+            isYesterday(now, txDate) -> AppText.get(R.string.date_with_time, AppText.get(R.string.date_yesterday), time)
+            else -> localized("MMMd").format(txDate.time)
         }
     }
 
@@ -62,9 +72,9 @@ object DateFormatter {
         val txDate = Calendar.getInstance().apply { timeInMillis = timestamp }
 
         return when {
-            isSameDay(now, txDate) -> "Today"
-            isYesterday(now, txDate) -> "Yesterday"
-            else -> SimpleDateFormat("MMM d", Locale.getDefault()).format(txDate.time)
+            isSameDay(now, txDate) -> AppText.get(R.string.date_today)
+            isYesterday(now, txDate) -> AppText.get(R.string.date_yesterday)
+            else -> localized("MMMd").format(txDate.time)
         }
     }
 

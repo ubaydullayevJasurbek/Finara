@@ -1,5 +1,8 @@
 package com.ubaydullayev.expensetracker.adapter.savinggoaladapter
 
+import com.ubaydullayev.expensetracker.domain.model.GoalPlan
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.content.res.ColorStateList
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
@@ -42,8 +45,9 @@ class ActiveGoalsAdapter(
         }
 
         b.tvGoalName.text = goal.title
-        b.tvGoalMeta.text = if (goal.targetDate.isBlank()) goal.category
-        else ctx.getString(R.string.goals_card_meta, goal.category, goal.targetDate)
+        val category = CategoryLabels.of(ctx, goal.category)
+        b.tvGoalMeta.text = if (goal.targetDate.isBlank()) category
+        else ctx.getString(R.string.goals_card_meta, category, GoalPlan.displayMonth(goal.targetDate))
 
         val percent = if (goal.targetAmount > 0) {
             ((goal.currentAmount / goal.targetAmount) * 100).toInt().coerceIn(0, 100)

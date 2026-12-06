@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.notifications
 
+import com.ubaydullayev.expensetracker.utils.DateFormatter
+
 import android.content.res.ColorStateList
 import android.text.format.DateUtils
 import android.view.LayoutInflater
@@ -151,7 +153,7 @@ class NotificationsAdapter(
 
     // ---------- Vaqt matni ----------
     private val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
-    private val dateFormat = SimpleDateFormat("MMM d", Locale.getDefault())
+    private val dateFormat = DateFormatter.localized("MMMd")
 
     private fun formatTime(millis: Long): String {
         val isToday = DateUtils.isToday(millis)

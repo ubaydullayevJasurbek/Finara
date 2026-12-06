@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.profile
 
+import com.ubaydullayev.expensetracker.utils.CurrencyFormatter
+
 import com.ubaydullayev.expensetracker.presentation.common.showFinara
 import com.ubaydullayev.expensetracker.presentation.common.stretchButtons
 import com.ubaydullayev.expensetracker.presentation.common.tintPositiveDanger
@@ -38,6 +40,7 @@ import com.google.firebase.Firebase
 import com.google.firebase.auth.EmailAuthProvider
 import com.google.firebase.auth.auth
 import com.ubaydullayev.expensetracker.R
+import com.ubaydullayev.expensetracker.core.locale.AppLanguage
 import com.ubaydullayev.expensetracker.core.auth.GoogleSignInHelper
 import com.ubaydullayev.expensetracker.core.auth.SessionManager
 import com.ubaydullayev.expensetracker.core.notify.AlertSync
@@ -141,6 +144,9 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
     }
 
     private fun setupRows() = with(binding) {
+        rowLanguage.setup(R.drawable.ic_language, R.string.profile_language)
+        rowLanguage.tvRowValue.visibility = View.VISIBLE
+        rowLanguage.tvRowValue.text = AppLanguage.current().nativeName
         rowCurrency.setup(R.drawable.ic_currency, R.string.profile_currency)
         rowHideBalance.setup(
             R.drawable.ic_eye_off, R.string.profile_hide_balance,
@@ -201,6 +207,7 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
     private fun setupActions() = with(binding) {
         btnEditProfile.setOnClickListener { showEditNameDialog() }
 
+        rowLanguage.root.setOnClickListener { showLanguageDialog() }
         rowCurrency.root.setOnClickListener { showCurrencyDialog() }
         rowHideBalance.root.setOnClickListener { rowHideBalance.switchRow.toggle() }
         rowHideBalance.switchRow.setOnCheckedChangeListener { _, checked ->
@@ -260,7 +267,7 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
 
         val currency = AppCurrency.fromCode(state.currencyCode)
         rowCurrency.tvRowValue.visibility = View.VISIBLE
-        rowCurrency.tvRowValue.text = getString(R.string.profile_currency_value, currency.code, currency.symbol)
+        rowCurrency.tvRowValue.text = getString(R.string.profile_currency_value, currency.code, CurrencyFormatter.symbolOf(currency))
 
         if (rowHideBalance.switchRow.isChecked != state.hideBalanceOnStart) {
             rowHideBalance.switchRow.isChecked = state.hideBalanceOnStart
@@ -337,9 +344,25 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
         dialog.show()
     }
 
+    private fun showLanguageDialog() {
+        val languages = AppLanguage.entries
+        val labels = languages.map { it.nativeName }.toTypedArray()
+        val checked = languages.indexOf(AppLanguage.current())
+
+        MaterialAlertDialogBuilder(requireContext())
+            .setFinaraTitle(R.string.profile_language, R.drawable.ic_language)
+            .setSingleChoiceItems(labels, checked) { dialog, which ->
+                dialog.dismiss()
+                // Ekran shu zahoti tanlangan tilda qayta chiziladi
+                if (which != checked) AppLanguage.apply(languages[which])
+            }
+            .setNegativeButton(R.string.profile_cancel, null)
+            .showFinara()
+    }
+
     private fun showCurrencyDialog() {
         val currencies = AppCurrency.ALL
-        val labels = currencies.map { "${it.name} (${it.symbol})" }.toTypedArray()
+        val labels = currencies.map { "${currencyName(it.code, it.name)} (${CurrencyFormatter.symbolOf(it)})" }.toTypedArray()
         val checked = currencies.indexOfFirst { it.code == viewModel.uiState.value.currencyCode }
 
         MaterialAlertDialogBuilder(requireContext())
@@ -350,6 +373,17 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
             }
             .setNegativeButton(R.string.profile_cancel, null)
             .showFinara()
+    }
+
+    private fun currencyName(code: String, fallback: String): String = when (code) {
+        "USD" -> getString(R.string.currency_usd)
+        "EUR" -> getString(R.string.currency_eur)
+        "GBP" -> getString(R.string.currency_gbp)
+        "UZS" -> getString(R.string.currency_uzs)
+        "RUB" -> getString(R.string.currency_rub)
+        "KZT" -> getString(R.string.currency_kzt)
+        "TRY" -> getString(R.string.currency_try)
+        else -> fallback
     }
 
     private fun showAboutDialog() {
@@ -383,7 +417,7 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
     private fun confirmRestore(summary: BackupSummary) {
         val res = resources
         val date = if (summary.createdAt > 0) {
-            SimpleDateFormat("MMM d, yyyy · HH:mm", Locale.US).format(Date(summary.createdAt))
+            SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "MMMdyyyyHHmm"), Locale.getDefault()).format(Date(summary.createdAt))
         } else {
             DASH
         }
@@ -534,7 +568,7 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/csv"
                 putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "Finara transactions")
+                putExtra(Intent.EXTRA_SUBJECT, getString(R.string.export_subject))
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
             startActivity(Intent.createChooser(intent, getString(R.string.profile_export_chooser)))

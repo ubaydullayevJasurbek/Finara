@@ -160,7 +160,7 @@ class EditRecurringSheet : BottomSheetDialogFragment() {
     }
 
     private fun renderNextDate() {
-        binding.tvNextDate.text = SimpleDateFormat("EEE, MMM d, yyyy", Locale.US).format(nextDate.time)
+        binding.tvNextDate.text = SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEMMMdyyyy"), Locale.getDefault()).format(nextDate.time)
     }
 
     /** 1500.0 -> "1500", 12.5 -> "12.5" */

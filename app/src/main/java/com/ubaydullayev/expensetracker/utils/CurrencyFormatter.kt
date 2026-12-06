@@ -12,6 +12,12 @@ object CurrencyFormatter {
     /** Profile'da tanlangan, ekranda ko'rinadigan valyuta */
     @Volatile var current: AppCurrency = AppCurrency.USD
 
+    /** So'm belgisi foydalanuvchi tilida: "so'm" / "soʻm" / "сум" (AppText.init o'rnatadi). */
+    @Volatile var uzsSymbol: String = "so'm"
+
+    /** Valyuta belgisi ekranda (so'm tilga qarab yoziladi). */
+    fun symbolOf(currency: AppCurrency): String = if (currency.code == "UZS") uzsSymbol else currency.symbol
+
     /** Bazadagi raqamlar saqlangan valyuta */
     @Volatile var home: AppCurrency = AppCurrency.USD
 
@@ -28,7 +34,8 @@ object CurrencyFormatter {
         val minus = if (rounded < 0) "-" else ""
         val number = DecimalFormat(pattern, symbols).format(kotlin.math.abs(rounded))
 
-        return if (current.symbolAfter) "$minus$number ${current.symbol}" else "$minus${current.symbol}$number"
+        val symbol = symbolOf(current)
+        return if (current.symbolAfter) "$minus$number $symbol" else "$minus$symbol$number"
     }
 
     /** Foydalanuvchi ko'rinish valyutasida kiritgan summani bazaga (home) o'giradi */

@@ -278,6 +278,12 @@
                     android:orientation="vertical">
 
                     <include
+                        android:id="@+id/rowLanguage"
+                        layout="@layout/item_profile_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content" />
+
+                    <include
                         android:id="@+id/rowCurrency"
                         layout="@layout/item_profile_row"
                         android:layout_width="match_parent"

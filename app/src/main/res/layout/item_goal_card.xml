@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -74,7 +75,7 @@
             android:paddingVertical="5dp"
             android:paddingStart="9dp"
             android:paddingEnd="11dp"
-            android:text="HIGH"
+            tools:text="HIGH"
             android:textColor="@color/white"
             android:textSize="10.5sp"
             android:textStyle="bold" />
@@ -89,7 +90,7 @@
             android:paddingVertical="5dp"
             android:paddingStart="9dp"
             android:paddingEnd="11dp"
-            android:text="Dec 2026"
+            tools:text="Dec 2026"
             android:textColor="@color/white"
             android:textSize="10.5sp"
             android:textStyle="bold" />
@@ -110,7 +111,7 @@
             android:id="@+id/tvGoalName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Japan Trip 2026"
+            tools:text="Japan Trip 2026"
             android:textColor="@color/fin_navy"
             android:textSize="17sp"
             android:textStyle="bold"
@@ -137,7 +138,7 @@
                 android:background="@drawable/bg_pill_tint_blue"
                 android:paddingHorizontal="8dp"
                 android:paddingVertical="3dp"
-                android:text="Travel"
+                tools:text="Travel"
                 android:textColor="@color/fin_blue"
                 android:textSize="10.5sp"
                 android:textStyle="bold" />
@@ -147,7 +148,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="6dp"
-                android:text="Est. Nov 2026"
+                tools:text="Est. Nov 2026"
                 android:textColor="@color/fin_text_secondary"
                 android:textSize="11.5sp" />
         </LinearLayout>
@@ -177,7 +178,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="68%"
+                tools:text="68%"
                 android:textColor="@color/fin_navy"
                 android:textSize="13sp"
                 android:textStyle="bold" />
@@ -199,7 +200,7 @@
                 android:id="@+id/tvSaved"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="$4,080"
+                tools:text="$4,080"
                 android:textColor="@color/fin_navy"
                 android:textSize="19sp"
                 android:textStyle="bold" />
@@ -209,7 +210,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="4dp"
-                android:text="/ $6,000"
+                tools:text="/ $6,000"
                 android:textColor="@color/fin_text_secondary"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -218,7 +219,7 @@
             android:id="@+id/tvToGo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="$1,920 to go"
+            tools:text="$1,920 to go"
             android:textColor="@color/fin_success"
             android:textSize="12.5sp"
             android:textStyle="bold"

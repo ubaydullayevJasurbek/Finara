@@ -5,6 +5,7 @@ import com.ubaydullayev.expensetracker.core.notify.FinaraNotifier
 import com.ubaydullayev.expensetracker.core.notify.ReminderScheduler
 import androidx.appcompat.app.AppCompatDelegate
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
+import com.ubaydullayev.expensetracker.core.locale.AppText
 
 /**
  * Application entry point.
@@ -18,6 +19,8 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
+        // Ekrandan tashqaridagi matnlar va sanalar uchun ilova tili (AppText)
+        AppText.init(this)
         // Saqlangan valyutani CurrencyFormatter.current ga yuklaydi (UserPreferences init ichida)
         UserPreferences.getInstance(this)
         // Bildirishnoma kanallari va kechki tekshiruv signali (sozlamalarga qarab)

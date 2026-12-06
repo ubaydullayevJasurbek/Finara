@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.adapter.budgetadapter
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.view.LayoutInflater
@@ -70,23 +72,23 @@ class BudgetTileAdapter(
             if (item.limitAmount > 0) ((item.spentAmount / item.limitAmount) * 100).toInt() else 0
 
         b.ivCategoryIcon.setImageResource(CategoryStyleProvider.getStyle(item.category).iconRes)
-        b.tvCategoryName.text = item.title
+        b.tvCategoryName.text = CategoryLabels.of(b.root.context, item.title)
         b.tvAmounts.text = "${formatAmount(item.spentAmount)} / ${formatAmount(item.limitAmount)}"
         b.tvPercent.text = "$percent%"
         b.progressRing.setProgressCompat(percent.coerceAtMost(100), true)
 
         // Holat: 80% gacha Safe (yashil), 80-99% Near limit (sariq), 100%+ Over (qizil)
         val (mainRes, softRes, labelRes) = when {
-            percent < 80 -> Triple(R.color.fin_success, R.color.fin_success_tint, "Safe")
-            percent < 100 -> Triple(R.color.fin_warning, R.color.fin_warning_tint, "Near limit")
-            else -> Triple(R.color.fin_error, R.color.fin_error_tint, "Over")
+            percent < 80 -> Triple(R.color.fin_success, R.color.fin_success_tint, R.string.budget_status_safe)
+            percent < 100 -> Triple(R.color.fin_warning, R.color.fin_warning_tint, R.string.budget_status_near)
+            else -> Triple(R.color.fin_error, R.color.fin_error_tint, R.string.budget_status_over)
         }
         val main = ContextCompat.getColor(context, mainRes)
         val soft = ContextCompat.getColor(context, softRes)
         b.progressRing.setIndicatorColor(main)
         b.cardIcon.setCardBackgroundColor(soft)
         b.ivCategoryIcon.imageTintList = ColorStateList.valueOf(main)
-        b.tvStatus.text = labelRes
+        b.tvStatus.setText(labelRes)
         b.tvStatus.setTextColor(main)
         b.tvStatus.backgroundTintList = ColorStateList.valueOf(soft)
 

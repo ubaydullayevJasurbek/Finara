@@ -35,6 +35,16 @@ class UserPreferences(context: Context) {
     private val _gettingStartedHidden = MutableStateFlow(prefs.getBoolean(KEY_GETTING_STARTED_HIDDEN, false))
     val gettingStartedHidden: StateFlow<Boolean> = _gettingStartedHidden.asStateFlow()
 
+    /** Birinchi sozlash (til va valyuta) o'tilganmi. */
+    val setupDone: Boolean
+        get() = prefs.getBoolean(KEY_SETUP_DONE, false)
+
+    fun setSetupDone() = prefs.edit { putBoolean(KEY_SETUP_DONE, true) }
+
+    /** Valyutani foydalanuvchi o'zi tanlaganmi (aks holda standart qiymat ishlayapti). */
+    val hasChosenCurrency: Boolean
+        get() = prefs.contains(KEY_CURRENCY)
+
     /** Android 13+ bildirishnoma ruxsati bir marta avtomatik so'raladi. */
     val notificationPermissionAsked: Boolean
         get() = prefs.getBoolean(KEY_NOTIF_PERMISSION_ASKED, false)
@@ -114,6 +124,7 @@ class UserPreferences(context: Context) {
         private const val KEY_DAILY_REMINDER = "notif_daily_reminder"
         private const val KEY_NOTIF_PERMISSION_ASKED = "notif_permission_asked"
         private const val KEY_GETTING_STARTED_HIDDEN = "getting_started_hidden"
+        private const val KEY_SETUP_DONE = "setup_done"
         private const val KEY_OWNER_UID = "owner_uid"
         private const val KEY_REMEMBER = "remember_session"
         private const val DEFAULT_CURRENCY = "USD"

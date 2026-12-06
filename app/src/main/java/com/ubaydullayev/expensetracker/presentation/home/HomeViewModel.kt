@@ -1,5 +1,11 @@
 package com.ubaydullayev.expensetracker.presentation.home
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
+import com.ubaydullayev.expensetracker.core.locale.AppText
+
+import com.ubaydullayev.expensetracker.R
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ubaydullayev.expensetracker.domain.model.Budget
@@ -173,21 +179,25 @@ class HomeViewModel(
         if (change != null) {
             val (category, percent) = change
             val p = abs(percent).roundToInt()
-            val text = if (percent > 0) "You spent $p% more on $category than last month."
-            else "You spent $p% less on $category than last month. Nice!"
-            return SpendingInsight(text, "vs ${previousMonthName()}")
+            val label = CategoryLabels.of(category)
+            val text = if (percent > 0) AppText.get(R.string.insight_more, p, label)
+            else AppText.get(R.string.insight_less, p, label)
+            return SpendingInsight(text, AppText.get(R.string.insight_vs_month, previousMonthName()))
         }
 
         // 2) O'tgan oy bilan solishtirib bo'lmasa: eng katta xarajat kategoriyasi ulushi
         val total = current.values.sum()
         val (topCategory, topAmount) = current.maxByOrNull { it.value } ?: return null
         val share = ((topAmount / total) * 100).roundToInt()
-        return SpendingInsight("$topCategory is $share% of your spending this month.", "This month")
+        return SpendingInsight(
+            AppText.get(R.string.insight_share, CategoryLabels.of(topCategory), share),
+            AppText.get(R.string.insight_this_month)
+        )
     }
 
     private fun previousMonthName(): String {
         val cal = Calendar.getInstance().apply { add(Calendar.MONTH, -1) }
-        return cal.getDisplayName(Calendar.MONTH, Calendar.LONG, Locale.ENGLISH) ?: ""
+        return java.text.SimpleDateFormat("LLLL", Locale.getDefault()).format(cal.time)
     }
 
     private fun calculateFinancialHealth(income: Double, expense: Double): FinancialHealth {

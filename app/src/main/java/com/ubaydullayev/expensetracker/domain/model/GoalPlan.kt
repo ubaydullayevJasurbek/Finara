@@ -57,6 +57,15 @@ sealed interface GoalPlan {
             }
         }
 
+        /**
+         * Ekranda ko'rsatish uchun: saqlangan "Dec 2026" -> foydalanuvchi tilida ("dek 2026",
+         * "дек. 2026"). Bazadagi qiymat doim inglizcha qoladi (o'qib bo'lsin).
+         */
+        fun displayMonth(stored: String): String {
+            val month = parseMonth(stored) ?: return stored
+            return SimpleDateFormat("LLL yyyy", Locale.getDefault()).format(month.time)
+        }
+
         fun formatMonth(calendar: Calendar): String =
             SimpleDateFormat(DATE_PATTERN, Locale.US).apply { timeZone = calendar.timeZone }.format(calendar.time)
     }

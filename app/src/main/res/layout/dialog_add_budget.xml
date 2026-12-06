@@ -29,7 +29,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="14dp"
         android:fontFamily="@font/inter_extra_bold"
-        android:text="New budget"
+        android:text="@string/budget_new_title"
         android:textColor="@color/fin_navy"
         android:textSize="19sp" />
 
@@ -38,7 +38,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:fontFamily="@font/inter_medium"
-        android:text="Set a monthly spending limit for one category"
+        android:text="@string/budget_new_subtitle"
         android:textColor="@color/fin_text_secondary"
         android:textSize="13sp" />
 
@@ -64,7 +64,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/inter_medium"
-                android:text="Category"
+                android:text="@string/label_category"
                 android:textColor="@color/fin_text_secondary"
                 android:textSize="12sp"
                 app:layout_constraintEnd_toStartOf="@id/ivBudgetCategoryArrow"
@@ -77,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:fontFamily="@font/inter_extra_bold"
-                android:text="Select category"
+                android:text="@string/select_category"
                 android:textColor="@color/fin_navy"
                 android:textSize="15sp"
                 app:layout_constraintEnd_toStartOf="@id/ivBudgetCategoryArrow"

@@ -113,7 +113,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:fontFamily="@font/inter_extra_bold"
-                    android:text="$12,840"
+                    tools:text="$12,840"
                     android:textColor="@color/white"
                     android:textSize="28sp"
                     app:layout_constraintEnd_toStartOf="@id/progressRing"
@@ -126,7 +126,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:fontFamily="@font/inter_medium"
-                    android:text="of $24,000 target"
+                    tools:text="of $24,000 target"
                     android:textColor="#B3FFFFFF"
                     android:textSize="13sp"
                     app:layout_constraintEnd_toStartOf="@id/progressRing"
@@ -159,7 +159,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center"
                         android:fontFamily="@font/inter_extra_bold"
-                        android:text="53%"
+                        tools:text="53%"
                         android:textColor="@color/white"
                         android:textSize="15sp" />
 
@@ -396,7 +396,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/inter_medium"
-                    android:text="6 months"
+                    android:text="@string/goals_contrib_period"
                     android:textColor="@color/fin_blue"
                     android:textSize="13sp"
                     android:textStyle="bold"
@@ -453,7 +453,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
                                     android:fontFamily="@font/inter_medium"
-                                    android:text="Oct"
+                                    tools:text="Oct"
                                     android:textColor="@color/fin_text_secondary"
                                     android:textSize="11sp" />
 
@@ -478,7 +478,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
                                     android:fontFamily="@font/inter_medium"
-                                    android:text="Nov"
+                                    tools:text="Nov"
                                     android:textColor="@color/fin_text_secondary"
                                     android:textSize="11sp" />
 
@@ -503,7 +503,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
                                     android:fontFamily="@font/inter_medium"
-                                    android:text="Dec"
+                                    tools:text="Dec"
                                     android:textColor="@color/fin_text_secondary"
                                     android:textSize="11sp" />
 
@@ -528,7 +528,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
                                     android:fontFamily="@font/inter_medium"
-                                    android:text="Jan"
+                                    tools:text="Jan"
                                     android:textColor="@color/fin_text_secondary"
                                     android:textSize="11sp" />
 
@@ -553,7 +553,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
                                     android:fontFamily="@font/inter_extra_bold"
-                                    android:text="Feb"
+                                    tools:text="Feb"
                                     android:textColor="@color/fin_blue"
                                     android:textSize="11sp" />
 
@@ -578,7 +578,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="8dp"
                                     android:fontFamily="@font/inter_medium"
-                                    android:text="Mar"
+                                    tools:text="Mar"
                                     android:textColor="@color/fin_text_secondary"
                                     android:textSize="11sp" />
 

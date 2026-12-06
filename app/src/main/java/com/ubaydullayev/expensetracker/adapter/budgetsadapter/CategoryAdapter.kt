@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.adapter.budgetsadapter
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -24,7 +26,7 @@ class CategoryAdapter(private val items: List<BudgetCategory>) :
     override fun onBindViewHolder(holder: VH, position: Int) = with(holder.binding) {
         val item = items[position]
         val s = item.status
-        tvCategoryName.text = item.name
+        tvCategoryName.text = CategoryLabels.of(root.context, item.name)
         tvForecast.text = item.forecastText
         tvSpent.text = formatAmount(item.spent.toDouble())
         tvLimit.text = "/ ${formatAmount(item.limit.toDouble())}"

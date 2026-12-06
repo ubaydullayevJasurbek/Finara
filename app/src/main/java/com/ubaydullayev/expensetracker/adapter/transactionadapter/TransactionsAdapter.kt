@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.adapter.transactionadapter
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.annotation.SuppressLint
 import android.graphics.drawable.GradientDrawable
 import android.util.TypedValue
@@ -45,7 +47,7 @@ class TransactionsAdapter(
         b.icon.setImageResource(style.iconRes)
         b.iconBackground.setCardBackgroundColor(style.iconBgColor)
 
-        b.categoryBadge.text = item.category
+        b.categoryBadge.text = CategoryLabels.of(b.root.context, item.category)
         b.categoryBadge.setTextColor(style.textColor)
         val badgeBg = b.categoryBadge.background.mutate() as GradientDrawable
         badgeBg.setColor(style.iconBgColor)

@@ -37,6 +37,7 @@ import com.ubaydullayev.expensetracker.core.notify.FinaraNotifier
 import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
 import com.ubaydullayev.expensetracker.databinding.ActivityMainBinding
+import com.ubaydullayev.expensetracker.core.locale.AppText
 import com.ubaydullayev.expensetracker.presentation.common.FinaraBounce
 import com.ubaydullayev.expensetracker.presentation.common.MotionCoordinator
 import com.ubaydullayev.expensetracker.presentation.common.navigateToTab
@@ -86,6 +87,8 @@ class MainActivity : AppCompatActivity() {
         installSplashScreen()
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Til tanlangan/o'zgargan bo'lsa: ViewModel matnlari va sanalar ham shu tilda (AppText)
+        AppText.init(this)
 
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)

@@ -66,7 +66,7 @@ class ProfileViewModel(
      */
     private fun memberSince(): String? = session.currentUser?.metadata?.creationTimestamp
         ?.takeIf { it > 0 }
-        ?.let { SimpleDateFormat("MMM yyyy", Locale.US).format(Date(it)) }
+        ?.let { SimpleDateFormat("LLL yyyy", Locale.getDefault()).format(Date(it)) }
 
     private data class Settings(
         val profile: UserProfile,

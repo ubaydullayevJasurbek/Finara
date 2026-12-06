@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.analytics
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.content.res.ColorStateList
 import android.graphics.Outline
 import android.os.Bundle
@@ -223,7 +225,7 @@ class AnalyticsScreen :
         val style = CategoryStyleProvider.getStyle(c.category)
         row.ivCategoryIcon.setImageResource(style.iconRes)
         row.iconTile.backgroundTintList = ColorStateList.valueOf(style.iconBgColor)
-        row.tvCategoryName.text = c.category
+        row.tvCategoryName.text = CategoryLabels.of(requireContext(), c.category)
         row.tvCategoryAmount.text = formatAmount(c.amount)
         row.tvCategoryShare.text = getString(
             R.string.analytics_share,
@@ -262,7 +264,7 @@ class AnalyticsScreen :
             binding.tvCmpIncrease.text = getString(R.string.analytics_compare_none)
             binding.tvCmpIncreaseSub.isVisible = false
         } else {
-            binding.tvCmpIncrease.text = increase.category
+            binding.tvCmpIncrease.text = CategoryLabels.of(requireContext(), increase.category)
             binding.tvCmpIncreaseSub.isVisible = true
             binding.tvCmpIncreaseSub.text = getString(
                 R.string.analytics_compare_increase_value,
@@ -304,16 +306,17 @@ class AnalyticsScreen :
     }
 
     /** "November 2026" (Transactions ekrani bilan bir xil format) */
-    private fun monthLabel(year: Int, month: Int) = format("MMMM yyyy", year, month)
+    private fun monthLabel(year: Int, month: Int) = format("LLLL yyyy", year, month)
 
     /** "November" */
-    private fun monthName(year: Int, month: Int) = format("MMMM", year, month)
+    private fun monthName(year: Int, month: Int) = format("LLLL", year, month)
 
     /** "Nov" */
-    private fun shortMonth(year: Int, month: Int) = format("MMM", year, month)
+    private fun shortMonth(year: Int, month: Int) = format("LLL", year, month)
 
     private fun format(pattern: String, year: Int, month: Int): String {
         val cal = Calendar.getInstance().apply { clear(); set(year, month, 1) }
-        return SimpleDateFormat(pattern, Locale.ENGLISH).format(cal.time)
+        // "L" - mustaqil shakl: rus tilida "декабрь" ("декабря" emas). Til: AppText o'rnatgan
+        return SimpleDateFormat(pattern, Locale.getDefault()).format(cal.time)
     }
 }

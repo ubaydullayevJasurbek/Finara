@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.presentation.budget
 
+import com.ubaydullayev.expensetracker.core.locale.AppText
+
+import com.ubaydullayev.expensetracker.R
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ubaydullayev.expensetracker.domain.model.Budget
@@ -42,7 +46,7 @@ class BudgetsViewModel(
             budgets.count { it.limitAmount > 0 && it.spentAmount > it.limitAmount }
         val statusText = buildStatusText(spentPercent, overBudgetCount)
         val smartTip = buildSmartTip(budgets)
-        val monthLabel = SimpleDateFormat("MMMM yyyy", Locale.getDefault())
+        val monthLabel = SimpleDateFormat("LLLL yyyy", Locale.getDefault())
             .format(System.currentTimeMillis())
 
         return BudgetUiState(
@@ -81,13 +85,14 @@ class BudgetsViewModel(
     private fun buildStatusText(percent: Int, overBudgetCount: Int): String {
         // Biror kategoriya limitdan oshgan bo'lsa, umumiy foiz past bo'lsa ham ogohlantiramiz
         if (overBudgetCount > 0) {
-            val noun = if (overBudgetCount == 1) "category" else "categories"
-            return "$overBudgetCount $noun over budget · $percent% used"
+            return AppText.plural(
+                R.plurals.budget_header_categories_over, overBudgetCount, overBudgetCount, percent
+            )
         }
         return when {
-            percent < 80 -> "On track · $percent% used"
-            percent < 100 -> "Near limit · $percent% used"
-            else -> "Over budget · $percent% used"
+            percent < 80 -> AppText.get(R.string.budget_header_on_track, percent)
+            percent < 100 -> AppText.get(R.string.budget_header_near, percent)
+            else -> AppText.get(R.string.budget_header_over, percent)
         }
     }
 

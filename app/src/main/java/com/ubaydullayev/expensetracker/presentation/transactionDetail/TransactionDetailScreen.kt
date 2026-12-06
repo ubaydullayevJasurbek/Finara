@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.presentation.transactionDetail
 
+import com.ubaydullayev.expensetracker.utils.DateFormatter
+
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import androidx.core.os.bundleOf
 import java.util.concurrent.TimeUnit
 import com.ubaydullayev.expensetracker.presentation.common.FinaraMotion
@@ -99,7 +103,7 @@ class TransactionDetailScreen : BaseFragment<ScreenTransactionDetailBinding>() {
             setColor(style.iconBgColor)
         }
         binding.tvHeroMerchant.text = transaction.title
-        binding.tvHeroCategory.text = transaction.category
+        binding.tvHeroCategory.text = CategoryLabels.of(requireContext(), transaction.category)
 
         val sign = if (transaction.isIncome) "+" else "−"
         binding.tvHeroAmount.text = "$sign${formatAmount(transaction.amount)}"
@@ -111,8 +115,8 @@ class TransactionDetailScreen : BaseFragment<ScreenTransactionDetailBinding>() {
         )
 
         // Details
-        val dateFormat = SimpleDateFormat("MMM d, yyyy", Locale.getDefault())
-        val timeFormat = SimpleDateFormat("h:mm a", Locale.getDefault())
+        val dateFormat = DateFormatter.localized("MMMdyyyy")
+        val timeFormat = DateFormatter.localized("jm")
         binding.tvDetailDate.text = dateFormat.format(transaction.timestamp)
         binding.tvDetailTime.text = timeFormat.format(transaction.timestamp)
 
@@ -182,7 +186,7 @@ class TransactionDetailScreen : BaseFragment<ScreenTransactionDetailBinding>() {
     private fun shareTransaction() {
         val t = currentTransaction ?: return
         val sign = if (t.isIncome) "+" else "−"
-        val date = SimpleDateFormat("MMM d, yyyy · h:mm a", Locale.getDefault()).format(t.timestamp)
+        val date = DateFormatter.localized("MMMdyyyyjm").format(t.timestamp)
         val text = buildString {
             appendLine(t.title)
             appendLine("$sign${formatAmount(t.amount)} · ${t.category}")

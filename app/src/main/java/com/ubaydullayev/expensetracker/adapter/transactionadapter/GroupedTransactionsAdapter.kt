@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.adapter.transactionadapter
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.annotation.SuppressLint
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
@@ -92,7 +94,7 @@ class GroupedTransactionsAdapter(
         b.icon.setImageResource(style.iconRes)
         b.iconBackground.setCardBackgroundColor(style.iconBgColor)
 
-        b.categoryBadge.text = transaction.category
+        b.categoryBadge.text = CategoryLabels.of(b.root.context, transaction.category)
         b.categoryBadge.setTextColor(style.textColor)
         val badgeBg = b.categoryBadge.background.mutate() as GradientDrawable
         badgeBg.setColor(style.iconBgColor)

@@ -1,5 +1,11 @@
 package com.ubaydullayev.expensetracker.adapter.savinggoaladapter
 
+import com.ubaydullayev.expensetracker.R
+
+import com.ubaydullayev.expensetracker.domain.model.GoalPlan
+
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import com.ubaydullayev.expensetracker.presentation.savinggoals.goalPlanText
 import android.annotation.SuppressLint
 import android.view.LayoutInflater
@@ -33,10 +39,10 @@ class SavingGoalDataAdapter(private var items: List<SavingGoal>) :
         val b = holder.binding
 
         b.tvGoalName.text = item.title
-        b.tvCategoryTag.text = item.category
+        b.tvCategoryTag.text = CategoryLabels.of(b.root.context, item.category)
         b.tvEstDate.text = b.root.context.goalPlanText(item).first
         b.tvPriority.text = item.priority
-        b.tvTargetDate.text = item.targetDate
+        b.tvTargetDate.text = GoalPlan.displayMonth(item.targetDate)
 
         val style = CategoryStyleProvider.getStyle(item.category)
         b.ivGoalIcon.setImageResource(style.iconRes)
@@ -49,7 +55,7 @@ class SavingGoalDataAdapter(private var items: List<SavingGoal>) :
         b.goalProgressRing.setProgressCompat(percent, true)
 
         val remaining = item.targetAmount - item.currentAmount
-        b.tvToGo.text = "${formatAmount(remaining)} to go"
+        b.tvToGo.text = b.root.context.getString(R.string.goal_to_go, formatAmount(remaining))
 
         val fillParams = b.goalProgressFill.layoutParams as ConstraintLayout.LayoutParams
         fillParams.matchConstraintPercentWidth = percent / 100f

@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.savinggoals
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.app.DatePickerDialog
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -110,7 +112,7 @@ class CreateGoalSheet : BottomSheetDialogFragment() {
 
     private fun setupCategoryChips() {
         CATEGORIES.forEachIndexed { index, name ->
-            val chip = requireContext().finaraChoiceChip(name)
+            val chip = requireContext().finaraChoiceChip(CategoryLabels.of(requireContext(), name))
             chip.setOnCheckedChangeListener { _, checked -> if (checked) category = name }
             binding.chipGroupCategory.addView(chip)
             if (index == 0) chip.isChecked = true
@@ -149,9 +151,10 @@ class CreateGoalSheet : BottomSheetDialogFragment() {
     }
 
     private fun renderTargetDate() {
-        binding.tvTargetDate.text = monthYear()
+        binding.tvTargetDate.text = GoalPlan.displayMonth(monthYear())
     }
 
+    /** Bazada saqlanadigan ko'rinish (doim inglizcha, GoalPlan.parseMonth o'qiydi). */
     private fun monthYear(): String = SimpleDateFormat("MMM yyyy", Locale.US).format(targetDate.time)
 
     private fun saveGoal() {

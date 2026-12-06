@@ -38,7 +38,7 @@ class TransactionViewModel(private val transactionRepository: TransactionReposit
     /** "November 2026" */
     val monthLabel: StateFlow<String> = _monthOffset
         .map { offset ->
-            SimpleDateFormat("MMMM yyyy", Locale.ENGLISH).format(monthStart(offset).time)
+            SimpleDateFormat("LLLL yyyy", Locale.getDefault()).format(monthStart(offset).time)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), "")
 

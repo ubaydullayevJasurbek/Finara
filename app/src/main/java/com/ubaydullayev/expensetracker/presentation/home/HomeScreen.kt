@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.presentation.home
 
+import com.ubaydullayev.expensetracker.domain.model.GoalPlan
+
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import com.ubaydullayev.expensetracker.presentation.savinggoals.goalPlanText
 import com.ubaydullayev.expensetracker.presentation.common.MotionMemory
 import com.ubaydullayev.expensetracker.presentation.common.navigateToTab
@@ -50,6 +54,7 @@ import com.ubaydullayev.expensetracker.data.repository.TransactionRepositoryImpl
 import com.ubaydullayev.expensetracker.databinding.ItemGettingStartedStepBinding
 import com.ubaydullayev.expensetracker.databinding.ScreenHomeBinding
 import com.ubaydullayev.expensetracker.presentation.main.MainActivity
+import com.ubaydullayev.expensetracker.presentation.setup.SetupSheet
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import kotlinx.coroutines.flow.combine
@@ -409,10 +414,10 @@ class HomeScreen :
     private fun bindGoalCard(goal: SavingGoal) {
         val cardBinding = binding.includeGoalCard
         cardBinding.tvGoalName.text = goal.title
-        cardBinding.tvCategoryTag.text = goal.category
+        cardBinding.tvCategoryTag.text = CategoryLabels.of(requireContext(), goal.category)
         cardBinding.tvEstDate.text = cardBinding.root.context.goalPlanText(goal).first
         cardBinding.tvPriority.text = goal.priority
-        cardBinding.tvTargetDate.text = goal.targetDate
+        cardBinding.tvTargetDate.text = GoalPlan.displayMonth(goal.targetDate)
 
         val percent = ((goal.currentAmount / goal.targetAmount) * 100).toInt()
         cardBinding.tvPercent.text = "$percent%"
@@ -611,7 +616,11 @@ class HomeScreen :
     private fun bindGettingStarted(state: GettingStarted?, hidden: Boolean) {
         // Biror narsa qo'shilgandan keyingina bildirishnoma ruxsati so'raladi: shunda
         // foydalanuvchi nima uchun kerakligini tushunadi (birinchi kirishdayoq emas).
-        if (state?.hasStarted == true) (activity as? MainActivity)?.maybeAskNotificationPermission()
+        // Birinchi kirish: til va valyuta (bir marta). Ruxsat so'rovi sozlashdan keyin.
+        if (state != null) SetupSheet.showIfNeeded(this, hasData = state.hasStarted)
+        if (state?.hasStarted == true && UserPreferences.getInstance(requireContext()).setupDone) {
+            (activity as? MainActivity)?.maybeAskNotificationPermission()
+        }
 
         gettingStartedVisible = state != null && !hidden && !state.isComplete
         binding.cardGettingStarted.isVisible = gettingStartedVisible

@@ -333,7 +333,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:fontFamily="@font/inter_medium"
-                            android:text="Duplicate"
+                            android:text="@string/detail_duplicate"
                             android:textColor="@color/fin_navy"
                             android:textSize="12sp" />
 
@@ -385,7 +385,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:fontFamily="@font/inter_medium"
-                            android:text="Share"
+                            android:text="@string/detail_share"
                             android:textColor="@color/fin_navy"
                             android:textSize="12sp" />
 
@@ -437,7 +437,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:fontFamily="@font/inter_medium"
-                            android:text="Delete"
+                            android:text="@string/common_delete"
                             android:textColor="@color/fin_navy"
                             android:textSize="12sp" />
 
@@ -493,7 +493,7 @@
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
                             android:fontFamily="@font/inter_medium"
-                            android:text="Date"
+                            android:text="@string/label_date"
                             android:textColor="@color/fin_text_secondary"
                             android:textSize="14sp" />
 
@@ -502,7 +502,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
-                            android:text="Mar 18, 2026"
+                            tools:text="Mar 18, 2026"
                             android:textColor="@color/fin_navy"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -544,7 +544,7 @@
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
                             android:fontFamily="@font/inter_medium"
-                            android:text="Time"
+                            android:text="@string/label_time"
                             android:textColor="@color/fin_text_secondary"
                             android:textSize="14sp" />
 
@@ -553,7 +553,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_medium"
-                            android:text="8:24 AM"
+                            tools:text="8:24 AM"
                             android:textColor="@color/fin_navy"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -611,7 +611,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
                             android:fontFamily="@font/inter_extra_bold"
-                            android:text="Notes"
+                            android:text="@string/label_notes"
                             android:textColor="@color/fin_navy"
                             android:textSize="14sp" />
 
@@ -624,7 +624,7 @@
                         android:layout_marginTop="14dp"
                         android:fontFamily="@font/inter_medium"
                         android:lineSpacingMultiplier="1.35"
-                        android:text="Weekly grocery run — stocked up on organic produce and pantry staples for the month."
+                        tools:text="Weekly grocery run — stocked up on organic produce and pantry staples for the month."
                         android:textColor="@color/fin_text_secondary"
                         android:textSize="13.5sp" />
 
@@ -678,7 +678,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/inter_extra_bold"
-                            android:text="Recurring Transaction"
+                            android:text="@string/detail_recurring_title"
                             android:textColor="@color/fin_navy"
                             android:textSize="14sp" />
 
@@ -687,7 +687,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
                             android:fontFamily="@font/inter_medium"
-                            android:text="This transaction repeats automatically"
+                            android:text="@string/detail_recurring_sub"
                             android:textColor="@color/fin_text_secondary"
                             android:textSize="12sp" />
 

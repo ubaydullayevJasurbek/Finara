@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.budget
 
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import com.ubaydullayev.expensetracker.presentation.common.showFinara
 import com.ubaydullayev.expensetracker.presentation.common.stretchButtons
 import com.ubaydullayev.expensetracker.presentation.common.tintPositiveDanger
@@ -69,8 +71,8 @@ class BudgetScreen :
 
         val dialog = MaterialAlertDialogBuilder(requireContext(), R.style.RoundedMaterialDialog)
             .setView(dialogBinding.root)
-            .setPositiveButton("Add", null)
-            .setNegativeButton("Cancel", null)
+            .setPositiveButton(R.string.common_add, null)
+            .setNegativeButton(R.string.common_cancel, null)
             .create()
 
         dialogBinding.rowSelectBudgetCategory.setOnClickListener {
@@ -84,7 +86,7 @@ class BudgetScreen :
             val category = bundle.getString(CategoryPickerSheet.RESULT_CATEGORY)
                 ?: return@setFragmentResultListener
             selectedCategory = category
-            dialogBinding.tvSelectedBudgetCategory.text = category
+            dialogBinding.tvSelectedBudgetCategory.text = CategoryLabels.of(requireContext(), category)
             dialogBinding.tvSelectedBudgetCategory.setTextColor(color(R.color.fin_navy))
         }
 
@@ -113,7 +115,7 @@ class BudgetScreen :
                     }
 
                     limit == null || limit <= 0.0 -> {
-                        dialogBinding.tilBudgetLimit.error = "Enter a valid amount"
+                        dialogBinding.tilBudgetLimit.error = getString(R.string.error_budget_amount)
                         shakeView(dialogBinding.tilBudgetLimit)
                     }
 
@@ -164,12 +166,12 @@ class BudgetScreen :
 
     private fun showDeleteConfirmation(budget: Budget) {
         MaterialAlertDialogBuilder(requireContext(), R.style.RoundedMaterialDialog)
-            .setFinaraTitle("Delete budget?", R.drawable.ic_delete, DialogTone.DANGER)
-            .setMessage("\"${budget.title}\" will be removed. Your transactions stay. This can't be undone.")
-            .setPositiveButton("Delete") { _, _ ->
+            .setFinaraTitle(R.string.budget_delete_title, R.drawable.ic_delete, DialogTone.DANGER)
+            .setMessage(getString(R.string.budget_delete_message, CategoryLabels.of(requireContext(), budget.title)))
+            .setPositiveButton(R.string.common_delete) { _, _ ->
                 viewModel.deleteBudget(budget)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.common_cancel, null)
             .showFinara()
             .tintPositiveDanger()
     }
@@ -180,7 +182,7 @@ class BudgetScreen :
         binding.btnEditCategories.setOnClickListener {
             isEditMode = !isEditMode
             categoryAdapter.setEditMode(isEditMode)
-            binding.btnEditCategories.text = if (isEditMode) "Done" else "Edit"
+            binding.btnEditCategories.setText(if (isEditMode) R.string.common_done else R.string.common_edit)
         }
     }
 
@@ -243,10 +245,10 @@ class BudgetScreen :
             SmartTip.NoBudgets -> getString(R.string.budget_tip_no_budgets)
             SmartTip.AllGood -> getString(R.string.budget_tip_all_good)
             is SmartTip.OverBudget ->
-                getString(R.string.budget_tip_over, t.category, formatAmount(t.overAmount))
+                getString(R.string.budget_tip_over, CategoryLabels.of(requireContext(), t.category), formatAmount(t.overAmount))
             is SmartTip.NearLimit -> getString(
                 R.string.budget_tip_near_limit,
-                formatAmount(t.left), t.category, formatAmount(t.perDay)
+                formatAmount(t.left), CategoryLabels.of(requireContext(), t.category), formatAmount(t.perDay)
             )
         }
 
@@ -271,7 +273,7 @@ class BudgetScreen :
         state.categories.filter { it.spentAmount > 0 }.forEachIndexed { index, budget ->
             val colorRes = palette[index % palette.size]
             addSegment(budget.spentAmount / total, color(colorRes), gap)
-            addLegend("${budget.title} ${formatAmount(budget.spentAmount)}", color(colorRes))
+            addLegend("${CategoryLabels.of(requireContext(), budget.title)} ${formatAmount(budget.spentAmount)}", color(colorRes))
         }
         if (state.remaining > 0) {
             addSegment(state.remaining / total, color(R.color.fin_blue_tint), gap)

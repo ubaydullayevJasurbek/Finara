@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.adapter.budgetsadapter
 
+import com.ubaydullayev.expensetracker.R
+
+import com.ubaydullayev.expensetracker.utils.CategoryLabels
+
 import android.annotation.SuppressLint
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
@@ -33,7 +37,7 @@ class BudgetsAdapter(private var items: List<Budget>) :
         val item = items[position]
         val b = holder.binding
 
-        b.tvCategoryName.text = item.title
+        b.tvCategoryName.text = CategoryLabels.of(b.root.context, item.title)
         b.tvSpent.text = formatAmount(item.spentAmount)
         b.tvLimit.text = "/ ${formatAmount(item.limitAmount)}"
 
@@ -60,12 +64,12 @@ class BudgetsAdapter(private var items: List<Budget>) :
 
 
         if (percent >= 90) {
-            b.tvCaption.text = "$percent% · Near limit"
+            b.tvCaption.text = b.root.context.getString(R.string.budget_caption_near, percent)
             b.tvCaption.setTextColor("#E53935".toColorInt())
             val fillBg = b.progressFill.background.mutate() as GradientDrawable
             fillBg.setColor("#E53935".toColorInt())
         } else {
-            b.tvCaption.text = "$percent% used"
+            b.tvCaption.text = b.root.context.getString(R.string.budget_caption_used, percent)
             b.tvCaption.setTextColor("#6B7280".toColorInt())
             val fillBg = b.progressFill.background.mutate() as GradientDrawable
             fillBg.setColor("#0B7E57".toColorInt())
