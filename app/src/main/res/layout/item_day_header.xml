@@ -1,33 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Kun sarlavhasi: karta tashqarisida, sahifa fonida ("Bugun ........ +4 791 553 soʻm") -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:background="#F5F5F5"
-    android:paddingStart="16dp"
-    android:paddingEnd="16dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="8dp"
-    android:gravity="center_vertical">
+    android:paddingStart="22dp"
+    android:paddingTop="20dp"
+    android:paddingEnd="22dp"
+    android:paddingBottom="8dp">
 
     <TextView
         android:id="@+id/dayLabel"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
-        tools:text="Today"
-        android:textColor="#1A1A1A"
+        android:ellipsize="end"
+        android:fontFamily="@font/inter_medium"
+        android:maxLines="1"
+        android:textColor="@color/fin_navy"
         android:textSize="14sp"
-        android:textStyle="bold" />
+        android:textStyle="bold"
+        tools:text="Today" />
 
-    <TextView
+    <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
         android:id="@+id/dayTotal"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        tools:text="-$252.69"
-        android:textColor="#6B7280"
+        android:layout_marginStart="12dp"
+        android:fontFamily="@font/inter_medium"
+        android:textColor="@color/fin_text_secondary"
         android:textSize="13sp"
-        android:textStyle="bold" />
-
+        android:textStyle="bold"
+        tools:text="+4 791 553 so'm" />
 </LinearLayout>

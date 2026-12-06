@@ -8,6 +8,13 @@
     <!-- Telefon qayta yonganda kechki signalni qayta o'rnatish uchun -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
+    <!-- Android 11+: ovozli qidiruv xizmati bor-yo'qligini bilish uchun (Search ekranidagi mikrofon) -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
     <application
         android:name=".app.App"
         android:allowBackup="true"

@@ -7,7 +7,7 @@ import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.core.graphics.toColorInt
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.recyclerview.widget.RecyclerView
 import com.ubaydullayev.expensetracker.R
@@ -88,7 +88,8 @@ class GroupedTransactionsAdapter(
         val b = holder.binding
 
         b.title.text = transaction.title
-        b.dateTime.text = DateFormatter.formatTransactionDate(transaction.timestamp)
+        // Kun sarlavhasi bor: qatorda faqat vaqt ("Bugun, 23:15" emas)
+        b.dateTime.text = DateFormatter.localized("jm").format(transaction.timestamp)
 
         val style = CategoryStyleProvider.getStyle(transaction.category)
         b.icon.setImageResource(style.iconRes)
@@ -102,7 +103,7 @@ class GroupedTransactionsAdapter(
         val sign = if (transaction.isIncome) "+" else "−"
         b.amount.text = "$sign${formatAmount(transaction.amount)}"
         b.amount.setTextColor(
-            if (transaction.isIncome) "#2E7D32".toColorInt() else "#1A1A1A".toColorInt()
+            ContextCompat.getColor(b.root.context, if (transaction.isIncome) R.color.fin_success else R.color.fin_navy)
         )
 
         when {
@@ -126,10 +127,19 @@ class GroupedTransactionsAdapter(
         b.root.setOnClickListener { view ->
             onTransactionClick(transaction.id, view)
         }
-        // Divider: keyingi element ham TransactionRow bo'lsagina ko'rsatamiz
-        // (agar keyingisi DateHeader yoki oxiri bo'lsa, divider yashiriladi)
+        // Bir kunning qatorlari bitta yumaloq karta: birinchisi tepasi, oxirgisi pasti yumaloq.
+        // Chiziq faqat karta ichida, oxirgi qatordan keyin yo'q.
+        val isFirstInGroup = position == 0 || items[position - 1] is TransactionListItem.DateHeader
         val isLastInGroup =
             position == items.size - 1 || items[position + 1] is TransactionListItem.DateHeader
+        b.root.setBackgroundResource(
+            when {
+                isFirstInGroup && isLastInGroup -> R.drawable.bg_list_group_single
+                isFirstInGroup -> R.drawable.bg_list_group_top
+                isLastInGroup -> R.drawable.bg_list_group_bottom
+                else -> R.drawable.bg_list_group_middle
+            }
+        )
         b.divider.visibility = if (isLastInGroup) View.GONE else View.VISIBLE
     }
 

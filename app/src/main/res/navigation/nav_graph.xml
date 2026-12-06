@@ -175,6 +175,9 @@
             <action
                 android:id="@+id/action_transactionScreen_to_addTransactionScreen"
                 app:destination="@id/addTransactionScreen" />
+            <action
+                android:id="@+id/action_transactionScreen_to_searchScreen"
+                app:destination="@id/searchScreen" />
         </fragment>
         <fragment
             android:id="@+id/budgetScreen"
@@ -318,6 +321,17 @@
                 app:popUpTo="@id/addMoneyToGoalScreen"
                 app:popUpToInclusive="true" />
         </dialog>
+        <!-- Qidiruv: Transactions'dagi qidiruv maydonidan -->
+        <fragment
+            android:id="@+id/searchScreen"
+            android:name="com.ubaydullayev.expensetracker.presentation.search.SearchScreen"
+            android:label="screen_search"
+            tools:layout="@layout/screen_search">
+            <action
+                android:id="@+id/action_searchScreen_to_transactionDetailScreen"
+                app:destination="@id/transactionDetailScreen" />
+        </fragment>
+
         <!-- Analytics: Home va Transactions'dan; tanlangan oy bilan ochiladi -->
         <fragment
             android:id="@+id/analyticsScreen"

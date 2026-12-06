@@ -14,7 +14,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.ubaydullayev.expensetracker.domain.model.Transaction
 import com.ubaydullayev.expensetracker.databinding.ItemTransactionBinding
 import com.ubaydullayev.expensetracker.utils.CategoryStyleProvider
-import androidx.core.graphics.toColorInt
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.utils.DateFormatter
 import com.ubaydullayev.expensetracker.utils.formatAmount
@@ -32,6 +31,15 @@ class TransactionsAdapter(
         val binding = ItemTransactionBinding.inflate(
             LayoutInflater.from(parent.context), parent, false
         )
+        // Bu ro'yxat allaqachon kartaning ichida (Home, Analytics): qatorning o'z kartasi va
+        // chetdagi bo'shlig'i kerak emas, faqat bosilganda to'lqin effekti
+        (binding.root.layoutParams as? ViewGroup.MarginLayoutParams)?.apply {
+            marginStart = 0
+            marginEnd = 0
+        }
+        val ripple = android.util.TypedValue()
+        parent.context.theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)
+        binding.root.setBackgroundResource(ripple.resourceId)
         return ViewHolder(binding)
     }
 
@@ -55,7 +63,9 @@ class TransactionsAdapter(
         val sign = if (item.isIncome) "+" else "−"
         b.amount.text = "$sign${formatAmount(item.amount)}"
         b.amount.setTextColor(
-            if (item.isIncome) "#2E7D32".toColorInt() else "#1A1A1A".toColorInt()
+            androidx.core.content.ContextCompat.getColor(
+                b.root.context, if (item.isIncome) R.color.fin_success else R.color.fin_navy
+            )
         )
 
         // YANGI — status icon (recurring yoki attachment, ikkalasi bir vaqtda bo'lmaydi)

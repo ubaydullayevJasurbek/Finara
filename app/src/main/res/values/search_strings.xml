@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Search ekrani -->
+<resources>
+    <string name="search_title">Search</string>
+    <string name="search_hint">Search transactions, merchants…</string>
+    <string name="search_cd_voice">Search by voice</string>
+    <string name="search_cd_clear">Clear search</string>
+    <string name="search_cd_remove_recent">Remove from recent searches</string>
+    <string name="search_voice_prompt">Say what to find</string>
+
+    <string name="search_filters">Filters</string>
+    <string name="search_date">Date</string>
+    <string name="search_amount">Amount</string>
+    <string name="search_category">Category</string>
+
+    <string name="search_type_title">Show</string>
+    <string name="search_type_all">All transactions</string>
+    <string name="search_type_income">Income only</string>
+    <string name="search_type_expense">Expenses only</string>
+    <string name="search_chip_income">Income</string>
+    <string name="search_chip_expense">Expenses</string>
+
+    <string name="search_period_all">All time</string>
+    <string name="search_period_this_month">This month</string>
+    <string name="search_period_last_month">Last month</string>
+    <string name="search_period_3_months">Last 3 months</string>
+    <string name="search_period_this_year">This year</string>
+
+    <string name="search_amount_title">Amount</string>
+    <string name="search_amount_min">From (%1$s)</string>
+    <string name="search_amount_max">To (%1$s)</string>
+    <string name="search_amount_from">from %1$s</string>
+    <string name="search_amount_to">up to %1$s</string>
+    <string name="search_amount_range">%1$s–%2$s</string>
+    <string name="search_amount_clear">Any amount</string>
+    <string name="search_apply">Apply</string>
+
+    <string name="search_category_all">All categories</string>
+
+    <string name="search_recent">Recent searches</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_popular">Popular categories</string>
+    <string name="search_top_merchants">Top merchants</string>
+    <plurals name="search_results">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <plurals name="search_merchant_meta">
+        <item quantity="one">%1$d transaction · %2$s</item>
+        <item quantity="other">%1$d transactions · %2$s</item>
+    </plurals>
+
+    <string name="search_no_results_title">Nothing found</string>
+    <string name="search_no_results_text">Try another word or remove some filters.</string>
+    <string name="search_reset_filters">Reset filters</string>
+    <string name="search_empty_title">Nothing to search yet</string>
+    <string name="search_empty_text">Add a few transactions, then find any of them here.</string>
+</resources>

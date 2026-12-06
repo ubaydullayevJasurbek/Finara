@@ -122,6 +122,19 @@ class UserPreferences(context: Context) {
     fun setRememberSession(remember: Boolean) = prefs.edit { putBoolean(KEY_REMEMBER, remember) }
 
     /** Akkaunt o'zgarganda yoki o'chirilganda: barcha sozlamalar standart holatga qaytadi. */
+    /**
+     * "Ma'lumotlarni tozalash"dan keyin: ilova yangi foydalanuvchidek boshlanadi - til va
+     * valyuta qayta so'raladi (summalar yana tanlangan valyutada saqlanadi), "Boshlash"
+     * kartasi qaytadi. Akkaunt, til va boshqa sozlamalar qoladi.
+     */
+    fun resetForFreshStart() {
+        prefs.edit {
+            remove(KEY_SETUP_DONE)
+            remove(KEY_GETTING_STARTED_HIDDEN)
+        }
+        _gettingStartedHidden.value = false
+    }
+
     fun clearAll() {
         prefs.edit(commit = true) { clear() }
         _profile.value = readProfile()

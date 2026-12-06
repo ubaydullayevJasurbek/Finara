@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.core.auth
 
+import com.ubaydullayev.expensetracker.data.local.prefs.RecentSearches
+
 import android.content.Context
 import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
@@ -62,6 +64,8 @@ class SessionManager private constructor(context: Context) {
     /** Akkaunt saqlanadi, tranzaksiya, budjet, maqsad va to'lovlar o'chiriladi. */
     suspend fun resetAppData() = withContext(Dispatchers.IO) {
         AppDatabase.getInstance(appContext).clearAllTables()
+        prefs.resetForFreshStart()
+        RecentSearches.getInstance(appContext).clear()
     }
 
     /**
@@ -88,6 +92,7 @@ class SessionManager private constructor(context: Context) {
             AppDatabase.getInstance(appContext).clearAllTables()
         }
         prefs.clearAll()
+        RecentSearches.getInstance(appContext).clear()
     }
 
     /** Google akkaunt tanlash oynasi keyingi safar yana chiqishi uchun. */

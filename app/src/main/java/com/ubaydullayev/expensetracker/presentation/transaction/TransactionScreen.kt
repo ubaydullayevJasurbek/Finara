@@ -12,10 +12,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
-import android.view.inputmethod.EditorInfo
-import android.view.inputmethod.InputMethodManager
 import androidx.core.content.ContextCompat
-import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -114,20 +111,10 @@ class TransactionScreen :
         }
     }
 
+    /** Qidiruv maydoni alohida Search ekranini ochadi (barcha vaqt, filtrlar, tavsiyalar bilan). */
     private fun setupSearch() {
-        binding.etSearchTransactions.doAfterTextChanged { text ->
-            viewModel.setQuery(text?.toString().orEmpty())
-        }
-        // Klaviaturadagi "Search" tugmasi: klaviaturani yopadi (natija allaqachon filtrlangan)
-        binding.etSearchTransactions.setOnEditorActionListener { v, actionId, _ ->
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                val imm = requireContext().getSystemService(InputMethodManager::class.java)
-                imm?.hideSoftInputFromWindow(v.windowToken, 0)
-                v.clearFocus()
-                true
-            } else {
-                false
-            }
+        binding.searchBar.setOnClickListener {
+            findNavController().navigate(R.id.action_transactionScreen_to_searchScreen)
         }
     }
 
@@ -151,8 +138,8 @@ class TransactionScreen :
 
     /** Qidiruv/filtr natija bermadimi yoki oy umuman bo'shmi - matn va tugma shunga qarab. */
     private fun renderEmptyState() {
-        val searching = binding.etSearchTransactions.text?.isNotBlank() == true ||
-            viewModel.selectedFilter.value != TransactionFilter.ALL
+        // Matnli qidiruv endi alohida ekranda; bu yerda faqat tur filtri
+        val searching = viewModel.selectedFilter.value != TransactionFilter.ALL
         if (searching) {
             binding.tvEmptyTitle.setText(R.string.tx_empty_search_title)
             binding.tvEmptyText.setText(R.string.tx_empty_search_text)

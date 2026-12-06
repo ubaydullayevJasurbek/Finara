@@ -254,7 +254,12 @@
                 android:layout_height="48dp"
                 android:layout_marginHorizontal="14dp"
                 android:layout_marginTop="14dp"
+                android:id="@+id/searchBar"
                 android:background="@drawable/bg_fin_search"
+                android:clickable="true"
+                android:contentDescription="@string/search_transactions"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingHorizontal="14dp">
@@ -266,20 +271,17 @@
                     android:src="@drawable/ic_search"
                     app:tint="@color/fin_text_secondary" />
 
-                <EditText
+                <!-- Bosilganda alohida Search ekrani ochiladi (bu yerda yozilmaydi) -->
+                <TextView
                     android:id="@+id/etSearchTransactions"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:autofillHints=""
-                    android:background="@null"
-                    android:hint="@string/search_transactions"
-                    android:imeOptions="actionSearch"
-                    android:inputType="text"
+                    android:gravity="center_vertical"
                     android:maxLines="1"
-                    android:textColor="@color/fin_navy"
-                    android:textColorHint="@color/fin_text_secondary"
+                    android:text="@string/search_transactions"
+                    android:textColor="@color/fin_text_secondary"
                     android:textSize="14sp" />
             </LinearLayout>
 
