@@ -704,19 +704,26 @@
                         app:singleLine="true"
                         app:singleSelection="true" />
 
-                    <!-- Divider -->
+                    <!-- Divider (Attach receipt bilan birga yashirin) -->
                     <View
+                        android:id="@+id/dividerReceipt"
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginStart="14dp"
                         android:layout_marginEnd="14dp"
-                        android:background="@color/fin_border" />
+                        android:background="@color/fin_border"
+                        android:visibility="gone" />
 
-                    <!-- Attach receipt qatori -->
+                    <!-- Attach receipt qatori. Hozircha yashirin: switch faqat "bor/yo'q" belgisini
+                         saqlaydi, rasm biriktirilmaydi - foydalanuvchini aldamaslik uchun. Chek rasmini
+                         haqiqatan saqlash qo'shilganda qayta ko'rsatiladi. Skanerlangan chekdan kelganda
+                         hasAttachment baribir belgilanadi (applyReceipt). -->
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/rowReceipt"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:padding="14dp">
+                        android:padding="14dp"
+                        android:visibility="gone">
 
                         <FrameLayout
                             android:id="@+id/receiptIconBg"

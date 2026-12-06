@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Boshlash" kartasidagi qadam ikonkasi foni. Rangi kodda backgroundTint bilan beriladi
+     (bajarilmagan: fin_blue_tint, bajarilgan: fin_success_tint). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/white" />
+</shape>

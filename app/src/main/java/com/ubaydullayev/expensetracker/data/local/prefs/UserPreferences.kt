@@ -31,6 +31,10 @@ class UserPreferences(context: Context) {
     private val _dailyReminder = MutableStateFlow(prefs.getBoolean(KEY_DAILY_REMINDER, true))
     val dailyReminder: StateFlow<Boolean> = _dailyReminder.asStateFlow()
 
+    /** Home'dagi "Boshlash" kartasi foydalanuvchi tomonidan yopilganmi. */
+    private val _gettingStartedHidden = MutableStateFlow(prefs.getBoolean(KEY_GETTING_STARTED_HIDDEN, false))
+    val gettingStartedHidden: StateFlow<Boolean> = _gettingStartedHidden.asStateFlow()
+
     /** Android 13+ bildirishnoma ruxsati bir marta avtomatik so'raladi. */
     val notificationPermissionAsked: Boolean
         get() = prefs.getBoolean(KEY_NOTIF_PERMISSION_ASKED, false)
@@ -73,6 +77,11 @@ class UserPreferences(context: Context) {
         _dailyReminder.value = enabled
     }
 
+    fun setGettingStartedHidden(hidden: Boolean) {
+        prefs.edit { putBoolean(KEY_GETTING_STARTED_HIDDEN, hidden) }
+        _gettingStartedHidden.value = hidden
+    }
+
     fun setNotificationPermissionAsked() = prefs.edit { putBoolean(KEY_NOTIF_PERMISSION_ASKED, true) }
 
     fun setOwnerUid(uid: String) = prefs.edit { putString(KEY_OWNER_UID, uid) }
@@ -86,6 +95,7 @@ class UserPreferences(context: Context) {
         _hideBalanceOnStart.value = false
         _spendingAlerts.value = true
         _dailyReminder.value = true
+        _gettingStartedHidden.value = false
         _currencyCode.value = DEFAULT_CURRENCY
         CurrencyFormatter.current = AppCurrency.fromCode(DEFAULT_CURRENCY)
     }
@@ -103,6 +113,7 @@ class UserPreferences(context: Context) {
         private const val KEY_SPENDING_ALERTS = "notif_spending_alerts"
         private const val KEY_DAILY_REMINDER = "notif_daily_reminder"
         private const val KEY_NOTIF_PERMISSION_ASKED = "notif_permission_asked"
+        private const val KEY_GETTING_STARTED_HIDDEN = "getting_started_hidden"
         private const val KEY_OWNER_UID = "owner_uid"
         private const val KEY_REMEMBER = "remember_session"
         private const val DEFAULT_CURRENCY = "USD"

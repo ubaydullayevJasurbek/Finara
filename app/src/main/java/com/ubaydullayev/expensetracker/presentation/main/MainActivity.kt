@@ -124,8 +124,12 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    /** Home birinchi marta ochilganda bir marta so'raladi (rad etilsa, Profile'dan yoqiladi). */
-    private fun maybeAskNotificationPermission() {
+    /**
+     * Bir marta so'raladi (rad etilsa, Profile'dan yoqiladi). Home chaqiradi - foydalanuvchi
+     * birinchi tranzaksiya, budjet yoki maqsadini qo'shgandan keyin, ya'ni ogohlantirishlar
+     * nima uchun kerakligi tushunarli bo'lganda. Birinchi kirishdayoq so'ralmaydi.
+     */
+    fun maybeAskNotificationPermission() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
         val prefs = UserPreferences.getInstance(this)
         if (prefs.notificationPermissionAsked || FinaraNotifier.hasPermission(this)) return
@@ -145,7 +149,6 @@ class MainActivity : AppCompatActivity() {
             val isTabScreen = tabs.any { it.destinationId == destination.id }
             binding.bottomBarContainer.isVisible = isTabScreen
             if (isTabScreen) selectTab(destination.id)
-            if (destination.id == R.id.homeScreen) maybeAskNotificationPermission()
         }
     }
 

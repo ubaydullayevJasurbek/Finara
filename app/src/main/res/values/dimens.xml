@@ -150,4 +150,6 @@
     <dimen name="login_social_height">47dp</dimen>     <!-- social button height -->
     <dimen name="login_social_corner">24dp</dimen>     <!-- social pill radius -->
     <dimen name="login_social_icon_gap">8dp</dimen>    <!-- icon -> label -->
+    <!-- Home: Safe to spend kartasi hero'ga chiqqanda tugmalar ostidagi qo'shimcha joy -->
+    <dimen name="home_safe_card_overlap_gap">8dp</dimen>
 </resources>

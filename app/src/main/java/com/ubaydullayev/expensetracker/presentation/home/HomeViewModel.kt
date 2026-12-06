@@ -68,6 +68,24 @@ class HomeViewModel(
                 initialValue = emptyList()
             )
 
+    /**
+     * "Boshlash" kartasi qadamlari. null = ma'lumot hali yuklanmagan (karta ko'rsatilmaydi,
+     * aks holda eski foydalanuvchida ham bir lahza "hammasi bajarilmagan" karta ko'rinardi).
+     * Repository oqimlaridan to'g'ridan-to'g'ri: stateIn'dagi bo'sh boshlang'ich ro'yxatlar emas.
+     */
+    val gettingStarted: StateFlow<GettingStarted?> =
+        combine(
+            transactionRepository.getRecentTransactions(1),
+            budgetRepository.getAllBudgets(),
+            savingGoalRepository.getAllGoals()
+        ) { transactions, budgetList, goals ->
+            GettingStarted(
+                hasTransaction = transactions.isNotEmpty(),
+                hasBudget = budgetList.isNotEmpty(),
+                hasGoal = goals.isNotEmpty()
+            )
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
+
     val balanceSummary: StateFlow<BalanceSummary> = run {
         val monthStart = DateFormatter.getCurrentMonthStart()
 

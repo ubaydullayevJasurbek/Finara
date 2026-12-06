@@ -44,7 +44,7 @@
                 android:orientation="vertical"
                 android:paddingHorizontal="16dp"
                 android:paddingTop="12dp"
-                android:paddingBottom="24dp">
+                android:paddingBottom="16dp">
 
                 <!-- Header: avatar | salomlashuv + ism | valyuta | bildirishnoma.
                      Tugmalar 48dp (touch target); inset'lar ko'rinadigan qismini
@@ -537,6 +537,101 @@
                         android:textColor="@color/fin_text_secondary"
                         android:textSize="12sp"
                         tools:text="$2,960 of $3,800 monthly budget · 10 days left" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ==================== 2b. BOSHLASH (yangi foydalanuvchi) ====================
+                 Birinchi tranzaksiya, budjet va maqsad qo'yilmaguncha ko'rinadi: foydalanuvchi
+                 bo'sh Home'da nima qilishni bilmay qolmasin. Uchala qadam bajarilsa yoki
+                 yopilsa (x) yo'qoladi. HomeViewModel.gettingStarted boshqaradi. -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardGettingStarted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/fin_border"
+                app:strokeWidth="1dp"
+                tools:visibility="visible">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingBottom="6dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="16dp"
+                        android:paddingTop="14dp"
+                        android:paddingEnd="4dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/inter_extra_bold"
+                                android:text="@string/start_title"
+                                android:textColor="@color/fin_navy"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:id="@+id/tvGettingStartedProgress"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textColor="@color/fin_text_secondary"
+                                android:textSize="12sp"
+                                tools:text="1 of 3 done" />
+                        </LinearLayout>
+
+                        <ImageButton
+                            android:id="@+id/btnCloseGettingStarted"
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/start_hide"
+                            android:src="@drawable/ic_closed"
+                            app:tint="@color/fin_text_secondary" />
+                    </LinearLayout>
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/progressGettingStarted"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginHorizontal="16dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="4dp"
+                        android:max="3"
+                        app:indicatorColor="@color/fin_blue"
+                        app:trackColor="@color/fin_blue_tint"
+                        app:trackCornerRadius="3dp"
+                        app:trackThickness="6dp"
+                        tools:progress="1" />
+
+                    <include
+                        android:id="@+id/stepTransaction"
+                        layout="@layout/item_getting_started_step" />
+
+                    <include
+                        android:id="@+id/stepBudget"
+                        layout="@layout/item_getting_started_step" />
+
+                    <include
+                        android:id="@+id/stepGoal"
+                        layout="@layout/item_getting_started_step" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

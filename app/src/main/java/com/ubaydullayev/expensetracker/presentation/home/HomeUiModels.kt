@@ -34,3 +34,21 @@ data class SpendingInsight(
     val text: String,
     val period: String
 )
+/**
+ * Yangi foydalanuvchi uchun "Boshlash" kartasi: uchta birinchi qadamning holati.
+ * Uchalasi bajarilganda karta o'zi yo'qoladi.
+ */
+data class GettingStarted(
+    val hasTransaction: Boolean,
+    val hasBudget: Boolean,
+    val hasGoal: Boolean,
+) {
+    val doneCount: Int get() = listOf(hasTransaction, hasBudget, hasGoal).count { it }
+    val isComplete: Boolean get() = doneCount == TOTAL_STEPS
+    /** Kamida bitta narsa qo'shilgan: ogohlantirishlar endi foydali, ruxsat so'rash mumkin. */
+    val hasStarted: Boolean get() = doneCount > 0
+
+    companion object {
+        const val TOTAL_STEPS = 3
+    }
+}

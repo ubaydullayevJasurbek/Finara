@@ -45,7 +45,12 @@ import com.ubaydullayev.expensetracker.data.repository.BudgetRepositoryImpl
 import com.ubaydullayev.expensetracker.data.repository.RecurringBillRepositoryImpl
 import com.ubaydullayev.expensetracker.data.repository.SavingGoalRepositoryImpl
 import com.ubaydullayev.expensetracker.data.repository.TransactionRepositoryImpl
+import com.ubaydullayev.expensetracker.databinding.ItemGettingStartedStepBinding
 import com.ubaydullayev.expensetracker.databinding.ScreenHomeBinding
+import com.ubaydullayev.expensetracker.presentation.main.MainActivity
+import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
+import kotlinx.coroutines.flow.combine
 import com.ubaydullayev.expensetracker.domain.model.SavingGoal
 import com.ubaydullayev.expensetracker.presentation.common.BaseViewModelFragment
 import com.ubaydullayev.expensetracker.presentation.common.applySystemBarInsetsAsPadding
@@ -122,6 +127,7 @@ class HomeScreen :
         setupRecyclerViews()
         observeData()
         setupClickListeners()
+        setupGettingStarted()
     }
 
     private fun setupRecyclerViews() {
@@ -169,6 +175,8 @@ class HomeScreen :
                         val payments = summary.upcoming
                         // Bo'lim doim ko'rinadi: bo'sh bo'lsa, qanday qo'shish haqida izoh
                         val isEmpty = payments.isEmpty()
+                        upcomingEmpty = isEmpty
+                        updateUpcomingVisibility()
                         binding.tvUpcomingEmpty.visibility = if (isEmpty) View.VISIBLE else View.GONE
                         binding.rvUpcomingBills.visibility = if (isEmpty) View.GONE else View.VISIBLE
                         recurringAdapter.updateData(payments.take(MAX_RECURRING_ON_HOME))
@@ -196,6 +204,13 @@ class HomeScreen :
                             if (budgets.isEmpty()) View.GONE else View.VISIBLE
                         budgetsAdapter.updateData(budgets)
                     }
+                }
+                launch {
+                    combine(
+                        viewModel.gettingStarted,
+                        UserPreferences.getInstance(requireContext()).gettingStartedHidden
+                    ) { state, hidden -> state to hidden }
+                        .collect { (state, hidden) -> bindGettingStarted(state, hidden) }
                 }
                 launch {
                     viewModel.balanceSummary.collect { summary ->
@@ -322,6 +337,11 @@ class HomeScreen :
 
     private fun bindSafeToSpend(safe: SafeToSpend?) {
         binding.cardSafeToSpend.visibility = if (safe == null) View.GONE else View.VISIBLE
+        // Karta hero ustiga 14dp chiqadi: ko'ringanda tugmalar ostida joy ochamiz, aks holda
+        // hero pastida ortiqcha bo'sh joy qolmasin (yangi foydalanuvchida karta yo'q).
+        binding.quickActionsContainer.updateLayoutParams<ViewGroup.MarginLayoutParams> {
+            bottomMargin = if (safe == null) 0 else resources.getDimensionPixelSize(R.dimen.home_safe_card_overlap_gap)
+        }
         if (safe == null) return
 
         binding.tvSafeToSpend.text = getString(R.string.home_per_day, formatAmount(safe.perDay))
@@ -539,6 +559,90 @@ class HomeScreen :
         binding.btnNotification.setOnClickListener {
             findNavController().navigate(R.id.notificationsScreen)
         }
+    }
+
+    // ==================== BOSHLASH (yangi foydalanuvchi) ====================
+
+    private var gettingStartedVisible = false
+    private var upcomingEmpty = true
+
+    private fun setupGettingStarted() {
+        setupStep(
+            binding.stepTransaction, R.drawable.ic_plus,
+            R.string.start_step_transaction, R.string.start_step_transaction_sub
+        ) { findNavController().navigate(R.id.action_homeScreen_to_addTransactionScreen) }
+        setupStep(
+            binding.stepBudget, R.drawable.ic_pie_chart,
+            R.string.start_step_budget, R.string.start_step_budget_sub
+        ) { findNavController().navigateToTab(R.id.budgetScreen) }
+        setupStep(
+            binding.stepGoal, R.drawable.ic_target,
+            R.string.start_step_goal, R.string.start_step_goal_sub
+        ) { findNavController().navigate(R.id.action_homeScreen_to_savingGoalsScreen) }
+
+        binding.btnCloseGettingStarted.setOnClickListener {
+            UserPreferences.getInstance(requireContext()).setGettingStartedHidden(true)
+            Toast.makeText(requireContext(), R.string.start_hidden_toast, Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun setupStep(
+        step: ItemGettingStartedStepBinding,
+        icon: Int,
+        title: Int,
+        subtitle: Int,
+        onClick: () -> Unit
+    ) {
+        step.root.tag = intArrayOf(icon, subtitle)
+        step.ivStepIcon.setImageResource(icon)
+        step.tvStepTitle.setText(title)
+        step.tvStepSubtitle.setText(subtitle)
+        step.root.setOnClickListener { onClick() }
+    }
+
+    private fun bindGettingStarted(state: GettingStarted?, hidden: Boolean) {
+        // Biror narsa qo'shilgandan keyingina bildirishnoma ruxsati so'raladi: shunda
+        // foydalanuvchi nima uchun kerakligini tushunadi (birinchi kirishdayoq emas).
+        if (state?.hasStarted == true) (activity as? MainActivity)?.maybeAskNotificationPermission()
+
+        gettingStartedVisible = state != null && !hidden && !state.isComplete
+        binding.cardGettingStarted.isVisible = gettingStartedVisible
+        updateUpcomingVisibility()
+        if (state == null || !gettingStartedVisible) return
+
+        binding.tvGettingStartedProgress.text =
+            getString(R.string.start_progress, state.doneCount, GettingStarted.TOTAL_STEPS)
+        binding.progressGettingStarted.setProgressCompat(state.doneCount, true)
+        bindStep(binding.stepTransaction, state.hasTransaction)
+        bindStep(binding.stepBudget, state.hasBudget)
+        bindStep(binding.stepGoal, state.hasGoal)
+    }
+
+    private fun bindStep(step: ItemGettingStartedStepBinding, done: Boolean) {
+        val ctx = requireContext()
+        step.stepIconBg.backgroundTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(ctx, if (done) R.color.fin_success_tint else R.color.fin_blue_tint)
+        )
+        val (icon, subtitle) = step.root.tag as IntArray
+        step.ivStepIcon.setImageResource(if (done) R.drawable.ic_check else icon)
+        step.ivStepIcon.imageTintList = ColorStateList.valueOf(
+            ContextCompat.getColor(ctx, if (done) R.color.fin_success else R.color.fin_blue)
+        )
+        step.tvStepTitle.setTextColor(
+            ContextCompat.getColor(ctx, if (done) R.color.fin_text_secondary else R.color.fin_navy)
+        )
+        step.tvStepSubtitle.setText(if (done) R.string.start_step_done else subtitle)
+        step.ivStepChevron.isVisible = !done
+        step.root.isClickable = !done
+        step.root.isEnabled = !done
+    }
+
+    /**
+     * Yangi foydalanuvchida "Upcoming payments" bo'sh izohi "Boshlash" kartasi bilan birga
+     * ortiqcha: karta ko'rinib, to'lovlar yo'q bo'lsa, bo'limni yashiramiz.
+     */
+    private fun updateUpcomingVisibility() {
+        binding.sectionUpcomingBills.isVisible = !(gettingStartedVisible && upcomingEmpty)
     }
 
     private companion object {

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home: yangi foydalanuvchi uchun "Boshlash" kartasi -->
+<resources>
+    <string name="start_title">Get started with Finara</string>
+    <string name="start_progress">%1$d of %2$d done</string>
+    <string name="start_hide">Hide getting started</string>
+    <string name="start_hidden_toast">Hidden. You can add everything from the + button.</string>
+
+    <string name="start_step_transaction">Add your first transaction</string>
+    <string name="start_step_transaction_sub">An expense or your salary. Takes 10 seconds</string>
+    <string name="start_step_budget">Set a monthly budget</string>
+    <string name="start_step_budget_sub">A limit per category, Finara warns you at 80%</string>
+    <string name="start_step_goal">Create a saving goal</string>
+    <string name="start_step_goal_sub">A trip, a laptop or a safety cushion</string>
+    <string name="start_step_done">Done</string>
+</resources>
