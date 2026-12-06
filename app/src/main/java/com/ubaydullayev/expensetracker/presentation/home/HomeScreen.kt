@@ -10,6 +10,8 @@ import com.ubaydullayev.expensetracker.presentation.common.playEnterAnimationOnc
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.graphics.Outline
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.DrawableWrapper
 import android.content.ActivityNotFoundException
 import android.net.Uri
 import android.os.Bundle
@@ -371,6 +373,12 @@ class HomeScreen :
     }
 
     private fun setupHeroInsets() {
+        // Girih naqshi 448x448dp vektor. View foni o'zining "minimal o'lchami"ni beradi, shuning
+        // uchun hero hech qachon 448dp dan past bo'lmasdi va tugmalar ostida ~90dp bo'sh joy
+        // qolardi. Fonni o'lchamsiz qilamiz: hero endi faqat kontent + padding balandligida,
+        // naqsh esa avvalgidek tepadan chiziladi va pastdan kesiladi.
+        binding.heroContainer.background?.let { binding.heroContainer.background = SizelessDrawable(it) }
+
         // Girih naqshi hero'ning pastki yumaloq burchaklaridan chiqmasligi uchun kesamiz.
         // Tepasi ekran chetida, shuning uchun outline yuqoriga cho'zilgan: faqat pastki
         // burchaklar yumaloq bo'ladi (roundRect barcha Android versiyalarida kesa oladi).
@@ -651,4 +659,14 @@ class HomeScreen :
         const val MAX_RECURRING_ON_HOME = 4
         const val BALANCE_COUNT_MS = 700L
     }
+}
+/**
+ * Ichidagi drawable'ni xuddi o'zidek chizadi, lekin view'ga o'z o'lchamini "majburlamaydi":
+ * view balandligi faqat kontent va padding'dan hisoblanadi.
+ */
+private class SizelessDrawable(drawable: Drawable) : DrawableWrapper(drawable) {
+    override fun getIntrinsicWidth(): Int = -1
+    override fun getIntrinsicHeight(): Int = -1
+    override fun getMinimumWidth(): Int = 0
+    override fun getMinimumHeight(): Int = 0
 }
