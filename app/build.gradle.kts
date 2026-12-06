@@ -1,8 +1,10 @@
+import com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension
 import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
+    alias(libs.plugins.firebase.crashlytics)
     // Applied without a version — inherited from the buildscript classpath in the
     // root build.gradle.kts so KSP stays in lockstep with the bumped Kotlin plugin.
     id("com.google.devtools.ksp")
@@ -26,6 +28,10 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Crashlytics yig'ishi: release'da yoqiq, debug'da o'chiq (pastda) — dev crash'lar
+        // dashboardni ifloslamasligi uchun. AndroidManifest.xml dagi meta-data'ga tushadi.
+        manifestPlaceholders["crashlyticsEnabled"] = "true"
     }
 
     // Release imzosi: kalit ma'lumotlari repoga TUSHMAYDI. Loyiha ildizidagi keystore.properties
@@ -55,6 +61,14 @@ android {
                 enable = true
             }
             signingConfigs.findByName("release")?.let { signingConfig = it }
+            // R8 mapping faylini Crashlytics'ga yuklash (stack trace'lar o'qiladigan bo'lishi uchun).
+            // assembleRelease/bundleRelease paytida uploadCrashlyticsMappingFileRelease ishlaydi.
+            configure<CrashlyticsExtension> {
+                mappingFileUploadEnabled = true
+            }
+        }
+        debug {
+            manifestPlaceholders["crashlyticsEnabled"] = "false"
         }
     }
     compileOptions {
@@ -85,6 +99,7 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.navigation.fragment)
     implementation(libs.firebase.auth)
+    implementation(libs.firebase.crashlytics)
     implementation(libs.material)
     testImplementation(libs.junit)
     // Unit testlarda haqiqiy org.json (Android'dagisi testda "not mocked" xatosini beradi)
