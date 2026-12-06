@@ -57,8 +57,22 @@ class UserPreferences(context: Context) {
     val rememberSession: Boolean
         get() = prefs.getBoolean(KEY_REMEMBER, true)
 
+    /**
+     * Bazadagi summalar saqlanadigan valyuta. Ilk versiyalarda doim USD edi (shu sababli
+     * standart qiymat USD). Yangi foydalanuvchida birinchi sozlashda tanlangan valyuta
+     * bo'ladi: so'mda yuritilgan hisob kurs o'zgarganda o'zgarib ketmaydi.
+     */
+    val homeCurrencyCode: String
+        get() = prefs.getString(KEY_HOME_CURRENCY, LEGACY_HOME_CURRENCY) ?: LEGACY_HOME_CURRENCY
+
+    fun setHomeCurrency(code: String) {
+        prefs.edit { putString(KEY_HOME_CURRENCY, code) }
+        CurrencyFormatter.home = AppCurrency.fromCode(code)
+    }
+
     init {
         CurrencyFormatter.current = AppCurrency.fromCode(_currencyCode.value)
+        CurrencyFormatter.home = AppCurrency.fromCode(homeCurrencyCode)
     }
 
     fun updateProfile(name: String, email: String) {
@@ -108,6 +122,7 @@ class UserPreferences(context: Context) {
         _gettingStartedHidden.value = false
         _currencyCode.value = DEFAULT_CURRENCY
         CurrencyFormatter.current = AppCurrency.fromCode(DEFAULT_CURRENCY)
+        CurrencyFormatter.home = AppCurrency.fromCode(LEGACY_HOME_CURRENCY)
     }
 
     private fun readProfile() = UserProfile(
@@ -119,6 +134,8 @@ class UserPreferences(context: Context) {
         private const val KEY_NAME = "name"
         private const val KEY_EMAIL = "email"
         private const val KEY_CURRENCY = "currency"
+        private const val KEY_HOME_CURRENCY = "home_currency"
+        private const val LEGACY_HOME_CURRENCY = "USD"
         private const val KEY_HIDE_BALANCE = "hide_balance_on_start"
         private const val KEY_SPENDING_ALERTS = "notif_spending_alerts"
         private const val KEY_DAILY_REMINDER = "notif_daily_reminder"

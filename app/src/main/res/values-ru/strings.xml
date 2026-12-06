@@ -432,6 +432,8 @@
     <string name="setup_hint">И то и другое можно изменить позже в профиле.</string>
     <string name="setup_continue">Продолжить</string>
     <string name="profile_language">Язык</string>
+    <string name="profile_currency_rate">1 %1$s = %2$s · курс ЦБ, %3$s</string>
+    <string name="profile_currency_rate_approx">1 %1$s ≈ %2$s · примерный курс</string>
     <string name="sheet_category_title">Выберите категорию</string>
     <string name="sheet_category_subtitle">Группируйте операции</string>
     <string name="sheet_category_search">Поиск категорий</string>

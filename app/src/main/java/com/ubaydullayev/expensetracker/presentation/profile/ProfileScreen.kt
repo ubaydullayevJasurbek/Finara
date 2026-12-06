@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.profile
 
+import com.ubaydullayev.expensetracker.utils.ExchangeRates
+
 import com.ubaydullayev.expensetracker.utils.CurrencyFormatter
 
 import com.ubaydullayev.expensetracker.presentation.common.showFinara
@@ -268,6 +270,7 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
         val currency = AppCurrency.fromCode(state.currencyCode)
         rowCurrency.tvRowValue.visibility = View.VISIBLE
         rowCurrency.tvRowValue.text = getString(R.string.profile_currency_value, currency.code, CurrencyFormatter.symbolOf(currency))
+        bindCurrencyRate(currency)
 
         if (rowHideBalance.switchRow.isChecked != state.hideBalanceOnStart) {
             rowHideBalance.switchRow.isChecked = state.hideBalanceOnStart
@@ -342,6 +345,27 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
             }
         }
         dialog.show()
+    }
+
+    /**
+     * Valyuta qatori ostida kurs: "1 USD = 12 084,47 soʻm · MB kursi, 05.12.2026".
+     * So'mning o'zi tanlangan bo'lsa ko'rsatilmaydi.
+     */
+    private fun bindCurrencyRate(currency: AppCurrency) {
+        val subtitle = binding.rowCurrency.tvRowSubtitle
+        val rate = ExchangeRates.rateInUzs(currency.code)
+        if (currency.code == "UZS" || rate == null) {
+            subtitle.visibility = View.GONE
+            return
+        }
+        val number = java.text.NumberFormat.getNumberInstance(java.util.Locale.getDefault()).apply {
+            maximumFractionDigits = 2
+        }.format(rate)
+        val uzs = "$number ${CurrencyFormatter.symbolOf(AppCurrency.fromCode("UZS"))}"
+        val date = ExchangeRates.date
+        subtitle.text = if (date != null) getString(R.string.profile_currency_rate, currency.code, uzs, date)
+        else getString(R.string.profile_currency_rate_approx, currency.code, uzs)
+        subtitle.visibility = View.VISIBLE
     }
 
     private fun showLanguageDialog() {

@@ -89,6 +89,9 @@ class SetupSheet : BottomSheetDialogFragment() {
 
     private fun finish() {
         val prefs = UserPreferences.getInstance(requireContext())
+        // Ma'lumot hali yo'q: summalar to'g'ridan-to'g'ri shu valyutada saqlanadi, kurs
+        // o'zgarganda foydalanuvchining so'mdagi hisobi o'zgarib ketmaydi.
+        if (!requireArguments().getBoolean(ARG_HAS_DATA)) prefs.setHomeCurrency(currency)
         prefs.setCurrencyCode(currency)
         prefs.setSetupDone()
         val changeLanguage = language != AppLanguage.current() || !AppLanguage.isChosen()

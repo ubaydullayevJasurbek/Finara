@@ -9,4 +9,6 @@
     <string name="setup_continue">Continue</string>
 
     <string name="profile_language">Language</string>
+    <string name="profile_currency_rate">1 %1$s = %2$s · CBU rate, %3$s</string>
+    <string name="profile_currency_rate_approx">1 %1$s ≈ %2$s · approximate rate</string>
 </resources>

@@ -6,6 +6,7 @@ import com.ubaydullayev.expensetracker.core.notify.ReminderScheduler
 import androidx.appcompat.app.AppCompatDelegate
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
 import com.ubaydullayev.expensetracker.core.locale.AppText
+import com.ubaydullayev.expensetracker.data.repository.ExchangeRateRepository
 
 /**
  * Application entry point.
@@ -23,6 +24,8 @@ class App : Application() {
         AppText.init(this)
         // Saqlangan valyutani CurrencyFormatter.current ga yuklaydi (UserPreferences init ichida)
         UserPreferences.getInstance(this)
+        // Oxirgi saqlangan Markaziy bank kurslari (internetsiz ham darhol)
+        ExchangeRateRepository.loadCached(this)
         // Bildirishnoma kanallari va kechki tekshiruv signali (sozlamalarga qarab)
         FinaraNotifier.createChannels(this)
         ReminderScheduler.sync(this)

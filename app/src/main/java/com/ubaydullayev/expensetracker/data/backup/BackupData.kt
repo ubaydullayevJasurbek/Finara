@@ -15,6 +15,8 @@ import com.ubaydullayev.expensetracker.data.local.entity.TransactionEntity
 data class BackupData(
     val createdAt: Long,
     val currencyCode: String,
+    /** Summalar saqlangan valyuta. null - eski zaxira, unda summalar USD da edi. */
+    val homeCurrencyCode: String? = null,
     val transactions: List<TransactionEntity>,
     val savingGoals: List<SavingGoalEntity>,
     val budgets: List<BudgetEntity>,

@@ -412,6 +412,8 @@
     <string name="setup_hint">Ikkalasini keyin Profil boʻlimida oʻzgartirish mumkin.</string>
     <string name="setup_continue">Davom etish</string>
     <string name="profile_language">Til</string>
+    <string name="profile_currency_rate">1 %1$s = %2$s · MB kursi, %3$s</string>
+    <string name="profile_currency_rate_approx">1 %1$s ≈ %2$s · taxminiy kurs</string>
     <string name="sheet_category_title">Kategoriyani tanlang</string>
     <string name="sheet_category_subtitle">Tranzaksiyalarni guruhlang</string>
     <string name="sheet_category_search">Kategoriya qidirish</string>

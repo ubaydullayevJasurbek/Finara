@@ -18,6 +18,7 @@ class BackupCodecTest {
     private val sample = BackupData(
         createdAt = 1_795_400_000_000,
         currencyCode = "UZS",
+        homeCurrencyCode = "UZS",
         transactions = listOf(
             TransactionEntity(
                 id = 7, title = "Netflix, \"Premium\"", category = "Entertainment", amount = 22.99,
@@ -75,6 +76,8 @@ class BackupCodecTest {
         """.trimIndent()
         val data = BackupCodec.decode(json)
         assertEquals("USD", data.currencyCode)
+        // Eski zaxira: summalar USD da edi (tiklashda "USD" deb olinadi)
+        assertNull(data.homeCurrencyCode)
         assertEquals(false, data.transactions[0].isRecurring)
         assertEquals("", data.transactions[0].note)
         assertTrue(data.savingGoals.isEmpty())

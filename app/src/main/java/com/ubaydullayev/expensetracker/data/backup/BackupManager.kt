@@ -27,6 +27,7 @@ class BackupManager(context: Context) {
         val data = BackupData(
             createdAt = System.currentTimeMillis(),
             currencyCode = prefs.currencyCode.value,
+            homeCurrencyCode = prefs.homeCurrencyCode,
             transactions = db.transactionDao().getAllForBackup(),
             savingGoals = db.savingGoalDao().getAllForBackup(),
             budgets = db.budgetDao().getAllForBackup(),
@@ -78,6 +79,7 @@ class BackupManager(context: Context) {
                 .map { it.toEntity() }
             db.recurringBillDao().insertAll(bills)
         }
+        prefs.setHomeCurrency(data.homeCurrencyCode ?: "USD")
         prefs.setCurrencyCode(data.currencyCode)
     }
 }

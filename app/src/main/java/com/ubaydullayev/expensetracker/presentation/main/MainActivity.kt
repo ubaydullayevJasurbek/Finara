@@ -38,6 +38,7 @@ import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
 import com.ubaydullayev.expensetracker.data.local.prefs.UserPreferences
 import com.ubaydullayev.expensetracker.databinding.ActivityMainBinding
 import com.ubaydullayev.expensetracker.core.locale.AppText
+import com.ubaydullayev.expensetracker.data.repository.ExchangeRateRepository
 import com.ubaydullayev.expensetracker.presentation.common.FinaraBounce
 import com.ubaydullayev.expensetracker.presentation.common.MotionCoordinator
 import com.ubaydullayev.expensetracker.presentation.common.navigateToTab
@@ -104,6 +105,8 @@ class MainActivity : AppCompatActivity() {
         setupBottomBar()
         reserveSpaceUnderBottomBar()
         watchForAlerts()
+        // Kurslar eskirgan bo'lsa (6 soat), fonda yangilanadi
+        lifecycleScope.launch { ExchangeRateRepository.refreshIfStale(this@MainActivity) }
     }
 
     /**

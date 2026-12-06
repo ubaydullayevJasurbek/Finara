@@ -19,6 +19,7 @@ import org.json.JSONObject
  *   "formatVersion": 1,
  *   "createdAt": 1795400000000,
  *   "currency": "USD",
+ *   "homeCurrency": "UZS",          // summalar shu valyutada; eski fayllarda yo'q (= USD)
  *   "transactions": [ {...} ], "savingGoals": [...], "budgets": [...],
  *   "customCategories": [...], "contributions": [...], "notifications": [...],
  *   "recurringBills": [...]          // 2026-12 dan; eski fayllarda yo'q
@@ -36,6 +37,7 @@ object BackupCodec {
         put("formatVersion", FORMAT_VERSION)
         put("createdAt", data.createdAt)
         put("currency", data.currencyCode)
+        put("homeCurrency", data.homeCurrencyCode)
         put("transactions", array(data.transactions) { it.toJson() })
         put("savingGoals", array(data.savingGoals) { it.toJson() })
         put("budgets", array(data.budgets) { it.toJson() })
@@ -62,6 +64,7 @@ object BackupCodec {
             BackupData(
                 createdAt = root.optLong("createdAt", 0L),
                 currencyCode = root.optString("currency", "USD").ifBlank { "USD" },
+                homeCurrencyCode = root.optString("homeCurrency", "").ifBlank { null },
                 transactions = root.list("transactions") { it.toTransaction() },
                 savingGoals = root.list("savingGoals") { it.toSavingGoal() },
                 budgets = root.list("budgets") { it.toBudget() },
