@@ -20,7 +20,7 @@ import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.navigation.fragment.findNavController
 import androidx.navigation.fragment.navArgs
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.google.android.material.transition.MaterialElevationScale
+import com.google.android.material.transition.Hold
 import com.ubaydullayev.expensetracker.R
 import com.ubaydullayev.expensetracker.adapter.transactionadapter.TransactionsAdapter
 import com.ubaydullayev.expensetracker.data.local.database.AppDatabase
@@ -124,8 +124,8 @@ class AnalyticsScreen :
     private fun openTransaction(transaction: Transaction, row: View) {
         val action = AnalyticsScreenDirections.actionAnalyticsScreenToTransactionDetailScreen(transaction.id)
         // Transactions ekranidagi kabi: qator Detail ekraniga kengayadi
-        exitTransition = MaterialElevationScale(false).apply { duration = FinaraMotion.CONTAINER_MS }
-        reenterTransition = MaterialElevationScale(true).apply { duration = FinaraMotion.CONTAINER_MS }
+        exitTransition = Hold().apply { duration = FinaraMotion.CONTAINER_MS }
+        reenterTransition = null
         val extras = FragmentNavigatorExtras(row to getString(R.string.transition_transaction_detail))
         findNavController().navigate(action, extras)
     }

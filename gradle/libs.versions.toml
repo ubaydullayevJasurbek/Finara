@@ -30,6 +30,7 @@ navigationFragmentKtx = "2.9.8"
 nicebottombar = "2.2"
 roomRuntime = "2.8.4"
 viewpager2 = "1.1.0"
+transition = "1.5.1"
 googleGmsGoogleServices = "4.5.0"
 firebaseAuth = "24.2.0"
 # BoM ishlatilmaydi: BoM 35.x firebase-auth'ni 25.0.0 (major) ga ko'tarib yuboradi
@@ -37,6 +38,7 @@ firebaseCrashlytics = "21.1.0"
 firebaseCrashlyticsPlugin = "3.0.8"
 
 [libraries]
+androidx-transition = { group = "androidx.transition", name = "transition", version.ref = "transition" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-credentials-play-services-auth = { module = "androidx.credentials:credentials-play-services-auth", version.ref = "credentialsPlayServicesAuth" }

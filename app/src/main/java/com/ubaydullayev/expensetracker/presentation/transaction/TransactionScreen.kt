@@ -2,7 +2,7 @@ package com.ubaydullayev.expensetracker.presentation.transaction
 
 import com.ubaydullayev.expensetracker.presentation.common.playEnterAnimationOnce
 import com.ubaydullayev.expensetracker.presentation.common.FinaraMotion
-import com.google.android.material.transition.MaterialElevationScale
+import com.google.android.material.transition.Hold
 import androidx.navigation.fragment.FragmentNavigatorExtras
 import androidx.core.view.doOnPreDraw
 import android.annotation.SuppressLint
@@ -101,9 +101,9 @@ class TransactionScreen :
                 TransactionScreenDirections.actionTransactionScreenToTransactionDetailScreen(
                     transactionId
                 )
-            // Ro'yxat biroz kichrayib orqaga ketadi, bosilgan qator Detail ekranga kengayadi
-            exitTransition = MaterialElevationScale(false).apply { duration = FinaraMotion.CONTAINER_MS }
-            reenterTransition = MaterialElevationScale(true).apply { duration = FinaraMotion.CONTAINER_MS }
+            // Ro'yxat joyida turadi (Hold), bosilgan qator Detail ekranga kengayadi. Fade yo'q: chaqnamaydi
+            exitTransition = Hold().apply { duration = FinaraMotion.CONTAINER_MS }
+            reenterTransition = null
             val extras = FragmentNavigatorExtras(row to getString(R.string.transition_transaction_detail))
             findNavController().navigate(action, extras)
         }

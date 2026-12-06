@@ -21,8 +21,6 @@
         <action
             android:id="@+id/action_splashScreen_to_onboardingScreen"
             app:destination="@id/onboardingScreen"
-            app:enterAnim="@anim/splash_fade_in"
-            app:exitAnim="@anim/splash_fade_out"
             app:popUpTo="@id/splashScreen"
             app:popUpToInclusive="true" />
 
@@ -30,16 +28,12 @@
         <action
             android:id="@+id/action_splashScreen_to_mainGraph"
             app:destination="@id/mainGraph"
-            app:enterAnim="@anim/splash_fade_in"
-            app:exitAnim="@anim/splash_fade_out"
             app:popUpTo="@id/splashScreen"
             app:popUpToInclusive="true" />
 
         <action
             android:id="@+id/action_splashScreen_to_loginScreen"
             app:destination="@id/loginScreen"
-            app:enterAnim="@anim/splash_fade_in"
-            app:exitAnim="@anim/splash_fade_out"
             app:popUpTo="@id/splashScreen"
             app:popUpToInclusive="true" />
     </fragment>

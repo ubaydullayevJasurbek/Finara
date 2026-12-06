@@ -42,6 +42,7 @@ import com.google.android.material.chip.Chip
 import androidx.core.view.isVisible
 import com.ubaydullayev.expensetracker.presentation.addTransaction.categorysheet.CategoryPickerSheet
 import com.ubaydullayev.expensetracker.presentation.common.BaseFragment
+import com.ubaydullayev.expensetracker.presentation.common.activityInsets
 import com.ubaydullayev.expensetracker.presentation.common.applySystemBarInsetsAsPadding
 import com.ubaydullayev.expensetracker.utils.CurrencyFormatter
 import com.ubaydullayev.expensetracker.utils.DateFormatter
@@ -175,14 +176,21 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         val basePanelHeight = panel.layoutParams.height
         val basePanelContentTop = binding.panelContent.paddingTop
 
-        ViewCompat.setOnApplyWindowInsetsListener(panel) { _, insets ->
+        fun applyTop(insets: WindowInsetsCompat) {
             val top = insets.getInsets(
                 WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
             ).top
             panel.updateLayoutParams { height = basePanelHeight + top }
             binding.panelContent.updatePadding(top = basePanelContentTop + top)
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(panel) { _, insets ->
+            applyTop(insets)
             insets
         }
+        // Birinchi kadrdanoq: ekran pastdan ko'tarilayotganda sarlavha status bar ostiga kirib,
+        // keyin sakramasligi uchun.
+        panel.activityInsets()?.let(::applyTop)
 
         // Keep the panel full-width (no side/top padding here) and only lift the scrollable content
         // above the navigation bar.
