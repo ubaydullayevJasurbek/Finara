@@ -434,6 +434,13 @@
     <string name="profile_language">Язык</string>
     <string name="profile_currency_rate">1 %1$s = %2$s · курс ЦБ, %3$s</string>
     <string name="profile_currency_rate_approx">1 %1$s ≈ %2$s · примерный курс</string>
+    <string name="profile_app_lock">Блокировка приложения</string>
+    <string name="profile_app_lock_sub">Отпечаток, лицо или PIN телефона при открытии Finara</string>
+    <string name="profile_app_lock_unavailable">Сначала настройте блокировку экрана (PIN, отпечаток или лицо) в настройках телефона.</string>
+    <string name="lock_title">Finara заблокирована</string>
+    <string name="lock_subtitle">Используйте отпечаток, лицо или PIN телефона</string>
+    <string name="lock_prompt_title">Разблокировать Finara</string>
+    <string name="lock_unlock">Разблокировать</string>
     <string name="sheet_category_title">Выберите категорию</string>
     <string name="sheet_category_subtitle">Группируйте операции</string>
     <string name="sheet_category_search">Поиск категорий</string>

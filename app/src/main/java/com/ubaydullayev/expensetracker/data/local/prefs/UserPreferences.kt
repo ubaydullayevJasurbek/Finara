@@ -35,6 +35,15 @@ class UserPreferences(context: Context) {
     private val _gettingStartedHidden = MutableStateFlow(prefs.getBoolean(KEY_GETTING_STARTED_HIDDEN, false))
     val gettingStartedHidden: StateFlow<Boolean> = _gettingStartedHidden.asStateFlow()
 
+    /** Ilova qulfi (barmoq izi / telefon PIN-kodi) yoqilganmi. */
+    private val _appLockEnabled = MutableStateFlow(prefs.getBoolean(KEY_APP_LOCK, false))
+    val appLockEnabled: StateFlow<Boolean> = _appLockEnabled.asStateFlow()
+
+    fun setAppLockEnabled(enabled: Boolean) {
+        prefs.edit { putBoolean(KEY_APP_LOCK, enabled) }
+        _appLockEnabled.value = enabled
+    }
+
     /** Birinchi sozlash (til va valyuta) o'tilganmi. */
     val setupDone: Boolean
         get() = prefs.getBoolean(KEY_SETUP_DONE, false)
@@ -120,6 +129,7 @@ class UserPreferences(context: Context) {
         _spendingAlerts.value = true
         _dailyReminder.value = true
         _gettingStartedHidden.value = false
+        _appLockEnabled.value = false
         _currencyCode.value = DEFAULT_CURRENCY
         CurrencyFormatter.current = AppCurrency.fromCode(DEFAULT_CURRENCY)
         CurrencyFormatter.home = AppCurrency.fromCode(LEGACY_HOME_CURRENCY)
@@ -142,6 +152,7 @@ class UserPreferences(context: Context) {
         private const val KEY_NOTIF_PERMISSION_ASKED = "notif_permission_asked"
         private const val KEY_GETTING_STARTED_HIDDEN = "getting_started_hidden"
         private const val KEY_SETUP_DONE = "setup_done"
+        private const val KEY_APP_LOCK = "app_lock"
         private const val KEY_OWNER_UID = "owner_uid"
         private const val KEY_REMEMBER = "remember_session"
         private const val DEFAULT_CURRENCY = "USD"

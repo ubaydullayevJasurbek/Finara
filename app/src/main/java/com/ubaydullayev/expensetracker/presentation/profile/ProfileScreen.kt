@@ -1,5 +1,7 @@
 package com.ubaydullayev.expensetracker.presentation.profile
 
+import com.ubaydullayev.expensetracker.core.security.AppLock
+
 import com.ubaydullayev.expensetracker.utils.ExchangeRates
 
 import com.ubaydullayev.expensetracker.utils.CurrencyFormatter
@@ -154,6 +156,10 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
             R.drawable.ic_eye_off, R.string.profile_hide_balance,
             subtitle = R.string.profile_hide_balance_sub, trailing = Trailing.SWITCH
         )
+        rowAppLock.setup(
+            R.drawable.ic_shield, R.string.profile_app_lock,
+            subtitle = R.string.profile_app_lock_sub, trailing = Trailing.SWITCH
+        )
         rowSpendingAlerts.setup(
             R.drawable.ic_notifications, R.string.profile_spending_alerts,
             subtitle = R.string.profile_spending_alerts_sub, trailing = Trailing.SWITCH
@@ -216,6 +222,9 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
             viewModel.setHideBalanceOnStart(checked)
         }
 
+        rowAppLock.root.setOnClickListener { rowAppLock.switchRow.toggle() }
+        rowAppLock.switchRow.setOnCheckedChangeListener { _, checked -> onAppLockToggled(checked) }
+
         rowSpendingAlerts.root.setOnClickListener { rowSpendingAlerts.switchRow.toggle() }
         // render() ham switch'ni o'rnatadi: holat bilan bir xil bo'lsa - bu foydalanuvchi emas
         rowSpendingAlerts.switchRow.setOnCheckedChangeListener { _, checked ->
@@ -271,6 +280,9 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
         rowCurrency.tvRowValue.visibility = View.VISIBLE
         rowCurrency.tvRowValue.text = getString(R.string.profile_currency_value, currency.code, CurrencyFormatter.symbolOf(currency))
         bindCurrencyRate(currency)
+
+        val lockOn = UserPreferences.getInstance(requireContext()).appLockEnabled.value
+        if (rowAppLock.switchRow.isChecked != lockOn) rowAppLock.switchRow.isChecked = lockOn
 
         if (rowHideBalance.switchRow.isChecked != state.hideBalanceOnStart) {
             rowHideBalance.switchRow.isChecked = state.hideBalanceOnStart
@@ -366,6 +378,34 @@ class ProfileScreen : BaseViewModelFragment<ScreenProfileBinding, ProfileViewMod
         subtitle.text = if (date != null) getString(R.string.profile_currency_rate, currency.code, uzs, date)
         else getString(R.string.profile_currency_rate_approx, currency.code, uzs)
         subtitle.visibility = View.VISIBLE
+    }
+
+    /**
+     * Qulfni yoqishdan oldin bir marta tasdiqlatamiz: foydalanuvchi o'zini qulflab qo'ymasin
+     * va telefonda ekran qulfi borligiga ishonch hosil qilamiz.
+     */
+    private fun onAppLockToggled(checked: Boolean) {
+        val prefs = UserPreferences.getInstance(requireContext())
+        if (checked == prefs.appLockEnabled.value) return
+        if (!checked) {
+            prefs.setAppLockEnabled(false)
+            return
+        }
+        if (!AppLock.isAvailable(requireContext())) {
+            binding.rowAppLock.switchRow.isChecked = false
+            Toast.makeText(requireContext(), R.string.profile_app_lock_unavailable, Toast.LENGTH_LONG).show()
+            return
+        }
+        AppLock.authenticate(
+            activity = requireActivity(),
+            title = getString(R.string.profile_app_lock),
+            subtitle = getString(R.string.lock_subtitle),
+            onSuccess = {
+                prefs.setAppLockEnabled(true)
+                AppLock.markUnlocked()
+            },
+            onFailure = { if (view != null) binding.rowAppLock.switchRow.isChecked = false }
+        )
     }
 
     private fun showLanguageDialog() {

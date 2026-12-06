@@ -105,6 +105,8 @@ dependencies {
     // Markaziy bank valyuta kurslari (cbu.uz)
     implementation(libs.retrofit)
     implementation(libs.retrofit.gson)
+    // Ilova qulfi: barmoq izi, yuz yoki telefon PIN-kodi
+    implementation(libs.androidx.biometric)
     implementation(libs.firebase.auth)
     implementation(libs.firebase.crashlytics)
     implementation(libs.material)

@@ -1,5 +1,9 @@
 package com.ubaydullayev.expensetracker.presentation.main
 
+import com.ubaydullayev.expensetracker.databinding.ViewAppLockBinding
+
+import com.ubaydullayev.expensetracker.core.security.AppLock
+
 import android.Manifest
 import android.content.res.ColorStateList
 import android.os.Build
@@ -128,6 +132,71 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    // ==================== ILOVA QULFI ====================
+
+    private var lockView: View? = null
+    private var authInProgress = false
+
+    override fun onStart() {
+        super.onStart()
+        checkAppLock()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        // Tasdiqlash oynasi (PIN) ham Activity'ni to'xtatadi - u fonga o'tish emas
+        if (isChangingConfigurations || authInProgress) return
+        AppLock.onBackground()
+        // Oldindan yopamiz: "So'nggi ilovalar" ro'yxatida ham summalar ko'rinmasin
+        if (UserPreferences.getInstance(this).appLockEnabled.value) showLockScreen()
+    }
+
+    private fun checkAppLock() {
+        val prefs = UserPreferences.getInstance(this)
+        if (!AppLock.shouldLock(prefs.appLockEnabled.value)) {
+            hideLockScreen()
+            return
+        }
+        // Telefonning ekran qulfi olib tashlangan: ochib bo'lmaydigan qulfda qolib ketmaslik uchun o'chiramiz
+        if (!AppLock.isAvailable(this)) {
+            prefs.setAppLockEnabled(false)
+            AppLock.markUnlocked()
+            hideLockScreen()
+            return
+        }
+        showLockScreen()
+        if (!authInProgress) promptUnlock()
+    }
+
+    private fun promptUnlock() {
+        authInProgress = true
+        AppLock.authenticate(
+            activity = this,
+            title = getString(R.string.lock_prompt_title),
+            subtitle = getString(R.string.lock_subtitle),
+            onSuccess = {
+                authInProgress = false
+                AppLock.markUnlocked()
+                hideLockScreen()
+            },
+            onFailure = { authInProgress = false }
+        )
+    }
+
+    private fun showLockScreen() {
+        if (lockView != null) return
+        val root = findViewById<ViewGroup>(android.R.id.content)
+        val lock = ViewAppLockBinding.inflate(layoutInflater, root, false)
+        lock.btnUnlock.setOnClickListener { if (!authInProgress) promptUnlock() }
+        root.addView(lock.root)
+        lockView = lock.root
+    }
+
+    private fun hideLockScreen() {
+        lockView?.let { (it.parent as? ViewGroup)?.removeView(it) }
+        lockView = null
     }
 
     /**

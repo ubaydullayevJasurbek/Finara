@@ -11,4 +11,13 @@
     <string name="profile_language">Language</string>
     <string name="profile_currency_rate">1 %1$s = %2$s · CBU rate, %3$s</string>
     <string name="profile_currency_rate_approx">1 %1$s ≈ %2$s · approximate rate</string>
+
+    <!-- Ilova qulfi -->
+    <string name="profile_app_lock">App lock</string>
+    <string name="profile_app_lock_sub">Fingerprint, face or phone PIN when you open Finara</string>
+    <string name="profile_app_lock_unavailable">Set up a screen lock (PIN, fingerprint or face) in your phone settings first.</string>
+    <string name="lock_title">Finara is locked</string>
+    <string name="lock_subtitle">Use your fingerprint, face or phone PIN</string>
+    <string name="lock_prompt_title">Unlock Finara</string>
+    <string name="lock_unlock">Unlock</string>
 </resources>

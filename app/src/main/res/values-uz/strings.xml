@@ -414,6 +414,13 @@
     <string name="profile_language">Til</string>
     <string name="profile_currency_rate">1 %1$s = %2$s · MB kursi, %3$s</string>
     <string name="profile_currency_rate_approx">1 %1$s ≈ %2$s · taxminiy kurs</string>
+    <string name="profile_app_lock">Ilova qulfi</string>
+    <string name="profile_app_lock_sub">Finarani ochishda barmoq izi, yuz yoki telefon PIN-kodi</string>
+    <string name="profile_app_lock_unavailable">Avval telefon sozlamalarida ekran qulfini (PIN, barmoq izi yoki yuz) yoqing.</string>
+    <string name="lock_title">Finara qulflangan</string>
+    <string name="lock_subtitle">Barmoq izi, yuz yoki telefon PIN-kodidan foydalaning</string>
+    <string name="lock_prompt_title">Finarani ochish</string>
+    <string name="lock_unlock">Ochish</string>
     <string name="sheet_category_title">Kategoriyani tanlang</string>
     <string name="sheet_category_subtitle">Tranzaksiyalarni guruhlang</string>
     <string name="sheet_category_search">Kategoriya qidirish</string>
