@@ -204,8 +204,9 @@
                         app:rippleColor="@color/onb_white_20" />
                 </LinearLayout>
 
-                <TextView
+                <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                     android:id="@+id/tvTotalBalance"
+                    app:amountMinTextSize="22sp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
@@ -336,8 +337,9 @@
                                 android:textColor="@color/white_70"
                                 android:textSize="11sp" />
 
-                            <TextView
+                            <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                                 android:id="@+id/tvIncome"
+                                app:amountMinTextSize="11sp"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
@@ -382,8 +384,9 @@
                                 android:textColor="@color/white_70"
                                 android:textSize="11sp" />
 
-                            <TextView
+                            <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                                 android:id="@+id/tvExpense"
+                                app:amountMinTextSize="11sp"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
@@ -506,8 +509,9 @@
                             tools:text="On track" />
                     </LinearLayout>
 
-                    <TextView
+                    <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                         android:id="@+id/tvSafeToSpend"
+                        app:amountMinTextSize="16sp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"

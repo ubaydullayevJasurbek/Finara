@@ -104,8 +104,9 @@
         </LinearLayout>
 
         <!-- Amount -->
-        <TextView
+        <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
             android:id="@+id/amount"
+            app:amountMinTextSize="11sp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="17sp"

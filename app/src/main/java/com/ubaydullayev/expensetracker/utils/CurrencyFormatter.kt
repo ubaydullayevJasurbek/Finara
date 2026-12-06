@@ -26,8 +26,10 @@ object CurrencyFormatter {
         val converted = ExchangeRates.convert(amountInHome, home, current)
         val rounded = BigDecimal(converted).setScale(current.decimals, RoundingMode.HALF_UP).toDouble()
 
+        // Bo'shliq bilan ajratiladigan valyutalarda bo'linmaydigan bo'shliq (U+00A0): summa
+        // hech qachon ikki qatorga bo'linmaydi ("12 450" / "000 soʻm" bo'lib qolmaydi).
         val symbols = DecimalFormatSymbols(Locale.US).apply {
-            groupingSeparator = current.groupingSeparator
+            groupingSeparator = if (current.groupingSeparator == ' ') NBSP else current.groupingSeparator
         }
         val pattern = if (current.decimals == 0 || rounded % 1.0 == 0.0) "#,##0" else "#,##0.00"
         // Minus belgisi valyuta belgisidan oldin turadi: "-$100", "-1 250 so'm" ("$-100" emas)
@@ -35,8 +37,10 @@ object CurrencyFormatter {
         val number = DecimalFormat(pattern, symbols).format(kotlin.math.abs(rounded))
 
         val symbol = symbolOf(current)
-        return if (current.symbolAfter) "$minus$number $symbol" else "$minus$symbol$number"
+        return if (current.symbolAfter) "$minus$number$NBSP$symbol" else "$minus$symbol$number"
     }
+
+    private const val NBSP = '\u00A0'
 
     /** Foydalanuvchi ko'rinish valyutasida kiritgan summani bazaga (home) o'giradi */
     fun toHome(inputInCurrent: Double): Double =

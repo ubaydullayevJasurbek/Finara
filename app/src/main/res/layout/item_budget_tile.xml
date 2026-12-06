@@ -103,8 +103,9 @@
             app:layout_constraintTop_toBottomOf="@id/headerBarrier"
             tools:text="Transport" />
 
-        <TextView
+        <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
             android:id="@+id/tvAmounts"
+            app:amountMinTextSize="10sp"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"

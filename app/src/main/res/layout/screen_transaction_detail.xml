@@ -139,8 +139,9 @@
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/heroIconBg" />
 
-                    <TextView
+                    <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                         android:id="@+id/tvHeroAmount"
+                        app:amountMinTextSize="22sp"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"

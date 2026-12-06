@@ -107,8 +107,9 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
-                <TextView
+                <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                     android:id="@+id/tvTotalSavedAmount"
+                    app:amountMinTextSize="16sp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"

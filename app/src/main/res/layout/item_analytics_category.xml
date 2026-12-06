@@ -50,8 +50,9 @@
                 android:textStyle="bold"
                 tools:text="Groceries" />
 
-            <TextView
+            <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                 android:id="@+id/tvCategoryAmount"
+                app:amountMinTextSize="11sp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"

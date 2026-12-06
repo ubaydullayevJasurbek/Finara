@@ -72,8 +72,9 @@
             android:gravity="end"
             android:orientation="vertical">
 
-            <TextView
+            <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                 android:id="@+id/tvAmount"
+                app:amountMinTextSize="11sp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/inter_extra_bold"

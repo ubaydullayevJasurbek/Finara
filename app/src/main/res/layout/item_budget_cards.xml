@@ -53,8 +53,9 @@
             app:layout_constraintTop_toTopOf="@id/iconContainer" />
 
         <!-- Amount row: $1,200 / $1,500 -->
-        <TextView
+        <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
             android:id="@+id/tvSpent"
+            app:amountMinTextSize="13sp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"

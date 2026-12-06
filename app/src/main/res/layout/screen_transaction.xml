@@ -134,8 +134,9 @@
                     android:textColor="@color/white_70"
                     android:textSize="13sp" />
 
-                <TextView
+                <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                     android:id="@+id/tvNetAmount"
+                    app:amountMinTextSize="20sp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"

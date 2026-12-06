@@ -89,8 +89,9 @@
                                 android:textColor="@color/fin_text_secondary"
                                 android:textSize="13sp" />
 
-                            <TextView
+                            <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                                 android:id="@+id/tvRemaining"
+                                app:amountMinTextSize="20sp"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/inter_extra_bold"
@@ -115,8 +116,9 @@
                                 android:textColor="@color/fin_text_secondary"
                                 android:textSize="12sp" />
 
-                            <TextView
+                            <com.ubaydullayev.expensetracker.presentation.common.AmountTextView
                                 android:id="@+id/tvDailyLeft"
+                                app:amountMinTextSize="12sp"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/inter_extra_bold"

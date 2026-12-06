@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AmountTextView: summa joyga sig'masa, shrift shu o'lchamgacha kichrayadi -->
+    <declare-styleable name="AmountTextView">
+        <attr name="amountMinTextSize" format="dimension" />
+    </declare-styleable>
+</resources>
