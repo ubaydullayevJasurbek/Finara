@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Splash background. Figma frame 267:14:
-     linear-gradient(105.769deg, #127352 0%, #084533 37.931%, #08211C 68.966%).
+     linear-gradient(105.769deg) - ranglar splash_grad_* resurslarida: navy #0A3A55 -> #092634 -> #061A24 (avval yashil edi).
      Rendered as a VectorDrawable so the exact 105.769° angle is preserved (a <shape>
      linear gradient only supports 45° increments). Start/end points are the CSS
      gradient-line projection for a 390x844 box. -->

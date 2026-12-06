@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Onboarding 1 panel gradient (Figma 254:14): 116.889deg, #0F6B4D/#084533/#0A261F. -->
+<!-- Onboarding 1 panel gradient (Figma 254:14): 116.889deg, #0B5A80/#0A3A55/#061A24. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="390dp"
@@ -11,10 +11,10 @@
             <gradient android:type="linear"
                 android:startX="-54.9" android:startY="108.4"
                 android:endX="444.9" android:endY="361.6">
-                <item android:offset="0" android:color="#FF0F6B4D" />
-                <item android:offset="0.41379" android:color="#FF084533" />
-                <item android:offset="0.68966" android:color="#FF0A261F" />
-                <item android:offset="1" android:color="#FF0A261F" />
+                <item android:offset="0" android:color="#FF0B5A80" />
+                <item android:offset="0.41379" android:color="#FF0A3A55" />
+                <item android:offset="0.68966" android:color="#FF061A24" />
+                <item android:offset="1" android:color="#FF061A24" />
             </gradient>
         </aapt:attr>
     </path>

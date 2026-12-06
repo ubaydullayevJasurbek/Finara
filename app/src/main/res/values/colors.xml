@@ -5,7 +5,8 @@
 
     <!-- ===== Splash / Finara brand (from Figma: Personal-Finance-Manager > Splash) ===== -->
     <!-- brand/gradient-b -->
-    <color name="splash_background">#FF057A55</color>
+    <!-- Brend: navy (audit qarori #4). Avval yashil edi; yashil endi faqat daromad uchun. -->
+    <color name="splash_background">#FF092634</color>
     <!-- Green "F" glyph inside the white badge -->
     <color name="brand_badge_green">#FF0E9F6E</color>
 
@@ -28,19 +29,19 @@
 
     <!-- ===== Splash Activity (exact values from Figma frame 267:14) ===== -->
     <!-- Background gradient stops -->
-    <color name="splash_grad_start">#FF127352</color>
-    <color name="splash_grad_mid">#FF084533</color>
-    <color name="splash_grad_end">#FF08211C</color>
+    <color name="splash_grad_start">#FF0A3A55</color>
+    <color name="splash_grad_mid">#FF092634</color>
+    <color name="splash_grad_end">#FF061A24</color>
     <!-- Radial glows (center color carries the Figma opacity; edge fully transparent) -->
-    <color name="splash_glow_top">#5733E69E</color>        <!-- #33E69E @ 34% -->
-    <color name="splash_glow_top_edge">#0033E69E</color>
-    <color name="splash_glow_bottom">#660D9966</color>     <!-- #0D9966 @ 40% -->
-    <color name="splash_glow_bottom_edge">#000D9966</color>
+    <color name="splash_glow_top">#573A9FD6</color>        <!-- #3A9FD6 @ 34% -->
+    <color name="splash_glow_top_edge">#003A9FD6</color>
+    <color name="splash_glow_bottom">#66105A85</color>     <!-- #105A85 @ 40% -->
+    <color name="splash_glow_bottom_edge">#00105A85</color>
     <!-- Dotted rings -->
     <color name="splash_ring_1">#1AFFFFFF</color>          <!-- inner, white @ 10% -->
     <color name="splash_ring_2">#12FFFFFF</color>          <!-- outer, white @ 7%  -->
     <!-- Progress -->
-    <color name="splash_progress_fill_start">#FF66F2B2</color>
+    <color name="splash_progress_fill_start">#FF7FC8F0</color>
     <color name="splash_white_95">#F2FFFFFF</color>       <!-- progress fill end   -->
     <color name="splash_white_16">#29FFFFFF</color>       <!-- progress track      -->
     <!-- Type -->
@@ -56,18 +57,18 @@
     <color name="social_pill_bg">#FFFFFFFF</color>   <!-- social button surface -->
     <color name="input_surface">#FFFFFFFF</color>   <!-- input box fill on grey bg -->
     <color name="onb_surface_container">#FFEFF1F5</color>   <!-- inactive dot -->
-    <color name="onb_brand_primary">#FF0B7E57</color>
+    <color name="onb_brand_primary">#FF004E72</color>
     <color name="onb_text_primary">#FF0B0F14</color>
     <color name="onb_text_secondary">#FF6B7280</color>
     <!-- Chip tints + accents -->
-    <color name="onb_tint_green">#FFDEF7EC</color>
+    <color name="onb_tint_green">#FFE1EEF4</color>
     <color name="onb_tint_blue">#FFDBEAFE</color>
     <color name="onb_tint_purple">#FFEDE9FE</color>
     <color name="onb_accent_blue">#FF2E65C0</color>
     <color name="onb_accent_purple">#FF784FD4</color>
     <!-- CTA gradient -->
-    <color name="onb_cta_start">#FF14B880</color>
-    <color name="onb_cta_end">#FF0A7352</color>
+    <color name="onb_cta_start">#FFFF8A5C</color>
+    <color name="onb_cta_end">#FFF0582D</color>
     <!-- Floating pill dots -->
     <color name="onb_pill_green">#FF66F2B3</color>
     <color name="onb_pill_coral">#FFFF998C</color>
@@ -76,10 +77,10 @@
     <color name="onb_pill_teal">#FF4DE6CC</color>
     <color name="onb_pill_amber">#FFFFD966</color>
     <!-- Illustration glows -->
-    <color name="onb_glow_top">#5733D999</color>
-    <color name="onb_glow_top_edge">#0033D999</color>
-    <color name="onb_glow_bottom">#660D8C61</color>
-    <color name="onb_glow_bottom_edge">#000D8C61</color>
+    <color name="onb_glow_top">#573A9FD6</color>
+    <color name="onb_glow_top_edge">#003A9FD6</color>
+    <color name="onb_glow_bottom">#66105A85</color>
+    <color name="onb_glow_bottom_edge">#00105A85</color>
     <!-- Translucent whites on the panel -->
     <color name="onb_white_14">#24FFFFFF</color>
     <color name="onb_white_16">#29FFFFFF</color>

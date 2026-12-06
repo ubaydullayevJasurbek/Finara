@@ -50,6 +50,13 @@ interface TransactionDao {
     @Query("SELECT DISTINCT title FROM transactions ORDER BY title ASC")
     fun getDistinctMerchantNames(): Flow<List<String>>
 
+    /** Chek skanerlash: shu do'kondagi oxirgi xarajatning kategoriyasi (kategoriyani taxmin qilish). */
+    @Query(
+        "SELECT category FROM transactions WHERE title = :title COLLATE NOCASE AND isIncome = 0 " +
+            "ORDER BY timestamp DESC LIMIT 1"
+    )
+    suspend fun getLatestExpenseCategory(title: String): String?
+
     // ---- Backup / Restore (BackupManager) ----
 
     @Query("SELECT * FROM transactions")

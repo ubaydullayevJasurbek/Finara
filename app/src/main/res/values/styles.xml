@@ -132,7 +132,7 @@
         <item name="boxStrokeWidth">@dimen/input_stroke_width</item>
         <item name="boxStrokeColor">@color/input_box_stroke</item>
         <item name="boxBackgroundColor">?attr/colorSurface</item>
-        <item name="hintTextColor">@color/brand_green</item>
+        <item name="hintTextColor">@color/fin_blue</item>
         <item name="android:textColorHint">@color/text_secondary</item>
         <item name="startIconTint">@color/text_secondary</item>
         <item name="endIconTint">@color/text_secondary</item>
@@ -166,7 +166,7 @@
         <item name="android:minHeight">@dimen/touch_target_min</item>
         <item name="android:gravity">center</item>
         <item name="android:paddingHorizontal">@dimen/space_sm</item>
-        <item name="android:textColor">@color/brand_green</item>
+        <item name="android:textColor">@color/fin_blue</item>
         <item name="android:textStyle">bold</item>
         <item name="android:background">?attr/selectableItemBackground</item>
         <item name="android:focusable">true</item>

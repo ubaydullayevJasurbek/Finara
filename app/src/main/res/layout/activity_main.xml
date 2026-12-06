@@ -4,7 +4,10 @@
     android:id="@+id/mainRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/splash_background">
+    android:background="@color/fin_bg">
+    <!-- Ekranlar almashganda (fade / slide) ikkala fragment bir lahzaga shaffof bo'ladi va shu fon
+         ko'rinadi. Avval bu yerda splash'ning yashil rangi (#057A55) turgani uchun har o'tishda
+         yashil "chaqnash" chiqardi. Ekranlar foni bilan bir xil och kulrang - o'tish sezilmaydi. -->
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_fragment"

@@ -70,26 +70,20 @@ class HomeViewModel(
 
     val balanceSummary: StateFlow<BalanceSummary> = run {
         val monthStart = DateFormatter.getCurrentMonthStart()
-        val (prevStart, prevEnd) = DateFormatter.getPreviousMonthRange()
 
         combine(
             transactionRepository.getTotalBalance(),
             transactionRepository.getMonthlyIncome(monthStart),
-            transactionRepository.getMonthlyExpense(monthStart),
-            transactionRepository.getIncomeBetween(prevStart, prevEnd),
-            transactionRepository.getExpenseBetween(prevStart, prevEnd)
-        ) { values ->
-            val totalBalance = values[0]
-            val monthlyIncome = values[1]
-            val monthlyExpense = values[2]
-            val prevIncome = values[3]
-            val prevExpense = values[4]
+            transactionRepository.getMonthlyExpense(monthStart)
+        ) { totalBalance, monthlyIncome, monthlyExpense ->
 
-            val currentMonthBalance = monthlyIncome - monthlyExpense
-            val previousMonthBalance = prevIncome - prevExpense
-
-            val trend = if (previousMonthBalance != 0.0) {
-                ((currentMonthBalance - previousMonthBalance) / abs(previousMonthBalance)) * 100
+            // Badge: balans shu oyda oy boshidagiga nisbatan qancha o'zgardi.
+            // Avval oylik "sof"ni o'tgan oynikiga solishtirardi: oy boshida (hali xarajat yo'q) va
+            // balans manfiy bo'lsa ham yashil "+100% this month" chiqardi.
+            val monthNet = monthlyIncome - monthlyExpense
+            val startOfMonthBalance = totalBalance - monthNet
+            val trend = if (monthNet != 0.0 && startOfMonthBalance != 0.0) {
+                (monthNet / abs(startOfMonthBalance)) * 100
             } else {
                 null
             }

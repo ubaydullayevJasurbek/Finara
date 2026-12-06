@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Release imzo kaliti va parollari - hech qachon commit qilinmasin
+keystore.properties
+*.jks
+*.keystore

@@ -10,7 +10,19 @@ import com.ubaydullayev.expensetracker.presentation.common.playEnterAnimationOnc
 import android.annotation.SuppressLint
 import android.content.res.ColorStateList
 import android.graphics.Outline
+import android.content.ActivityNotFoundException
+import android.net.Uri
 import android.os.Bundle
+import android.view.Gravity
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.os.bundleOf
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.progressindicator.CircularProgressIndicator
+import com.ubaydullayev.expensetracker.core.receipt.ReceiptScanner
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -68,6 +80,20 @@ class HomeScreen :
 
     private lateinit var transactionsAdapter: TransactionsAdapter
     private lateinit var recurringAdapter: RecurringPaymentsAdapter
+
+    // ---------- Scan receipt ----------
+    /** Kamera surati yoziladigan fayl (TakePicture natijasi faqat true/false qaytaradi). */
+    private var pendingPhoto: Uri? = null
+
+    private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { saved ->
+        val uri = pendingPhoto
+        if (saved && uri != null) readReceipt(uri)
+    }
+
+    /** Galereya: Android 13+ da ruxsatsiz Photo Picker, eskilarida tizim tanlovchisi. */
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) readReceipt(uri)
+    }
     private lateinit var budgetsAdapter: BudgetsAdapter
 
     // Ko'z tugmasi: summalarni yashirish. Oxirgi summary saqlanadi, toggle'da qayta chiziladi.
@@ -384,6 +410,81 @@ class HomeScreen :
         }
     }
 
+    /** Kamera yoki galereya tanlovi. */
+    private fun showReceiptSourceChooser() {
+        val options = arrayOf(getString(R.string.receipt_source_camera), getString(R.string.receipt_source_gallery))
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(R.string.receipt_source_title)
+            .setItems(options) { _, which -> if (which == 0) openCamera() else openGallery() }
+            .show()
+    }
+
+    private fun openCamera() {
+        val uri = ReceiptScanner.newPhotoUri(requireContext())
+        pendingPhoto = uri
+        try {
+            takePhoto.launch(uri)
+        } catch (e: ActivityNotFoundException) {
+            Toast.makeText(requireContext(), R.string.receipt_no_camera, Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private fun openGallery() {
+        pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+    }
+
+    /** Chekni o'qib, Add Transaction'ni to'ldirilgan holda ochadi. O'qib bo'lmasa - bo'sh forma. */
+    private fun readReceipt(uri: Uri) {
+        val progress = showReadingDialog()
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val data = try {
+                ReceiptScanner.read(appContext, uri)
+            } catch (e: Exception) {
+                null
+            }
+            progress.dismiss()
+
+            val message = when {
+                data == null || data.isEmpty -> R.string.receipt_not_found
+                data.amount == null || data.merchant == null -> R.string.receipt_partly_found
+                else -> null
+            }
+            message?.let { Toast.makeText(appContext, it, Toast.LENGTH_LONG).show() }
+
+            findNavController().navigate(
+                R.id.action_homeScreen_to_addTransactionScreen,
+                bundleOf(
+                    "transactionType" to "Expense",
+                    "receiptAmount" to (data?.amount?.toString() ?: ""),
+                    "receiptMerchant" to (data?.merchant ?: ""),
+                    "receiptDate" to (data?.date ?: -1L),
+                )
+            )
+        }
+    }
+
+    private fun showReadingDialog(): androidx.appcompat.app.AlertDialog {
+        val ctx = requireContext()
+        val pad = (24 * resources.displayMetrics.density).toInt()
+        val content = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(pad, pad, pad, pad)
+            addView(CircularProgressIndicator(ctx).apply { isIndeterminate = true })
+            addView(TextView(ctx).apply {
+                setText(R.string.receipt_reading)
+                setTextColor(ContextCompat.getColor(ctx, R.color.fin_navy))
+                textSize = 15f
+                setPadding(pad / 2 + pad / 4, 0, 0, 0)
+            })
+        }
+        return MaterialAlertDialogBuilder(ctx)
+            .setView(content)
+            .setCancelable(false)
+            .show()
+    }
+
     private fun openRecurring() {
         findNavController().navigate(R.id.action_homeScreen_to_recurringScreen)
     }
@@ -411,6 +512,8 @@ class HomeScreen :
             findNavController().navigateToTab(R.id.profileScreen)
         }
         // Quick Action — Add to goal (Add endi bottom bar'dagi "+" da)
+        binding.btnScanReceipt.setOnClickListener { showReceiptSourceChooser() }
+
         binding.btnAddToGoal.setOnClickListener {
             findNavController().navigate(R.id.action_homeScreen_to_savingGoalsScreen)
         }

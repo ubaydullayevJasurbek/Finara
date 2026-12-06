@@ -2,6 +2,6 @@
 <!-- Outlined text-field stroke: brand green on focus, muted border otherwise.
      Restores Material's focus state that a single hardcoded color removed. -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/brand_green" android:state_focused="true" />
+    <item android:color="@color/fin_blue" android:state_focused="true" />
     <item android:color="@color/surface_border" />
 </selector>

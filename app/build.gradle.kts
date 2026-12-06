@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
@@ -26,11 +28,33 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    // Release imzosi: kalit ma'lumotlari repoga TUSHMAYDI. Loyiha ildizidagi keystore.properties
+    // (.gitignore'da) dan o'qiladi. Fayl bo'lmasa, release build imzosiz yig'iladi (xato bermaydi).
+    // Eslatma: android {} ichida "java" so'zi Gradle'ning java kengaytmasiga ishora qiladi,
+    // shuning uchun Properties fayl boshida import qilingan.
+    val keystoreProps = Properties().apply {
+        val f = rootProject.file("keystore.properties")
+        if (f.exists()) f.inputStream().use { load(it) }
+    }
+    signingConfigs {
+        if (keystoreProps.getProperty("storeFile") != null) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
+            // R8: kodni qisqartirish, obfuskatsiya va ishlatilmagan resurslarni olib tashlash.
+            // Qo'shimcha qoidalar: src/main/keepRules/rules.keep
             optimization {
-                enable = false
+                enable = true
             }
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
     compileOptions {
@@ -46,6 +70,11 @@ android {
     buildFeatures {
         viewBinding = true
     }
+}
+
+// Room sxemasi har build'da app/schemas/<versiya>.json ga yoziladi (AppDatabase.exportSchema)
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 dependencies {
@@ -99,5 +128,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     implementation(libs.lottie)
+
+    // Chek skanerlash: matnni telefonning o'zida o'qiydi (internet shart emas)
+    implementation(libs.mlkit.text.recognition)
 
 }

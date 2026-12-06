@@ -1,12 +1,19 @@
-# Add project specific R8 rules here.
-# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+# Finara R8 qoidalari. AGP 9.3+: src/main/keepRules ichidagi barcha .keep fayllar R8'ga beriladi,
+# standart Android qoidalari (proguard-android-optimize) avtomatik qo'shiladi.
 #
-# For more details, see
-#   https://d.android.com/r/tools/r8/keep-rules
+# Room, Firebase Auth, ML Kit, Navigation, Material va Lottie o'z qoidalarini kutubxona ichida
+# (consumer rules) olib keladi. Layout va navigation XML'dagi klasslar (Fragment'lar, custom
+# View'lar) uchun qoidalarni AAPT o'zi yaratadi. Shuning uchun bu yerda faqat qo'shimchalar.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Crash hisobotlarida (Play Console / Crashlytics) fayl nomi va qator raqami ko'rinsin.
+# Nomlar baribir qisqartiriladi; mapping.txt bilan asl holiga qaytariladi.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# Credential Manager (Google bilan kirish): Play Services provayderi reflection orqali topiladi.
+# Kutubxonaning o'zi ham shunday qoidani olib keladi; bu yerda ehtiyot uchun (hujjatda tavsiya
+# qilingan). Busiz eski versiyalarda release build'da Google bilan kirish ishlamay qolardi.
+-if class androidx.credentials.CredentialManager
+-keep class androidx.credentials.playservices.** {
+  *;
+}

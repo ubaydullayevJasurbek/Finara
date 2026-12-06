@@ -98,6 +98,43 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
 
         // Ekran qayta yaratilganda (masalan burilishda) maydonlar allaqachon to'ldirilgan bo'ladi
         if (editingId != null && savedInstanceState == null) loadForEditing()
+        if (editingId == null && savedInstanceState == null) applyReceipt()
+    }
+
+    /**
+     * Home > Scan receipt: chekdan o'qilgan summa, do'kon va sana qo'yiladi, "Receipt" belgilanadi.
+     * Shu do'konda avval xarajat bo'lgan bo'lsa, o'sha kategoriya taklif qilinadi.
+     */
+    private fun applyReceipt() {
+        val amount = args.receiptAmount.toDoubleOrNull()
+        val merchant = args.receiptMerchant.trim()
+        val date = args.receiptDate
+        if (amount == null && merchant.isEmpty() && date <= 0) return
+
+        binding.switchReceipt.isChecked = true
+        amount?.let {
+            val text = if (it % 1.0 == 0.0) it.toLong().toString()
+            else String.format(java.util.Locale.US, "%.2f", it)
+            binding.etAmount.setText(text)
+        }
+        if (date > 0) {
+            // Chekdagi kun + hozirgi vaqt (chekda soat har doim ham o'qilmaydi)
+            val now = java.util.Calendar.getInstance()
+            selectedTimestamp = java.util.Calendar.getInstance().apply {
+                timeInMillis = date
+                set(java.util.Calendar.HOUR_OF_DAY, now.get(java.util.Calendar.HOUR_OF_DAY))
+                set(java.util.Calendar.MINUTE, now.get(java.util.Calendar.MINUTE))
+            }.timeInMillis
+            updateDateTimeDisplay()
+        }
+        if (merchant.isNotEmpty()) {
+            binding.tvMerchantValue.text = merchant
+            binding.tvMerchantValue.setTextColor(ContextCompat.getColor(requireContext(), R.color.fin_navy))
+            val dao = AppDatabase.getInstance(requireContext()).transactionDao()
+            viewLifecycleOwner.lifecycleScope.launch {
+                dao.getLatestExpenseCategory(merchant)?.let { applyCategorySelection(it) }
+            }
+        }
     }
 
     /** Mavjud tranzaksiya ma'lumotlarini forma maydonlariga qo'yadi. */
@@ -396,8 +433,11 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
         binding.tabTransfer.setOnClickListener { applyTypeSelection("Transfer") }
     }
 
-    private fun applyTypeSelection(type: String) {
-        selectedType = type // aks holda Income/Transfer tab tanlansa ham tranzaksiya "Expense" bo'lib saqlanardi
+    private fun applyTypeSelection(requested: String) {
+        // Transfer hisoblar (hamyonlar) qo'shilguncha o'chirilgan: u xarajat bo'lib saqlanib, balansni
+        // noto'g'ri kamaytirardi. Eski havola yoki argument bilan kelsa ham Expense ochiladi (P0 #1).
+        val type = if (requested == "Transfer") "Expense" else requested
+        selectedType = type // aks holda Income tab tanlansa ham tranzaksiya "Expense" bo'lib saqlanardi
         updateFrequencyVisibility()
 
         binding.tabExpense.background = null
@@ -425,14 +465,9 @@ class AddTransactionScreen : BaseFragment<ScreenAddTransactionBinding>() {
 
         selectedTab.setTextColor(ContextCompat.getColor(requireContext(), selectedTextColor))
 
-        // Panel rangi turga qarab: Expense qizil, Income yashil, Transfer ko'k
-        binding.panelBg.setImageResource(
-            when (type) {
-                "Expense" -> R.drawable.bg_add_panel_expense
-                "Income" -> R.drawable.bg_add_panel_income
-                else -> R.drawable.bg_add_panel_transfer
-            }
-        )
+        // Panel har doim brend navy rangida (audit qarori #4: ilova bitta rangda). Tur endi
+        // tanlangan tab matnining rangi bilan ko'rinadi: Expense qizil, Income yashil.
+        binding.panelBg.setImageResource(R.drawable.bg_add_panel_transfer)
 
 
         binding.tvScreenTitle.text = if (editingId != null) getString(R.string.edit_transaction_title) else when (type) {
