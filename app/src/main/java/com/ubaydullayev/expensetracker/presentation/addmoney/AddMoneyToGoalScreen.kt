@@ -29,6 +29,7 @@ import com.ubaydullayev.expensetracker.utils.formatAmount
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.text.DecimalFormat
+import java.text.DecimalFormatSymbols
 import java.util.Locale
 
 /**
@@ -141,10 +142,13 @@ class AddMoneyToGoalScreen : BottomSheetDialogFragment() {
     private fun setupQuickAmounts() {
         val buttons = listOf(binding.btnQuick10, binding.btnQuick50, binding.btnQuick100)
         val currency = CurrencyFormatter.current
-        val grouping = DecimalFormat("#,##0")
+        // Valyutaning o'z ajratgichi bilan: "+50 000 soʻm" ("+50,000 so'm" emas)
+        val separator = if (currency.groupingSeparator == ' ') '\u00A0' else currency.groupingSeparator
+        val grouping = DecimalFormat("#,##0", DecimalFormatSymbols(Locale.US).apply { groupingSeparator = separator })
+        val symbol = CurrencyFormatter.symbolOf(currency)
         buttons.zip(quickSteps()).forEach { (button, step) ->
             val number = grouping.format(step)
-            button.text = if (currency.symbolAfter) "+$number ${currency.symbol}" else "+${currency.symbol}$number"
+            button.text = if (currency.symbolAfter) "+$number\u00A0$symbol" else "+$symbol$number"
             button.setOnClickListener { addToAmount(step) }
         }
     }

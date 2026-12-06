@@ -547,8 +547,9 @@ class HomeScreen :
         // Quick Action — Add to goal (Add endi bottom bar'dagi "+" da)
         binding.btnScanReceipt.setOnClickListener { showReceiptSourceChooser() }
 
+        // Pul qo'shish oynasi darhol ochiladi; maqsad bo'lmasa, u yerning o'zida yaratish taklif qilinadi
         binding.btnAddToGoal.setOnClickListener {
-            findNavController().navigate(R.id.action_homeScreen_to_savingGoalsScreen)
+            findNavController().navigate(R.id.action_homeScreen_to_addMoneyToGoalScreen)
         }
 
         // Insight va daromad/xarajat bloki -> Analytics (joriy oy)

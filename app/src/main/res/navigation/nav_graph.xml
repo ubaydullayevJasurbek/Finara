@@ -156,6 +156,10 @@
                 android:id="@+id/action_homeScreen_to_addTransactionScreen"
                 app:destination="@id/addTransactionScreen" />
 
+            <!-- "Add to goal": pul qo'shish oynasi to'g'ridan-to'g'ri (maqsad bo'lmasa u yaratishni taklif qiladi) -->
+            <action
+                android:id="@+id/action_homeScreen_to_addMoneyToGoalScreen"
+                app:destination="@id/addMoneyToGoalScreen" />
         </fragment>
         <fragment
             android:id="@+id/transactionScreen"
